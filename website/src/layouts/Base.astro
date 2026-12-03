@@ -29,6 +29,8 @@ interface Props {
   article?: { published: Date; modified?: Date; author?: string };
   /** the full browser-tab / Google title, when it should say more than "title · ọjịugo" (searchable words first) */
   seoTitle?: string;
+  /** a shorter title for link previews (WhatsApp, X, iMessage) — falls back to seoTitle */
+  shareTitle?: string;
   /** where this page sits, for Google's breadcrumb trail: [{ name: 'fieldlog', path: '/fieldlog' }, …] (home is added for you) */
   crumbs?: { name: string; path: string }[];
   /** extra structured data for this page (e.g. the bird a fieldlog page is about) */
@@ -36,8 +38,8 @@ interface Props {
 }
 const {
   title, description = 'ọjịugo is a cosy bird diary for noticing, naming and remembering the birds around you — made in Nigeria.',
-  header = 'nav', backHref, backLabel, footer = 'full', image = '/og/ojiugo.png', imageAlt = 'ọjịugo — your cosy bird diary',
-  noindex = false, article, seoTitle, crumbs, extraLd,
+  header = 'nav', backHref, backLabel, footer = 'full', image = '/og/ojiugo-share.jpg', imageAlt = 'ọjịugo, a cosy bird watching diary — two diary pages showing a sunbird and a village weaver',
+  noindex = false, article, seoTitle, shareTitle, crumbs, extraLd,
 } = Astro.props;
 const fullTitle = seoTitle ?? (title ? `${title} · ọjịugo` : 'ọjịugo — your cosy bird diary');
 const site = Astro.site ?? new URL('https://ojiugo.club');
@@ -75,15 +77,16 @@ const lds = [ld, crumbLd, extraLd ? { '@context': 'https://schema.org', ...extra
     <!-- how links look when shared on WhatsApp, X, LinkedIn, iMessage… -->
     <meta property="og:site_name" content="ọjịugo" />
     <meta property="og:type" content={article ? 'article' : 'website'} />
-    <meta property="og:title" content={seoTitle ?? title ?? 'ọjịugo — your cosy bird diary'} />
+    <meta property="og:title" content={shareTitle ?? seoTitle ?? title ?? 'ọjịugo — Bird Watching Diary & Birding Journal App'} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={imageUrl} />
     <meta property="og:image:alt" content={imageAlt} />
+    {image === '/og/ojiugo-share.jpg' && <><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:type" content="image/jpeg" /></>}
     <meta property="og:locale" content="en_NG" />
     {article && <meta property="article:published_time" content={article.published.toISOString()} />}
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={seoTitle ?? title ?? 'ọjịugo — your cosy bird diary'} />
+    <meta name="twitter:title" content={shareTitle ?? seoTitle ?? title ?? 'ọjịugo — Bird Watching Diary & Birding Journal App'} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageUrl} />
     {lds.map((x) => <script type="application/ld+json" set:html={JSON.stringify(x)} />)}

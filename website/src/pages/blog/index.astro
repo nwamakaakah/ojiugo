@@ -10,7 +10,7 @@ import { isLive } from '../../data/flags';
 const posts = (await getCollection('blog', isLive)).sort((a, b) => b.data.date.getTime() - a.data.date.getTime() || a.data.order - b.data.order);
 const BLOG_COMING_SOON = posts.length === 0;
 ---
-<Base title="birdie blog" seoTitle="Birding in Nigeria: guides & stories · ọjịugo" noindex={BLOG_COMING_SOON} crumbs={[{ name: 'birdie blog', path: '/blog' }]} description="little guides for noticing more birds, keeping a bird diary and getting to know the birds of Nigeria and West Africa.">
+<Base title="birdie blog" seoTitle="Birding guides & stories · ọjịugo" noindex={BLOG_COMING_SOON} crumbs={[{ name: 'birdie blog', path: '/blog' }]} description="little guides for noticing more birds, keeping a bird diary and getting to know the birds of Nigeria and West Africa.">
   <section class="section hero">
     <div class="inner hero-inner">
       <p class="t-overline"><span class="d">Learn about birding</span><span class="m">your cosy bird diary</span></p>
