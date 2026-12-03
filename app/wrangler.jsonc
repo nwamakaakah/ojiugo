@@ -1,8 +1,14 @@
 // ọjịugo web app — app.ojiugo.club, served by Cloudflare as a single-page app.
 // Cloudflare builds it with:  npx expo export -p web   (into ./dist), then deploys with:  npx wrangler deploy
+// The deploy also connects app.ojiugo.club to it (ojiugo.club is already on this Cloudflare account).
 {
   "name": "ojiugo-app",
   "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "app.ojiugo.club", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./dist",
     "not_found_handling": "single-page-application"
