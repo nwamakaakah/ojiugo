@@ -9,6 +9,7 @@ const topics = ['a question', 'feedback on the app', 'privacy & my data', 'partn
       <p class="t-overline">SAY HELLO</p>
       <h1>write to us</h1>
       <p class="t-body-lg lede">a question, a bird you couldn’t name, an idea for the app or a birding group to work with — we read every message and reply within a few days</p>
+      <p class="t-body-md direct">or email us at <a href="mailto:hello@ojiugo.club">hello@ojiugo.club</a></p>
     </div>
   </section>
 
@@ -22,12 +23,17 @@ const topics = ['a question', 'feedback on the app', 'privacy & my data', 'partn
         <span class="t-label">YOUR EMAIL</span>
         <input class="input" name="email" type="email" autocomplete="email" required maxlength="254" />
       </label>
-      <label class="field">
-        <span class="t-label">WHAT IT’S ABOUT</span>
-        <select class="input select" name="topic">
-          {topics.map((t) => <option value={t}>{t}</option>)}
-        </select>
-      </label>
+      <fieldset class="field topics">
+        <legend class="t-label">WHAT IT’S ABOUT</legend>
+        <div class="chips">
+          {topics.map((t, i) => (
+            <label class="chip">
+              <input type="radio" name="topic" value={t} checked={i === 0} />
+              <span>{t}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
       <label class="field">
         <span class="t-label">YOUR MESSAGE</span>
         <textarea class="input area" name="message" rows="6" required maxlength="4000"></textarea>
@@ -72,12 +78,27 @@ const topics = ['a question', 'feedback on the app', 'privacy & my data', 'partn
   .intro-text { display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
   h1 { font-weight: 600; font-size: clamp(40px, 5vw, 64px); line-height: 1.094; }
   .lede { max-width: 600px; }
+  .direct { margin-top: -8px; }
+  .direct a { color: var(--text-interactive); text-decoration: underline; text-underline-offset: 3px; }
   .form-wrap { padding-top: 80px; padding-bottom: 100px; }
   .form { width: 100%; max-width: 626px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
   .form .btn { width: 100%; }
   .form[hidden] { display: none; }
   .area { font: inherit; font-size: 15px; height: auto; min-height: 168px; border-radius: 24px; padding-top: 18px; padding-bottom: 18px; resize: vertical; line-height: 1.5; }
-  .select { appearance: none; background-image: url(/icons/chevron.svg); background-repeat: no-repeat; background-position: right 24px center; background-size: 16px; padding-right: 56px; }
+  .topics { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .topics legend { padding: 0; margin-bottom: 12px; color: var(--text-light); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { position: relative; cursor: pointer; }
+  .chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .chip span {
+    display: inline-flex; align-items: center; height: 44px; padding: 0 20px 2px;
+    border: 1px solid var(--border-default); border-radius: var(--radius-pill);
+    font-size: 14px; color: var(--text-subtle); background: transparent;
+    transition: background .2s ease, border-color .2s ease, color .2s ease;
+  }
+  .chip:hover span { border-color: #c9cfbd; background: #eef0e8; }
+  .chip input:checked + span { background: var(--action-primary); border-color: var(--action-primary); color: var(--text-on-primary); }
+  .chip input:focus-visible + span { outline: 2px solid var(--action-primary); outline-offset: 3px; }
   .msg { color: #9a4a2c; padding-left: 24px; }
   .msg:empty { display: none; }
   .sent { max-width: 626px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
