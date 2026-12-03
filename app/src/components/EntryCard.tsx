@@ -23,19 +23,20 @@ export function EntryCard({ entry, index, wide }: { entry: Entry; index: number;
     <Rise i={index} style={[{ flex: 1 }, !wide && { maxWidth: '48.5%' }]}>
     <Pressable accessibilityRole="button" accessibilityLabel={`${entry.species ?? 'mystery bird'}, ${shortDate(entry.createdAt)}`}
       onPress={() => router.push({ pathname: '/entry', params: { id: entry.id } })}
-      style={[styles.card, { width: '100%', height: 200, backgroundColor: tone['600'] }]}>
+      style={[styles.card, { width: '100%', height: 200, backgroundColor: tone['700'] }]}>
       {entry.photo ? <Photo uri={entry.photo} focus={entry.photoFocus} style={StyleSheet.absoluteFill} />
         : (
-          // no photo: a grainy wash of the card's colour with the foliage growing up from the bottom
+          // no photo: the card's colour with Figma's noise, and the foliage filling the card (spilling past its edges)
           <>
             <Image source={grain} resizeMode="cover" style={[StyleSheet.absoluteFill, { width: "100%", height: "100%" }]} />
-            <View style={styles.art}><SvgXml xml={leafXml} width="100%" height="100%" preserveAspectRatio="xMidYMax meet" /></View>
+            <View style={styles.art}><SvgXml xml={leafXml} width="100%" height="100%" preserveAspectRatio="xMidYMax slice" /></View>
           </>
         )}
       {/* the name sits on a frosted strip, straight edges, full width */}
       <View style={styles.band}>
-        {Platform.OS !== 'android' ? <BlurView intensity={28} tint="dark" style={StyleSheet.absoluteFill} /> : null}
-        <View style={[StyleSheet.absoluteFill, { backgroundColor: `${tone['800']}${Platform.OS === 'android' ? 'cc' : '73'}` }]} />
+        {Platform.OS !== 'android' ? <BlurView intensity={40} tint="dark" style={StyleSheet.absoluteFill} /> : null}
+        {/* a light, sandy frost over the blur (Android has no blur here, so it gets a fuller wash of the card's colour) */}
+        <View style={[StyleSheet.absoluteFill, { backgroundColor: Platform.OS === 'android' ? `${tone['600']}eb` : 'rgba(34,29,23,0.2)' }]} />
         <T v="label" color={sand['25']} numberOfLines={2}>{entry.species ?? 'Mystery bird'}</T>
         <T v="caption" color={sand['100']} numberOfLines={2}>{[shortDate(entry.createdAt), entry.place].filter(Boolean).join('  •  ')}</T>
       </View>
@@ -46,6 +47,6 @@ export function EntryCard({ entry, index, wide }: { entry: Entry; index: number;
 
 const styles = StyleSheet.create({
   card: { borderRadius: radius.lg, overflow: 'hidden', justifyContent: 'flex-end' },
-  art: { position: 'absolute', left: -8, right: -8, bottom: 30, top: 6 },
-  band: { padding: space.md, gap: 2, overflow: 'hidden', borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: 'rgba(255,255,255,0.18)' },
+  art: { position: 'absolute', left: 0, right: 0, bottom: 0, top: 8 },
+  band: { minHeight: '38%', justifyContent: 'flex-end', padding: space.md, paddingBottom: space.md + 2, gap: 4, overflow: 'hidden' },
 });
