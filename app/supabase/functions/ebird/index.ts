@@ -1,6 +1,18 @@
 // ọjịugo — "seen near you lately", from eBird.
 // The eBird key stays here on Supabase (secret EBIRD_KEY), never in the app.
 // Called by signed-in birders with their rough location; returns the species reported nearby recently.
+import { createClient } from 'npm:@supabase/supabase-js@2';
+
+// only signed-in ọjịugo birders may use the key (works with the new sb_publishable keys)
+async function signedIn(req: Request) {
+  const token = (req.headers.get('Authorization') ?? '').replace(/^Bearer\s+/i, '');
+  if (!token || token.startsWith('sb_')) return false;
+  const url = Deno.env.get('SUPABASE_URL'), anon = Deno.env.get('SUPABASE_ANON_KEY');
+  if (!url || !anon) return false;
+  const { data, error } = await createClient(url, anon).auth.getUser(token);
+  return !error && !!data.user;
+}
+
 const KEY = Deno.env.get('EBIRD_KEY') ?? '';
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -19,6 +31,7 @@ type Obs = { speciesCode: string; comName: string; sciName: string; locName: str
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
+  if (!(await signedIn(req))) return json({ error: 'please sign in' }, 401);
   try {
     if (!KEY) return json({ error: 'EBIRD_KEY secret is not set' }, 500);
     const p = req.method === 'POST' ? await req.json().catch(() => ({})) : Object.fromEntries(new URL(req.url).searchParams);
