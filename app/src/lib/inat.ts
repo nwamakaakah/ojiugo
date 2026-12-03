@@ -33,6 +33,7 @@ type Taxon = {
   default_photo?: Photo | null; taxon_photos?: { photo: Photo }[];
   wikipedia_summary?: string | null; wikipedia_url?: string | null;
   conservation_status?: { status_name?: string; authority?: string } | null;
+  conservation_statuses?: { status_name?: string; authority?: string; place?: unknown }[];
   observations_count?: number;
   ancestors?: { rank: string; name: string; preferred_common_name?: string }[];
 };
@@ -75,7 +76,7 @@ export async function searchBirds(q: string, signal?: AbortSignal): Promise<Bird
     .map((t) => ({ id: t.id, common: cap(t.preferred_common_name ?? t.name), scientific: t.name, thumb: open(t.default_photo) ? size(t.default_photo!, 'square') : undefined }));
 }
 
-const key = (name: string) => `ojiugo.inat2.${name.trim().toLowerCase()}`;   // inat2: now with family & sightings count
+const key = (name: string) => `ojiugo.inat3.${name.trim().toLowerCase()}`;   // inat2: now with family & sightings count
 
 /** Everything for a bird's page, looked up by the name in the diary (common or scientific). */
 export async function birdDetails(name: string): Promise<BirdDetails | null> {
@@ -91,7 +92,11 @@ export async function birdDetails(name: string): Promise<BirdDetails | null> {
       .filter(open).map((p) => toPhoto(p!))
       .filter((p, i, all) => p.url && all.findIndex((q) => q.url === p.url) === i)
       .slice(0, 4);
-    const cs = t.conservation_status;
+    // the IUCN rating: iNaturalist keeps the worldwide one in conservation_statuses (place = none);
+    // conservation_status on its own is often empty or local
+    const iucn = (c?: { authority?: string } | null) => !!c && /iucn/i.test(c.authority ?? '');
+    const all = t.conservation_statuses ?? [];
+    const cs = (iucn(t.conservation_status) ? t.conservation_status : null) ?? all.find((c) => iucn(c) && !c.place) ?? all.find(iucn);
     d = {
       id: t.id,
       common: cap(t.preferred_common_name ?? t.name),
@@ -99,7 +104,7 @@ export async function birdDetails(name: string): Promise<BirdDetails | null> {
       about: plain(t.wikipedia_summary),
       wikipedia: t.wikipedia_url ?? undefined,
       photos,
-      status: cs?.status_name && /iucn/i.test(cs.authority ?? '') ? cs.status_name.toLowerCase() : undefined,
+      status: cs?.status_name ? cs.status_name.toLowerCase() : undefined,
       family: familyName(t.ancestors?.find((a) => a.rank === 'family')),
       observed: t.observations_count ?? undefined,
     };
