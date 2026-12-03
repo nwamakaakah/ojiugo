@@ -1,9 +1,70 @@
 ---
-import Base from '../layouts/Base.astro';
+import LegalPage from '../components/LegalPage.astro';
+const sections = [
+  { id: 'welcome', title: 'welcome' },
+  { id: 'account', title: 'your account' },
+  { id: 'yours', title: 'your diary is yours' },
+  { id: 'kind', title: 'using ọjịugo kindly' },
+  { id: 'birds', title: 'caring for birds' },
+  { id: 'info', title: 'bird information, photos and songs' },
+  { id: 'ours', title: 'our part' },
+  { id: 'availability', title: 'availability and changes' },
+  { id: 'ending', title: 'ending things' },
+  { id: 'liability', title: 'the limits of our responsibility' },
+  { id: 'law', title: 'the law that applies' },
+  { id: 'contact', title: 'contact us' },
+];
+const summary = [
+  'ọjịugo is free to use for your own birding. please be kind — to people and to birds.',
+  'what you write and photograph stays yours. we only use it to keep your diary for you.',
+  'bird names, photos and songs come from other people and projects — enjoy them, credit them, and don’t treat any ID as certain.',
+];
 ---
-<Base title="terms of use" header="back" backHref="/" backLabel="back">
-  <section style="padding-top:200px;padding-bottom:120px;padding-left:var(--gutter);padding-right:var(--gutter);max-width:900px;margin:0 auto">
-    <h1 style="font-size:var(--fs-h2)">terms of use</h1>
-    <p style="margin-top:20px">coming soon.</p>
-  </section>
-</Base>
+<LegalPage title="terms of use" description="the simple terms for using ọjịugo, the cosy bird diary — your account, your diary, and looking after the birds." updated="3 December 2026" summary={summary} sections={sections}>
+  <h2 id="welcome">1. welcome</h2>
+  <p>These terms are an agreement between you and ọjịugo for using the ọjịugo app and the website at ojiugo.club. By using either, you agree to them. Please also read our <a href="/privacy">privacy policy</a>, which explains how we look after your information.</p>
+
+  <h2 id="account">2. your account</h2>
+  <ul>
+    <li>You need to be at least 13 to use ọjịugo. If you’re under 18, please use it with a parent or guardian’s permission.</li>
+    <li>Give an email address you can reach, and keep your password to yourself. You’re responsible for what happens in your account.</li>
+    <li>If you think someone else has got into your account, change your password and <a href="/contact">tell us</a>.</li>
+  </ul>
+
+  <h2 id="yours">3. your diary is yours</h2>
+  <p>Everything you add — notes, photos, descriptions, places — belongs to you. You give us permission to store, copy and show it <strong>only to you</strong>, so we can keep your diary safe and in step across your phones. If you make a birdie card and share it, you choose where it goes. Please only upload photos you took or have permission to use.</p>
+
+  <h2 id="kind">4. using ọjịugo kindly</h2>
+  <p>Please don’t:</p>
+  <ul>
+    <li>break the law, or use ọjịugo to harm, harass or deceive anyone;</li>
+    <li>upload anything hateful, explicit, or that you don’t have the right to share;</li>
+    <li>try to break, overload, copy or get around how ọjịugo works, or access other people’s diaries;</li>
+    <li>use ọjịugo to collect bird data in bulk, or to re-sell anything in it.</li>
+  </ul>
+
+  <h2 id="birds">5. caring for birds</h2>
+  <p>ọjịugo is about noticing birds without disturbing them. Please keep a respectful distance, especially from nests and young birds; don’t play recordings outdoors to lure birds in; and think twice before sharing the exact location of a nest or a rare bird. Stay safe, respect private land, and follow local rules.</p>
+
+  <h2 id="info">6. bird information, photos and songs</h2>
+  <p>To help you name and learn about birds, ọjịugo shows information from other projects: names, photos and descriptions from <strong>iNaturalist</strong> and <strong>Wikipedia</strong>, sightings from <strong>eBird</strong>, and recordings from <strong>xeno-canto</strong>. Photos and recordings belong to the people who made them and are shared under their own licences — they’re credited wherever they appear. You may enjoy them in the app, but please don’t download and re-share them without following their licence.</p>
+  <p>Bird identification is tricky. Suggestions and sightings may be wrong, so treat them as a helpful guide, not a final answer.</p>
+
+  <h2 id="ours">7. our part</h2>
+  <p>The ọjịugo name, design, illustrations and app belong to ọjịugo. You’re welcome to use them to enjoy the diary, but please don’t copy or re-use them elsewhere without asking.</p>
+
+  <h2 id="availability">8. availability and changes</h2>
+  <p>ọjịugo is a young, small project. We work hard to keep it running, but it may sometimes be unavailable, and features may change or end. If we change these terms in a way that matters, we’ll update this page and tell you in the app or by email before the changes take effect. Continuing to use ọjịugo after that means you accept them.</p>
+
+  <h2 id="ending">9. ending things</h2>
+  <p>You can stop using ọjịugo and delete your diary at any time (nestkeeping → delete account). We may suspend or close an account that seriously or repeatedly breaks these terms; where we can, we’ll explain why and give you a chance to save your diary first.</p>
+
+  <h2 id="liability">10. the limits of our responsibility</h2>
+  <p>ọjịugo is provided “as it is”. As far as the law allows, we aren’t responsible for losses that come from using it — for example, from a wrong identification, a missed reminder, or lost data — beyond what the law says we can’t exclude. Please keep your own copy of anything precious. Nothing in these terms takes away rights you have under consumer law.</p>
+
+  <h2 id="law">11. the law that applies</h2>
+  <p>These terms are governed by the laws of the Federal Republic of Nigeria. If there’s ever a disagreement, we’d like to sort it out kindly first — please <a href="/contact">contact us</a>. If we can’t, the courts of Nigeria will decide.</p>
+
+  <h2 id="contact">12. contact us</h2>
+  <p>Questions about these terms? Write to us through our <a href="/contact">contact page</a>.</p>
+</LegalPage>

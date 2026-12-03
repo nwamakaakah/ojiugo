@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Linking, ScrollView, View } from 'react-native';
+import { Linking, Platform, ScrollView, View } from 'react-native';
 import { Press as Pressable } from '../components/Press';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
@@ -10,6 +10,7 @@ import { useConfirm } from '../components/Confirm';
 import { useAuth } from '../lib/auth';
 import { countryByName, SEASON_NAME } from '../lib/countries';
 import { storage } from '../lib/storage';
+import { askForPermission, refreshReminders } from '../lib/reminders';
 import { useTheme } from '../theme/ThemeProvider';
 import { radius, space } from '../theme/tokens';
 
@@ -28,8 +29,16 @@ export default function Settings() {
   const seasons = c ? (c.seasons.includes('wet') ? 'rainy, dry' : c.seasons.map((s) => SEASON_NAME[s]).join(', ')) : '';
   const look = lightMode === 'auto' ? 'by the clock' : lightMode;
 
-  const toggleNotify = (v: boolean) => {
-    setNotify(v); storage.set('ojiugo.notifications', v);
+  const toggleNotify = async (v: boolean) => {
+    setNotify(v);
+    if (v && Platform.OS !== 'web' && !(await askForPermission())) {
+      // the phone said no (or was told not to ask again): switch back off and say where to change it
+      setNotify(false); await storage.set('ojiugo.notifications', false);
+      toast({ text: 'allow notifications for ọjịugo in your phone’s settings', kind: 'bell', tone: 'off' });
+      return;
+    }
+    await storage.set('ojiugo.notifications', v);
+    refreshReminders();
     toast({ text: v ? 'notifications turned on' : 'notifications turned off', kind: 'bell', tone: v ? 'on' : 'off' });
   };
   const confirmDelete = async () => {

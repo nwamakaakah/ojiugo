@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+const topics = ['a question', 'feedback on the app', 'privacy & my data', 'partnerships & birding groups', 'press', 'something else'];
+---
+<Base title="contact us" description="write to ọjịugo — questions, feedback, birding groups, partnerships or press. we read every message." header="back" backHref="/" backLabel="back" footer="mini">
+  <section class="section intro">
+    <div class="intro-text">
+      <p class="t-overline">SAY HELLO</p>
+      <h1>write to us</h1>
+      <p class="t-body-lg lede">a question, a bird you couldn’t name, an idea for the app or a birding group to work with — we read every message and reply within a few days</p>
+    </div>
+  </section>
+
+  <section class="section form-wrap">
+    <form class="form" data-contact novalidate>
+      <label class="field">
+        <span class="t-label">YOUR NAME</span>
+        <input class="input" name="name" type="text" autocomplete="name" required maxlength="120" />
+      </label>
+      <label class="field">
+        <span class="t-label">YOUR EMAIL</span>
+        <input class="input" name="email" type="email" autocomplete="email" required maxlength="254" />
+      </label>
+      <label class="field">
+        <span class="t-label">WHAT IT’S ABOUT</span>
+        <select class="input select" name="topic">
+          {topics.map((t) => <option value={t}>{t}</option>)}
+        </select>
+      </label>
+      <label class="field">
+        <span class="t-label">YOUR MESSAGE</span>
+        <textarea class="input area" name="message" rows="6" required maxlength="4000"></textarea>
+      </label>
+      <p class="t-body-sm msg" role="alert"></p>
+      <button class="btn t-button" type="submit" disabled>send message <Arrow /></button>
+    </form>
+
+    <div class="sent" hidden>
+      <img src="/illustrations/nest.svg" alt="" width="120" height="86" />
+      <h2>message sent</h2>
+      <p class="t-body-lg">thank you for writing — we’ll reply to your email within a few days</p>
+      <a class="again" href="/contact">send another</a>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { saveMessage } from '../data/signup';
+  const form = document.querySelector<HTMLFormElement>('[data-contact]')!;
+  const sent = document.querySelector<HTMLElement>('.sent')!;
+  const btn = form.querySelector<HTMLButtonElement>('button')!;
+  const msg = form.querySelector<HTMLElement>('.msg')!;
+  const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+  const ready = () => ['name', 'email', 'message'].every((n) => field(n).value.trim() && field(n).checkValidity());
+  const sync = () => { btn.disabled = !ready(); };
+  form.addEventListener('input', () => { msg.textContent = ''; sync(); });
+  sync();
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!ready()) { msg.textContent = 'please fill in your name, a valid email and your message'; return; }
+    btn.disabled = true; btn.setAttribute('aria-busy', 'true');
+    const ok = await saveMessage({ name: field('name').value, email: field('email').value, topic: field('topic').value, message: field('message').value });
+    btn.removeAttribute('aria-busy');
+    if (!ok) { msg.textContent = 'couldn’t reach us just now — check your connection and try again'; sync(); return; }
+    form.hidden = true; sent.hidden = false; sent.querySelector('h2')?.focus();
+  });
+</script>
+
+<style>
+  .intro { padding-top: 200px; display: flex; justify-content: center; }
+  .intro-text { display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
+  h1 { font-weight: 600; font-size: clamp(40px, 5vw, 64px); line-height: 1.094; }
+  .lede { max-width: 600px; }
+  .form-wrap { padding-top: 80px; padding-bottom: 100px; }
+  .form { width: 100%; max-width: 626px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+  .form .btn { width: 100%; }
+  .form[hidden] { display: none; }
+  .area { font: inherit; font-size: 15px; height: auto; min-height: 168px; border-radius: 24px; padding-top: 18px; padding-bottom: 18px; resize: vertical; line-height: 1.5; }
+  .select { appearance: none; background-image: url(/icons/chevron.svg); background-repeat: no-repeat; background-position: right 24px center; background-size: 16px; padding-right: 56px; }
+  .msg { color: #9a4a2c; padding-left: 24px; }
+  .msg:empty { display: none; }
+  .sent { max-width: 626px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+  .sent[hidden] { display: none; }
+  .sent h2 { font-size: 32px; line-height: 40px; outline: none; }
+  .again { color: var(--text-interactive); text-decoration: underline; text-underline-offset: 3px; margin-top: 8px; }
+  @media (max-width: 1024px) {
+    .intro { padding-top: 150px; }
+    h1 { font-size: 40px; line-height: 48px; }
+    .form-wrap { padding-top: 56px; padding-bottom: 64px; }
+    .form { gap: 28px; }
+  }
+</style>

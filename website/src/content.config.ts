@@ -18,6 +18,8 @@ const blog = defineCollection({
     imageAlt: z.string().default(''),
     cropCard: crop, cropCardMobile: crop, cropHero: crop,
     order: z.number().default(0),
+    draft: z.boolean().default(false),   // drafts are kept out of the site until you untick this
+    updated: z.coerce.date().optional(),
   }),
 });
 

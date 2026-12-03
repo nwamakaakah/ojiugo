@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "how to start a bird diary (and actually keep it)"
 cardTitle: "breeding codes? what are those?!"
 summary: "decode the secret language birders use to track nesting behavior in the field."

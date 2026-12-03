@@ -18,7 +18,7 @@ const slides = real.length ? real : [{ src: '', label: d.photos[0]?.label, alt: 
 const dots = Math.max(slides.length, 1);
 const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
 ---
-<Base title={d.name} header="back" backHref="/fieldlog" backLabel="back to fieldlog">
+<Base title={d.name} description={`${d.name} (${d.scientific}) — seen at ${d.place}, ${d.state}. a page from my ọjịugo field log.`} image={d.photos[0]?.src} imageAlt={d.photos[0]?.alt ?? d.name} header="back" backHref="/fieldlog" backLabel="back to fieldlog">
   <section class="section top">
     <div class="read hero">
       <div class="frame" data-carousel>

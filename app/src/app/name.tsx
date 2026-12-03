@@ -5,7 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useLocalSearchParams } from 'expo-router';
 import { BackLink, T } from '../components/ui';
 import { BirdThumb } from '../components/BirdThumb';
-import { Line } from '../components/form';
+import { BirdNameField } from '../components/BirdNameField';
 import { shortDate, useEntries } from '../lib/entries';
 import { nameMystery } from '../lib/naming';
 import { useTheme } from '../theme/ThemeProvider';
@@ -48,7 +48,7 @@ export default function TwoToName() {
                   <BirdThumb uri={e.photo} focus={e.photoFocus} size={50} r={radius.sm} />
                   <T v="bodyMd" color={colors.textSubtle} style={{ flex: 1 }}>{e.describe ?? e.note ?? 'no suggestion yet — know what it was?'}</T>
                 </View>
-                <Line value={typed[e.id] ?? ''} onChangeText={(t) => setTyped({ ...typed, [e.id]: t })} placeholder="name it yourself" autoCapitalize="words" />
+                <BirdNameField value={typed[e.id] ?? ''} onChange={(t) => setTyped({ ...typed, [e.id]: t })} placeholder="name it yourself" />
                 <Pressable accessibilityRole="button" disabled={!typed[e.id]?.trim()} style={[btn, !typed[e.id]?.trim() && { backgroundColor: colors.actionPrimaryDisabled }]} onPress={() => nameMystery(e, typed[e.id].trim())}>
                   <T v="button" color={typed[e.id]?.trim() ? colors.textOnPrimary : colors.actionPrimaryDisabledLabel}>that’s my bird</T>
                 </Pressable>

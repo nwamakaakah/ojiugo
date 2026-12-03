@@ -1,9 +1,103 @@
 ---
-import Base from '../layouts/Base.astro';
+import LegalPage from '../components/LegalPage.astro';
+const sections = [
+  { id: 'who', title: 'who we are' },
+  { id: 'collect', title: 'what we collect' },
+  { id: 'use', title: 'how we use it' },
+  { id: 'location', title: 'your location' },
+  { id: 'services', title: 'services we rely on' },
+  { id: 'sharing', title: 'who sees your diary' },
+  { id: 'keep', title: 'how long we keep things' },
+  { id: 'rights', title: 'your rights' },
+  { id: 'safety', title: 'keeping it safe' },
+  { id: 'children', title: 'children' },
+  { id: 'changes', title: 'changes to this policy' },
+  { id: 'contact', title: 'contact us' },
+];
+const summary = [
+  'your diary is yours. we keep it so it’s safe and on all your phones — we don’t sell it, rent it or show you ads.',
+  'we only use your location when you ask the app to, and we round it before it leaves your phone.',
+  'you can download, correct or delete everything at any time. deleting your diary in the app removes it for good.',
+];
 ---
-<Base title="privacy policy" header="back" backHref="/" backLabel="back">
-  <section style="padding-top:200px;padding-bottom:120px;padding-left:var(--gutter);padding-right:var(--gutter);max-width:900px;margin:0 auto">
-    <h1 style="font-size:var(--fs-h2)">privacy policy</h1>
-    <p style="margin-top:20px">coming soon.</p>
-  </section>
-</Base>
+<LegalPage title="privacy policy" description="how ọjịugo looks after your data — what we keep, why, who helps us, and how to delete it." updated="3 December 2026" summary={summary} sections={sections}>
+  <h2 id="who">1. who we are</h2>
+  <p>ọjịugo (“we”, “us”) is a bird diary made in Awka, Nigeria. This policy covers the ọjịugo app and the website at ojiugo.club. It explains what we collect, why, and the choices you have. We follow the Nigeria Data Protection Act 2023, and we aim to treat everyone the same way wherever they live.</p>
+
+  <h2 id="collect">2. what we collect</h2>
+  <h3>when you use the website</h3>
+  <ul>
+    <li><strong>your email</strong>, if you join the waitlist or sign up for our letters.</li>
+    <li><strong>your name, email and message</strong>, if you write to us through the contact page.</li>
+    <li><strong>basic technical information</strong> (such as your IP address and browser) that our hosting provider records to keep the site running and safe. We don’t use advertising or tracking cookies.</li>
+  </ul>
+  <h3>when you use the app</h3>
+  <ul>
+    <li><strong>your account</strong>: email address, password (stored scrambled — we can’t read it), the name you go by, and your country (to show the right birding seasons).</li>
+    <li><strong>your diary</strong>: the birds you log and everything you add to them — notes, descriptions, the bird’s name, the date and time, the place you name, the spot’s coordinates if you choose a place, photos you upload, how it made you feel, and your milestones.</li>
+    <li><strong>your settings</strong>, such as the look you chose and whether reminders are on.</li>
+  </ul>
+  <p>We don’t ask for your contacts, your microphone or anything else on your phone. Photos are only read when you choose one.</p>
+
+  <h2 id="use">3. how we use it</h2>
+  <ul>
+    <li>to run your account and keep your diary safe and in step across your phones;</li>
+    <li>to show you things that make the diary more useful — bird names, photos, songs, and birds reported near you;</li>
+    <li>to send the reminders you’ve allowed (these are set up on your phone itself);</li>
+    <li>to let you know when the app launches, and to send occasional letters if you signed up (every letter has a way to stop them);</li>
+    <li>to answer you when you write to us;</li>
+    <li>to keep ọjịugo secure and working properly.</li>
+  </ul>
+  <p>We rely on your consent (for the waitlist, letters and location), on what’s needed to provide the diary you signed up for, and on our legitimate interest in keeping the service safe. We never sell your information or use it for advertising.</p>
+
+  <h2 id="location">4. your location</h2>
+  <p>The app only uses your phone’s location when you tap <strong>“use where I am now”</strong>, and only after you allow it. Your phone’s own map service (Apple or Google) turns the position into a place name. If you search for a place by typing, what you type is sent to a free place-search service called Photon.</p>
+  <p>To show <strong>birds seen near you lately</strong>, the app uses the last place you picked (or your phone’s last known position, if you’ve already allowed location). We round it to about 1 km before it’s sent — through our own server — to eBird, so they never learn exactly where you were.</p>
+
+  <h2 id="services">5. services we rely on</h2>
+  <p>A few trusted services help run ọjịugo. They only receive what they need to do their part:</p>
+  <ul>
+    <li><strong>Supabase</strong> — hosts our database, sign-in and photo storage, and runs our small server functions.</li>
+    <li><strong>Cloudflare</strong> — hosts this website.</li>
+    <li><strong>Google</strong> — stores waitlist sign-ups and contact messages in a private Google Sheet.</li>
+    <li><strong>eBird</strong> (Cornell Lab of Ornithology) — receives rounded locations to tell us which birds were reported nearby.</li>
+    <li><strong>iNaturalist</strong> — receives the bird names you look up, and gives back names, photos and short descriptions.</li>
+    <li><strong>xeno-canto</strong> — receives bird names, and gives back recordings of their songs and calls.</li>
+    <li><strong>Photon</strong> (komoot, using OpenStreetMap) — receives the place names you search for.</li>
+    <li><strong>Apple and Google</strong> — your phone’s own services handle notifications and turning a position into a place name.</li>
+  </ul>
+  <p>Some of these companies store data outside Nigeria (for example in Europe or the United States). Where that happens, we rely on their security and data-protection commitments to keep it protected to the standard Nigerian law expects.</p>
+
+  <h2 id="sharing">6. who sees your diary</h2>
+  <p>Only you. Your diary pages and photos are private to your account. Nothing is shared unless you choose to — for example, by downloading a birdie card and posting it yourself. We may share information if the law requires it, or to protect people’s safety, and we’d tell you where we’re allowed to.</p>
+
+  <h2 id="keep">7. how long we keep things</h2>
+  <ul>
+    <li>your diary and account: for as long as you have an account. When you <strong>delete your diary</strong> in the app (nestkeeping → delete account), your pages, photos and account are permanently removed from our servers.</li>
+    <li>waitlist and letter emails: until you ask us to remove you, or until we stop sending.</li>
+    <li>contact messages: for as long as we need them to help you, then deleted within 12 months.</li>
+    <li>the app also keeps a copy of your diary on your phone so it works without signal; deleting the app removes that copy.</li>
+  </ul>
+
+  <h2 id="rights">8. your rights</h2>
+  <p>You can ask us to:</p>
+  <ul>
+    <li>show you the information we hold about you, or give you a copy;</li>
+    <li>correct anything that’s wrong;</li>
+    <li>delete your information;</li>
+    <li>stop using it for a particular purpose, or withdraw your consent (for example, to letters or location).</li>
+  </ul>
+  <p>Most of this you can do yourself in the app. For anything else, <a href="/contact">contact us</a> and we’ll reply within 30 days. If you’re unhappy with how we’ve handled your information, you can complain to the Nigeria Data Protection Commission (ndpc.gov.ng).</p>
+
+  <h2 id="safety">9. keeping it safe</h2>
+  <p>Your information travels encrypted, your password is never stored in readable form, and each person can only reach their own diary and photos. No system is perfect, but we take care, and we’ll tell you promptly if something goes wrong that affects you.</p>
+
+  <h2 id="children">10. children</h2>
+  <p>ọjịugo isn’t meant for children under 13, and we don’t knowingly collect their information. If you think a child has signed up, <a href="/contact">let us know</a> and we’ll delete it.</p>
+
+  <h2 id="changes">11. changes to this policy</h2>
+  <p>If we change how we handle your information, we’ll update this page and the date at the top. For big changes, we’ll tell you in the app or by email before they take effect.</p>
+
+  <h2 id="contact">12. contact us</h2>
+  <p>Questions about your privacy? Write to us through our <a href="/contact">contact page</a> and choose “privacy & my data”.</p>
+</LegalPage>

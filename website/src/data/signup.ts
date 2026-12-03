@@ -19,3 +19,18 @@ export async function saveEmail(email: string, list: string): Promise<boolean> {
     return false;
   }
 }
+
+/** A message from the contact page — lands in the "messages" tab of the same Google Sheet. */
+export async function saveMessage(m: { name: string; email: string; topic: string; message: string }): Promise<boolean> {
+  if (!SHEET_URL) { console.warn('[ọjịugo] SHEET_URL is empty — message not saved'); return true; }
+  try {
+    await fetch(SHEET_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      body: new URLSearchParams({ kind: 'message', name: m.name.trim(), email: m.email.trim(), topic: m.topic, message: m.message.trim(), page: location.pathname }),
+    });
+    return true;
+  } catch {
+    return false;
+  }
+}

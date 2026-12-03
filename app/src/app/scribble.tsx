@@ -7,6 +7,7 @@ import { BackLink, Button, T } from '../components/ui';
 import { Line, OutlineButton, Plus, SectionLabel, Stamp } from '../components/form';
 import { useToast } from '../components/Toast';
 import { PlaceField } from '../components/PlaceField';
+import { BirdNameField } from '../components/BirdNameField';
 import { addEntry, loadEntries, newMilestones, parseStamp, stampTime } from '../lib/entries';
 import { storage } from '../lib/storage';
 import { useTheme } from '../theme/ThemeProvider';
@@ -96,7 +97,7 @@ export default function QuickScribble() {
 
         <View style={{ gap: space.xs }}>
           <SectionLabel note="completely fine if not">know its name?</SectionLabel>
-          <Line value={name} onChangeText={setName} placeholder="it’s fine not to know" autoCapitalize="words" />
+          <BirdNameField value={name} onChange={setName} />
           <T v="caption" color={colors.textSubtle} style={{ marginTop: space.xs }}>birds with no name land in the diary as a mystery bird — ID it any time</T>
         </View>
 

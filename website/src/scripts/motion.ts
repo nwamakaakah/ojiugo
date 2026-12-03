@@ -125,8 +125,9 @@ if (reduce) {
     // …and on its own every few seconds while it's on screen (it can only chirp once the visitor has clicked or tapped somewhere — browsers keep pages silent until then)
     let seen = false;
     new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(el);
-    const again = () => setTimeout(() => { if (seen && !document.hidden) flap(); again(); }, rand(3800, 6200));
-    setTimeout(() => { if (seen) flap(); again(); }, 1400);
+    // on its own it flaps quietly — sound only when someone hovers or taps (no surprise noise for birders listening out)
+    const again = () => setTimeout(() => { if (seen && !document.hidden) flap(false); again(); }, rand(3800, 6200));
+    setTimeout(() => { if (seen) flap(false); again(); }, 1400);
   });
 
   /* ---------- below the first screen: just parallax ---------- */

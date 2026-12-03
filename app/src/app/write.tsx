@@ -10,6 +10,7 @@ import { Icon } from '../components/Icon';
 import { Choice, Feather, FeelingChip, Line, SectionLabel } from '../components/form';
 import { useToast } from '../components/Toast';
 import { PlaceField } from '../components/PlaceField';
+import { BirdNameField } from '../components/BirdNameField';
 import { FramePhoto } from '../components/FramePhoto';
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import { BREEDING, COUNTS, FEELINGS, SIZES, addEntry, getEntry, loadEntries, newMilestones, parseStamp, updateEntry, type Entry, type Feeling } from '../lib/entries';
@@ -132,7 +133,7 @@ export default function Write() {
 
         <View style={group}>
           <SectionLabel note="completely fine if not">know its name?</SectionLabel>
-          <Line value={name} onChangeText={setName} placeholder="it’s fine not to know" autoCapitalize="words" />
+          <BirdNameField value={name} onChange={setName} />
           <T v="caption" color={colors.textSubtle}>birds with no name land in the diary as a mystery bird — ID it any time</T>
         </View>
         <View style={group}>

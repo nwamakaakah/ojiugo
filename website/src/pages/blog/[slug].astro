@@ -3,19 +3,18 @@ import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import CropImage from '../../components/CropImage.astro';
 import { shortDate } from '../../utils';
-import { BLOG_COMING_SOON } from '../../data/flags';
+import { isLive } from '../../data/flags';
 
 export async function getStaticPaths() {
-  // while the blog is "coming soon" the articles aren't published at all
-  if (BLOG_COMING_SOON) return [];
-  const posts = await getCollection('blog');
+  // only published articles get a page (drafts stay private)
+  const posts = await getCollection('blog', isLive);
   return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
 }
 const { post } = Astro.props;
 const { Content } = await render(post);
 const d = post.data;
 ---
-<Base title={d.title} description={d.summary} header="back" backHref="/blog" backLabel="back to birdie blog">
+<Base title={d.title} description={d.summary} image={d.image} imageAlt={d.imageAlt || d.title} article={{ published: d.date, modified: d.updated, author: d.author === 'nwamaka' ? 'Nwamaka Akah' : d.author }} header="back" backHref="/blog" backLabel="back to birdie blog">
   <section class="section top">
     <div class="read head">
       <h1>{d.title}</h1>

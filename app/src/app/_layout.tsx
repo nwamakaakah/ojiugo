@@ -11,7 +11,9 @@ import { AuthProvider } from '../lib/auth';
 import { ToastProvider } from '../components/Toast';
 import { ConfirmProvider } from '../components/Confirm';
 import { BlurTarget, BlurTargetProvider } from '../components/BlurTarget';
-import { startSync } from '../lib/sync';
+import { onEntriesChange, startSync } from '../lib/sync';
+import { listenForTaps, refreshReminders } from '../lib/reminders';
+import { AppState } from 'react-native';
 import { SoundCues } from '../lib/feedback';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -43,6 +45,16 @@ export default function Layout() {
   const [loaded] = useFonts({ Mali_400Regular, Mali_500Medium, Mali_600SemiBold, Mali_700Bold, Caveat_700Bold });
   useEffect(() => { if (loaded) SplashScreen.hideAsync().catch(() => {}); }, [loaded]);
   useEffect(() => { startSync(); }, []);
+  // reminders: re-plan when the diary changes or the app comes back, and open the right screen when one is tapped
+  useEffect(() => {
+    let t: ReturnType<typeof setTimeout> | undefined;
+    const soon = () => { clearTimeout(t); t = setTimeout(() => { refreshReminders(); }, 1500); };
+    soon();
+    const off = onEntriesChange(soon);
+    const app = AppState.addEventListener('change', (s) => { if (s === 'active') soon(); });
+    const taps = listenForTaps();
+    return () => { clearTimeout(t); off(); app.remove(); taps(); };
+  }, []);
   if (!loaded) return null;
   return (
     <SafeAreaProvider>

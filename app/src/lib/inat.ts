@@ -1,0 +1,112 @@
+import { useEffect, useState } from 'react';
+import { storage } from './storage';
+
+/**
+ * Bird names, photos and short descriptions from iNaturalist (api.inaturalist.org — free, no key).
+ * Birds only (taxon 3 = Aves), species level, English names.
+ *
+ * Photos: only openly licensed ones (Creative Commons / public domain) are used, always shown with their credit.
+ * Descriptions come from Wikipedia via iNaturalist, credited the same way.
+ * Results are kept on the phone for a month, so each bird is only looked up once and works offline after.
+ */
+const API = 'https://api.inaturalist.org/v1';
+const BIRDS = '3';
+const MONTH = 30 * 24 * 60 * 60 * 1000;
+
+export type BirdPhoto = { url: string; thumb: string; credit: string };
+export type BirdHit = { id: number; common: string; scientific: string; thumb?: string };
+export type BirdDetails = {
+  id: number;
+  common: string;
+  scientific: string;
+  about?: string;          // a few plain sentences
+  wikipedia?: string;      // link for "read more"
+  photos: BirdPhoto[];
+  status?: string;         // e.g. "least concern"
+};
+
+type Photo = { url?: string; square_url?: string; medium_url?: string; large_url?: string; attribution?: string; license_code?: string | null };
+type Taxon = {
+  id: number; name: string; rank: string; preferred_common_name?: string;
+  default_photo?: Photo | null; taxon_photos?: { photo: Photo }[];
+  wikipedia_summary?: string | null; wikipedia_url?: string | null;
+  conservation_status?: { status_name?: string; authority?: string } | null;
+};
+
+const open = (p?: Photo | null) => !!p && !!p.license_code;          // skip "all rights reserved" photos
+// iNaturalist photo links end in square.jpg / medium.jpg / large.jpg — any one gives the others
+const size = (p: Photo, s: 'square' | 'medium' | 'large') =>
+  p[`${s}_url` as const] ?? (p.url ?? p.square_url ?? p.medium_url ?? '').replace(/\/(square|small|thumb|medium|large|original)\./, `/${s}.`);
+const toPhoto = (p: Photo): BirdPhoto => ({
+  url: size(p, 'large'),
+  thumb: size(p, 'square'),
+  credit: (p.attribution ?? '').replace(/\s*\(c\)\s*/i, '© ').replace(/, some rights reserved/i, '').trim(),
+});
+const cap = (s: string) => s.replace(/(^|\s|-)\p{L}/gu, (m) => m.toUpperCase());
+
+// "<b>Robin</b> is a small … bird.<br>" → the first few plain sentences
+function plain(html?: string | null, max = 3) {
+  if (!html) return undefined;
+  const text = html.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+    .replace(/\[\d+\]/g, '').replace(/\s+/g, ' ').trim();
+  const sentences = text.match(/[^.!?]+[.!?]+(\s|$)/g) ?? [text];
+  return sentences.slice(0, max).join('').trim();
+}
+
+async function get<T>(path: string, params: Record<string, string>, signal?: AbortSignal): Promise<T> {
+  const res = await fetch(`${API}${path}?${new URLSearchParams({ locale: 'en', ...params })}`, { signal, headers: { Accept: 'application/json' } });
+  if (!res.ok) throw new Error(`iNaturalist ${res.status}`);
+  return res.json() as Promise<T>;
+}
+
+/** Bird names that match what's typed, with a small photo — for "know its name?". */
+export async function searchBirds(q: string, signal?: AbortSignal): Promise<BirdHit[]> {
+  const { results } = await get<{ results: Taxon[] }>('/taxa/autocomplete', { q, taxon_id: BIRDS, rank: 'species', per_page: '6' }, signal);
+  return results
+    .filter((t) => t.rank === 'species')
+    .map((t) => ({ id: t.id, common: cap(t.preferred_common_name ?? t.name), scientific: t.name, thumb: open(t.default_photo) ? size(t.default_photo!, 'square') : undefined }));
+}
+
+const key = (name: string) => `ojiugo.inat.${name.trim().toLowerCase()}`;
+
+/** Everything for a bird's page, looked up by the name in the diary (common or scientific). */
+export async function birdDetails(name: string): Promise<BirdDetails | null> {
+  const cached = await storage.get<{ at: number; d: BirdDetails | null } | null>(key(name), null);
+  if (cached && Date.now() - cached.at < MONTH) return cached.d;
+
+  const { results } = await get<{ results: Taxon[] }>('/taxa', { q: name, taxon_id: BIRDS, rank: 'species', per_page: '1', is_active: 'true' });
+  const hit = results[0];
+  let d: BirdDetails | null = null;
+  if (hit) {
+    const { results: [t] } = await get<{ results: Taxon[] }>(`/taxa/${hit.id}`, {});
+    const photos = [t.default_photo, ...(t.taxon_photos ?? []).map((x) => x.photo)]
+      .filter(open).map((p) => toPhoto(p!))
+      .filter((p, i, all) => p.url && all.findIndex((q) => q.url === p.url) === i)
+      .slice(0, 4);
+    const cs = t.conservation_status;
+    d = {
+      id: t.id,
+      common: cap(t.preferred_common_name ?? t.name),
+      scientific: t.name,
+      about: plain(t.wikipedia_summary),
+      wikipedia: t.wikipedia_url ?? undefined,
+      photos,
+      status: cs?.status_name && /iucn/i.test(cs.authority ?? '') ? cs.status_name.toLowerCase() : undefined,
+    };
+  }
+  await storage.set(key(name), { at: Date.now(), d });
+  return d;
+}
+
+/** For screens: undefined while loading, null if iNaturalist doesn't know it (or there's no signal). */
+export function useBirdDetails(name?: string) {
+  const [d, setD] = useState<BirdDetails | null | undefined>(undefined);
+  useEffect(() => {
+    if (!name?.trim()) { setD(null); return; }
+    let live = true;
+    setD(undefined);
+    birdDetails(name).then((x) => { if (live) setD(x); }).catch(() => { if (live) setD(null); });
+    return () => { live = false; };
+  }, [name]);
+  return d;
+}

@@ -8,7 +8,7 @@ import { shortDate } from '../../utils';
 const entries = (await getCollection('fieldlog')).sort((a, b) => b.data.seen.valueOf() - a.data.seen.valueOf());
 const states = [...new Set(entries.map((e) => e.data.state))].sort();
 ---
-<Base title="my fieldlog">
+<Base title="my fieldlog" description="birds I’ve seen around Anambra — sightings, photos and sounds from my own ọjịugo diary.">
   <section class="section intro">
     <div class="intro-text">
       <p class="t-overline">My nigeria field log</p>

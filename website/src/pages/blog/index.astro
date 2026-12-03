@@ -4,11 +4,13 @@ import Base from '../../layouts/Base.astro';
 import Newsletter from '../../components/Newsletter.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import CropImage from '../../components/CropImage.astro';
-import { BLOG_COMING_SOON } from '../../data/flags';
+import { isLive } from '../../data/flags';
 
-const posts = (await getCollection('blog')).sort((a, b) => a.data.order - b.data.order);
+// newest first; drafts (and anything dated in the future) stay hidden
+const posts = (await getCollection('blog', isLive)).sort((a, b) => b.data.date.getTime() - a.data.date.getTime() || a.data.order - b.data.order);
+const BLOG_COMING_SOON = posts.length === 0;
 ---
-<Base title="birdie blog">
+<Base title="birdie blog" description="little guides for noticing more birds, keeping a bird diary and getting to know the birds of Nigeria and West Africa.">
   <section class="section hero">
     <div class="inner hero-inner">
       <p class="t-overline"><span class="d">Learn about birding</span><span class="m">your cosy bird diary</span></p>

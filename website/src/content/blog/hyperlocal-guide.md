@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "a hyperlocal guide to neighborhood birds"
 summary: "discover which species live closest to you and where to spot them on your daily walks."
 date: 2026-07-05

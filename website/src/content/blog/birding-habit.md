@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "building a birding habit as a 9-5er"
 summary: "simple strategies for fitting birding into a busy weekday schedule without missing a beat."
 date: 2026-06-20

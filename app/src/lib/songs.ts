@@ -1,0 +1,34 @@
+import { useEffect, useState } from 'react';
+import { supabase } from './supabase';
+import { storage } from './storage';
+
+/**
+ * Songs and calls for a bird, from xeno-canto via our Supabase function (which holds the key).
+ * Nigerian and West African recordings come first. Kept on the phone for a month.
+ */
+export type Song = { kind: string; place: string; length: string; url: string; credit: string; licence: string; page: string };
+
+const MONTH = 30 * 24 * 60 * 60 * 1000;
+
+export async function birdSongs(scientific?: string, common?: string): Promise<Song[] | null> {
+  if (!supabase || !(scientific || common)) return null;
+  const k = `ojiugo.songs.${(scientific || common)!.toLowerCase()}`;
+  const cached = await storage.get<{ at: number; songs: Song[] } | null>(k, null);
+  if (cached && Date.now() - cached.at < MONTH) return cached.songs;
+  const { data, error } = await supabase.functions.invoke<{ recordings: Song[] }>('birdsong', { body: { scientific, common } });
+  if (error || !data?.recordings) return cached?.songs ?? null;
+  await storage.set(k, { at: Date.now(), songs: data.recordings });
+  return data.recordings;
+}
+
+export function useBirdSongs(scientific?: string, common?: string) {
+  const [songs, setSongs] = useState<Song[] | null>(null);
+  useEffect(() => {
+    let live = true;
+    setSongs(null);
+    if (!scientific && !common) return;
+    birdSongs(scientific, common).then((s) => { if (live) setSongs(s); }).catch(() => {});
+    return () => { live = false; };
+  }, [scientific, common]);
+  return songs;
+}

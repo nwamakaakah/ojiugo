@@ -1,6 +1,6 @@
 import { Photo } from '../components/Photo';
 import { useState } from 'react';
-import { ScrollView, StyleSheet, View, useWindowDimensions, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
+import { ActivityIndicator, ScrollView, StyleSheet, View, useWindowDimensions, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { Press as Pressable } from '../components/Press';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { SvgXml } from 'react-native-svg';
@@ -11,6 +11,12 @@ import { BirdThumb } from '../components/BirdThumb';
 import { collection, shortDate, updateEntry, useEntries } from '../lib/entries';
 import { nameMystery } from '../lib/naming';
 import { speciesInfo } from '../lib/species';
+import { useBirdDetails } from '../lib/inat';
+import { sameBird, seenAgo, useNearbyBirds } from '../lib/ebird';
+import { useBirdSongs } from '../lib/songs';
+import { useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
+
+import { Linking } from 'react-native';
 import { useTheme } from '../theme/ThemeProvider';
 import { radius, space } from '../theme/tokens';
 
@@ -22,8 +28,40 @@ export default function Bird() {
   const all = useEntries() ?? [];
   const mystery = entryId ? all.find((e) => e.id === entryId) : undefined;
   const s = collection(all).find((x) => x.name.toLowerCase() === name.toLowerCase());
-  const info = speciesInfo(name);
-  const photos = (s?.entries ?? []).filter((e) => e.photo).map((e) => ({ uri: e.photo!, focus: e.photoFocus }));
+  const own = speciesInfo(name);
+  const inat = useBirdDetails(name);           // undefined while looking it up, null if unknown / offline
+  const near = (useNearbyBirds() ?? []).find((b) => sameBird(b, name) || (!!inat?.scientific && sameBird(b, inat.scientific)));
+  // your own notes win; iNaturalist fills the gaps
+  const info = {
+    scientific: own.scientific ?? inat?.scientific,
+    about: own.about ?? inat?.about,
+    facts: [
+      ...(own.facts ?? (inat?.status ? [{ label: 'survival outlook', value: inat.status }] : [])),
+      ...(near ? [{ label: 'last seen near you', value: seenAgo(near.seen) }] : []),
+    ],
+    recordings: own.recordings,
+  };
+  // songs & calls from xeno-canto — asked for once iNaturalist has given us the proper (scientific) name
+  const ready = !!own.scientific || inat !== undefined;
+  const songs = useBirdSongs(ready ? info.scientific : undefined, ready ? name : undefined);
+  const recordings = own.recordings?.length ? own.recordings.map((r) => ({ ...r, url: r.url ?? '', credit: '', licence: '' })) : songs ?? [];
+  // one player for the page: tap a recording to play, tap again to pause
+  const player = useAudioPlayer(null);
+  const status = useAudioPlayerStatus(player);
+  const [current, setCurrent] = useState<number | null>(null);
+  const toggle = (i: number) => {
+    const r = recordings[i];
+    if (!r?.url) return;
+    try {
+      if (current === i) { if (status.playing) player.pause(); else player.play(); return; }
+      player.replace({ uri: r.url }); player.play(); setCurrent(i);
+    } catch { /* couldn't play — leave it */ }
+  };
+  // your photos first, then reference photos from iNaturalist (each with its credit)
+  const photos: { uri: string; focus?: { x: number; y: number }; credit?: string }[] = [
+    ...(s?.entries ?? []).filter((e) => e.photo).map((e) => ({ uri: e.photo!, focus: e.photoFocus })),
+    ...(inat?.photos ?? []).map((p) => ({ uri: p.url, credit: p.credit })),
+  ];
   const [slide, setSlide] = useState(0);
   const slideW = width - space.lg * 2;
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => setSlide(Math.round(e.nativeEvent.contentOffset.x / slideW));
@@ -41,6 +79,9 @@ export default function Bird() {
           ) : (
             <View style={[styles.photo, { backgroundColor: colors.softNeutralFill }]}><BirdThumb size={96} /></View>
           )}
+          {photos[slide]?.credit ? (
+            <T v="caption" color={colors.textLight} numberOfLines={1}>photo {photos[slide].credit} • iNaturalist</T>
+          ) : null}
           {photos.length > 1 ? (
             <View style={styles.dots}>
               {photos.map((p, i) => <View key={i} style={[styles.dot, i === slide && styles.dotOn, { backgroundColor: i === slide ? colors.actionPrimary : colors.borderDefault }]} />)}
@@ -53,17 +94,29 @@ export default function Bird() {
           {info.scientific ? <T v="bodySm" color={colors.textSubtle} style={{ fontStyle: 'italic' }}>{info.scientific}</T> : null}
         </View>
 
-        {info.recordings?.length ? (
+        {recordings.length ? (
           <View style={{ gap: space.md }}>
             <T v="overline" color={colors.textLight}>songs & calls</T>
-            {info.recordings.map((r, i) => (
-              <View key={i} style={[styles.rec, { backgroundColor: colors.surfacePage }]}>
-                <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: colors.actionPrimary, alignItems: 'center', justifyContent: 'center', paddingLeft: 3 }}><Icon name="play" color={colors.textOnPrimary} size={17} /></View>
-                <View style={{ flex: 1 }}><T v="label">{r.kind}</T><T v="bodySm" color={colors.textLight}>{r.place}</T></View>
-                <T v="caption" color={colors.textLight}>{r.length}</T>
-              </View>
-            ))}
-            <T v="caption" color={colors.textLight}>recordings via Xeno-canto • songs & calls vary by region</T>
+            {recordings.map((r, i) => {
+              const on = current === i && status.playing;
+              const waiting = current === i && !status.isLoaded;
+              return (
+                <Pressable key={i} accessibilityRole="button" accessibilityLabel={`${on ? 'pause' : 'play'} ${r.kind}`} onPress={() => toggle(i)}
+                  style={[styles.rec, { backgroundColor: colors.surfacePage }]}>
+                  <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: colors.actionPrimary, alignItems: 'center', justifyContent: 'center', paddingLeft: on || waiting ? 0 : 3 }}>
+                    {waiting ? <ActivityIndicator size="small" color={colors.textOnPrimary} />
+                      : on ? <View style={{ flexDirection: 'row', gap: 4 }}><View style={[styles.bar, { backgroundColor: colors.textOnPrimary }]} /><View style={[styles.bar, { backgroundColor: colors.textOnPrimary }]} /></View>
+                      : <Icon name="play" color={colors.textOnPrimary} size={17} />}
+                  </View>
+                  <View style={{ flex: 1 }}>
+                    <T v="label">{r.kind}</T>
+                    <T v="bodySm" color={colors.textLight} numberOfLines={1}>{[r.place, r.credit && `© ${r.credit}`].filter(Boolean).join(' • ')}</T>
+                  </View>
+                  <T v="caption" color={colors.textLight}>{r.length}</T>
+                </Pressable>
+              );
+            })}
+            <T v="caption" color={colors.textLight}>recordings via xeno-canto{recordings[0]?.licence ? ` (${recordings[0].licence})` : ''} • songs & calls vary by region</T>
           </View>
         ) : null}
 
@@ -71,6 +124,11 @@ export default function Bird() {
           <View style={{ gap: space.md }}>
             <T v="overline" color={colors.textLight}>about</T>
             <T v="bodyLg" style={{ fontSize: 17, lineHeight: 28 }}>{info.about}</T>
+            {!own.about && inat?.wikipedia ? (
+              <Pressable accessibilityRole="link" onPress={() => Linking.openURL(inat.wikipedia!)} style={{ alignSelf: 'flex-start' }}>
+                <T v="caption" color={colors.textLight}>from Wikipedia • <T v="caption" color={colors.textInteractive}>read more</T></T>
+              </Pressable>
+            ) : null}
           </View>
         ) : null}
 
@@ -85,6 +143,7 @@ export default function Bird() {
                 </View>
               ))}
             </View>
+            {near ? <T v="caption" color={colors.textLight}>reported at {near.place} • sightings from eBird</T> : null}
           </View>
         ) : null}
 
@@ -122,6 +181,7 @@ const styles = StyleSheet.create({
   dotOn: { width: 32 },
   rec: { flexDirection: 'row', alignItems: 'center', gap: space.md, padding: space.md, borderRadius: radius.lg },
   play: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
+  bar: { width: 4, height: 14, borderRadius: 2 },
   facts: { flexDirection: 'row', flexWrap: 'wrap', gap: space.md },
   decide: { flexDirection: 'row', alignItems: 'center', gap: space.sm, padding: space.lg, borderTopWidth: StyleSheet.hairlineWidth },
   no: { paddingHorizontal: space.md, paddingVertical: space.md },
