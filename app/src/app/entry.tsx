@@ -5,6 +5,7 @@ import { Press as Pressable } from '../components/Press';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useLocalSearchParams } from 'expo-router';
 import { captureRef } from 'react-native-view-shot';
+import { cardLine, useBirdDetails } from '../lib/inat';
 import * as MediaLibrary from 'expo-media-library';
 import * as Sharing from 'expo-sharing';
 import { BackLink, T } from '../components/ui';
@@ -34,6 +35,10 @@ export default function EntryDetail() {
   const [sharing, setSharing] = useState(false);
   const [look, setLook] = useState<CardStyle>('leafy');
   const cardRef = useRef<ComponentRef<typeof View>>(null);
+  // the card's short line comes from the bird's real description (iNaturalist / Wikipedia); your own words if there's none
+  const details = useBirdDetails(e?.species ?? undefined);
+  const fromInfo = cardLine(details);
+  const line = fromInfo ? fromInfo.charAt(0).toUpperCase() + fromInfo.slice(1) : undefined;
   // web: the card picture is made as soon as the card is on screen (and again if the look changes), so tapping
   // "download card" can open the share sheet straight away — browsers only allow that right after a tap
   const prepared = useRef<Promise<string> | null>(null);
@@ -154,7 +159,7 @@ export default function EntryDetail() {
                 <Choice label="leafy" on={look === 'leafy'} onPress={() => setLook('leafy')} />
                 <Choice label="torn page" on={look === 'torn'} onPress={() => setLook('torn')} />
               </View>
-              <View ref={cardRef} collapsable={false}><BirdieCard entry={e} width={winW} look={look} /></View>
+              <View ref={cardRef} collapsable={false}><BirdieCard entry={e} width={winW} look={look} blurb={line} /></View>
             </ScrollView>
             <SafeAreaView edges={['bottom']} style={{ flexDirection: 'row', gap: space.md, paddingHorizontal: space.lg, paddingTop: space.md, paddingBottom: space.md }}>
               <Pressable accessibilityRole="button" onPress={() => setSharing(false)} style={[styles.sheetBtn, { borderWidth: 1, borderColor: colors.borderDefault }]}><T v="button">close</T></Pressable>

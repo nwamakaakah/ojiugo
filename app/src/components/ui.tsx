@@ -56,7 +56,7 @@ export function T({ v = 'bodyMd', color, style, children, ...rest }: { v?: keyof
 export function BackLink({ label = 'back', onPress }: { label?: string; onPress?: () => void }) {
   const { colors } = useTheme();
   return (
-    <Pressable accessibilityRole="button" onPress={onPress ?? (() => (router.canGoBack() ? router.back() : router.replace('/welcome')))} style={styles.back} hitSlop={12}>
+    <Pressable accessibilityRole="button" onPress={onPress ?? (() => (router.canGoBack() ? router.back() : router.replace('/')))}  /* nothing to go back to (e.g. after a reload): home decides — your diary, or welcome if signed out */ style={styles.back} hitSlop={12}>
       <ArrowIcon color={colors.iconDefault} back />
       <T v="ui" color={colors.textDefault}>{label}</T>
     </Pressable>

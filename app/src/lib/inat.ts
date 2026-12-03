@@ -45,7 +45,9 @@ const size = (p: Photo, s: 'square' | 'medium' | 'large') =>
 const toPhoto = (p: Photo): BirdPhoto => ({
   url: size(p, 'large'),
   thumb: size(p, 'square'),
-  credit: (p.attribution ?? '').replace(/\s*\(c\)\s*/i, '© ').replace(/, some rights reserved/i, '').trim(),
+  credit: (p.attribution ?? '').replace(/\s*\(c\)\s*/i, '© ').replace(/, some rights reserved/i, '')
+    // "© Greg Lasley (CC BY-NC), uploaded by Greg Lasley" — say the name once
+    .replace(/^(©\s*)(.+?)(\s*\([^)]*\))?,\s*uploaded by\s+\2\s*$/i, '$1$2$3').trim(),
 });
 const cap = (s: string) => s.replace(/(^|\s|-)\p{L}/gu, (m) => m.toUpperCase());
 
@@ -96,7 +98,7 @@ export async function searchBirds(q: string, signal?: AbortSignal): Promise<Bird
     .map((t) => ({ id: t.id, common: cap(t.preferred_common_name ?? t.name), scientific: t.name, thumb: open(t.default_photo) ? size(t.default_photo!, 'square') : undefined }));
 }
 
-const key = (name: string) => `ojiugo.inat4.${name.trim().toLowerCase()}`;   // inat2: now with family & sightings count
+const key = (name: string) => `ojiugo.inat5.${name.trim().toLowerCase()}`;   // inat2: now with family & sightings count
 
 /** Everything for a bird's page, looked up by the name in the diary (common or scientific). */
 export async function birdDetails(name: string): Promise<BirdDetails | null> {
@@ -165,4 +167,27 @@ export function useOutlook(d: BirdDetails | null | undefined) {
     return () => { live = false; };
   }, [d]);
   return d?.status ?? wd;
+}
+
+/**
+ * A short line about the bird for the share card, taken from its real description:
+ * "The shikra (Tachyspiza badia) is a small bird of prey in the family Accipitridae found widely…"
+ *   → "a small bird of prey from the hawks, eagles & kites family"
+ */
+export function cardLine(d?: BirdDetails | null): string | undefined {
+  const first = d?.about?.split(/(?<=[.!?])\s+/)[0];
+  const m = first?.match(/\b(?:is|are|was)\s+(an?|one of the|the)\s+(.+)$/i);
+  if (!d || !m) return undefined;
+  let s = `${m[1].toLowerCase()} ${m[2]}`.replace(/[.!?]+$/, '').replace(/\s*\([^)]*\)/g, '');
+  s = s.replace(/^an? (?:species|kind|type) of (?:bird )?/, (x) => (x.includes('bird') ? 'a bird ' : 'a '));  // "a species of heron" → "a heron"
+  s = s.replace(/^a ([aeiou])/i, 'an $1');
+  s = s.replace(/\s+(?:in|of)\s+the\s+(?:bird\s+)?family\s+[A-Z][a-z]+/, d.family ? ` from the ${d.family} family` : '');
+  s = s.replace(/\bpasserine bird\b/, 'perching bird').replace(/\bpasserine\b/, 'perching bird');
+  // stop at the first aside ("…, which also includes…", "…found widely in…")
+  const stops = [', which', ', also', ', and', ' found ', ' native ', ' that ', ' where ', ' in the genus', ' in the crow genus'].map((b) => s.indexOf(b)).filter((i) => i > 5);
+  if (stops.length) s = s.slice(0, Math.min(...stops));
+  s = s.replace(/[,;:\s]+$/, '');
+  if (s.length < 32 && d.family && !s.includes(' family')) s = `${s} from the ${d.family} family`;
+  if (s.length > 80) s = s.slice(0, s.lastIndexOf(' ', 78)) + '…';
+  return s.trim();
 }

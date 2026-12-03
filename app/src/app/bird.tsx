@@ -98,7 +98,7 @@ export default function Bird() {
             <View style={[styles.photo, { backgroundColor: colors.softNeutralFill }]}><BirdThumb size={96} /></View>
           )}
           {photos[slide]?.credit ? (
-            <T v="caption" color={colors.textLight} numberOfLines={1}>photo {photos[slide].credit} • iNaturalist</T>
+            <T v="caption" color={colors.textLight}>photo {photos[slide].credit} • iNaturalist</T>
           ) : null}
           {photos.length > 1 ? (
             <View style={styles.dots}>
@@ -134,7 +134,7 @@ export default function Bird() {
                   </View>
                   <View style={{ flex: 1 }}>
                     <T v="label">{r.kind}</T>
-                    <T v="bodySm" color={colors.textLight} numberOfLines={1}>{[r.place, r.credit && `© ${r.credit}`].filter(Boolean).join(' • ')}</T>
+                    <T v="bodySm" color={colors.textLight}>{[r.place, r.credit && `© ${r.credit}`].filter(Boolean).join(' • ')}</T>
                   </View>
                   <T v="caption" color={colors.textLight}>{r.length}</T>
                 </Pressable>
