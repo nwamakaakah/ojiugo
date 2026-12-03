@@ -23,6 +23,8 @@ export type BirdDetails = {
   wikipedia?: string;      // link for "read more"
   photos: BirdPhoto[];
   status?: string;         // e.g. "least concern"
+  family?: string;         // e.g. "hawks, eagles & kites"
+  observed?: number;       // how many times it's been recorded on iNaturalist, worldwide
 };
 
 type Photo = { url?: string; square_url?: string; medium_url?: string; large_url?: string; attribution?: string; license_code?: string | null };
@@ -31,6 +33,8 @@ type Taxon = {
   default_photo?: Photo | null; taxon_photos?: { photo: Photo }[];
   wikipedia_summary?: string | null; wikipedia_url?: string | null;
   conservation_status?: { status_name?: string; authority?: string } | null;
+  observations_count?: number;
+  ancestors?: { rank: string; name: string; preferred_common_name?: string }[];
 };
 
 const open = (p?: Photo | null) => !!p && !!p.license_code;          // skip "all rights reserved" photos
@@ -53,6 +57,10 @@ function plain(html?: string | null, max = 3) {
   return sentences.slice(0, max).join('').trim();
 }
 
+// "Hawks, Eagles, and Kites" → "hawks, eagles & kites"
+const familyName = (a?: { name: string; preferred_common_name?: string }) =>
+  a ? (a.preferred_common_name ?? a.name).toLowerCase().replace(/,? and /, ' & ') : undefined;
+
 async function get<T>(path: string, params: Record<string, string>, signal?: AbortSignal): Promise<T> {
   const res = await fetch(`${API}${path}?${new URLSearchParams({ locale: 'en', ...params })}`, { signal, headers: { Accept: 'application/json' } });
   if (!res.ok) throw new Error(`iNaturalist ${res.status}`);
@@ -67,7 +75,7 @@ export async function searchBirds(q: string, signal?: AbortSignal): Promise<Bird
     .map((t) => ({ id: t.id, common: cap(t.preferred_common_name ?? t.name), scientific: t.name, thumb: open(t.default_photo) ? size(t.default_photo!, 'square') : undefined }));
 }
 
-const key = (name: string) => `ojiugo.inat.${name.trim().toLowerCase()}`;
+const key = (name: string) => `ojiugo.inat2.${name.trim().toLowerCase()}`;   // inat2: now with family & sightings count
 
 /** Everything for a bird's page, looked up by the name in the diary (common or scientific). */
 export async function birdDetails(name: string): Promise<BirdDetails | null> {
@@ -92,6 +100,8 @@ export async function birdDetails(name: string): Promise<BirdDetails | null> {
       wikipedia: t.wikipedia_url ?? undefined,
       photos,
       status: cs?.status_name && /iucn/i.test(cs.authority ?? '') ? cs.status_name.toLowerCase() : undefined,
+      family: familyName(t.ancestors?.find((a) => a.rank === 'family')),
+      observed: t.observations_count ?? undefined,
     };
   }
   await storage.set(key(name), { at: Date.now(), d });

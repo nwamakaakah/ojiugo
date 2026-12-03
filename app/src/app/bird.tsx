@@ -31,15 +31,21 @@ export default function Bird() {
   const s = collection(all).find((x) => x.name.toLowerCase() === name.toLowerCase());
   const own = speciesInfo(name);
   const inat = useBirdDetails(name);           // undefined while looking it up, null if unknown / offline
-  const near = (useNearbyBirds() ?? []).find((b) => sameBird(b, name) || (!!inat?.scientific && sameBird(b, inat.scientific)));
+  const nearby = useNearbyBirds();               // null until known (or no location yet)
+  const near = (nearby ?? []).find((b) => sameBird(b, name) || (!!inat?.scientific && sameBird(b, inat.scientific)));
   // your own notes win; iNaturalist fills the gaps
   const info = {
     scientific: own.scientific ?? inat?.scientific,
     about: own.about ?? inat?.about,
-    facts: [
-      ...(own.facts ?? (inat?.status ? [{ label: 'survival outlook', value: inat.status }] : [])),
-      ...(near ? [{ label: 'last seen near you', value: seenAgo(near.seen) }] : []),
-    ],
+    // the same four for every bird, from real data: iNaturalist (outlook, family, how often it's seen) and eBird (near you)
+    facts: inat
+      ? [
+          ...(inat.status ? [{ label: 'survival outlook', value: inat.status }] : []),
+          ...(inat.family ? [{ label: 'family', value: inat.family }] : []),
+          ...(inat.observed ? [{ label: 'seen worldwide', value: `${count(inat.observed)} times` }] : []),
+          ...(nearby ? [{ label: 'near you', value: near ? `seen ${seenAgo(near.seen)}` : 'not reported lately' }] : []),
+        ]
+      : own.facts ?? [],
     recordings: own.recordings,
   };
   // songs & calls from xeno-canto — asked for once iNaturalist has given us the proper (scientific) name
@@ -178,6 +184,9 @@ export default function Bird() {
     </SafeAreaView>
   );
 }
+
+// 48213 → "48k", 1520 → "1.5k", 312 → "312"
+const count = (n: number) => (n >= 1e6 ? `${(n / 1e6).toFixed(1).replace(/\.0$/, '')}m` : n >= 1e4 ? `${Math.round(n / 1e3)}k` : n >= 1e3 ? `${(n / 1e3).toFixed(1).replace(/\.0$/, '')}k` : String(n));
 
 function Dot({ i, pos, on, off }: { i: number; pos: SharedValue<number>; on: string; off: string }) {
   const st = useAnimatedStyle(() => {
