@@ -23,6 +23,13 @@
       html, body { height: 100%; }
       body { overflow: hidden; margin: 0; background: #F7F2E6; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
       #root { display: flex; height: 100%; flex: 1; }
+      /* the app draws its own underline for the field you're in, so the browser's focus box isn't needed */
+      input:focus, textarea:focus { outline: none; }
+      /* keep Chrome's autofill from painting saved emails light blue */
+      input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:focus {
+        -webkit-text-fill-color: currentColor; caret-color: currentColor;
+        transition: background-color 600000s 0s, color 600000s 0s;
+      }
       /* shown while the diary loads, replaced as soon as the app starts */
       .boot { flex: 1; display: flex; align-items: center; justify-content: center; }
       .boot img { width: 120px; height: auto; animation: boot-breathe 1.6s ease-in-out infinite; }

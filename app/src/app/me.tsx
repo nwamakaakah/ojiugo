@@ -17,8 +17,6 @@ export default function Profile() {
   const { user } = useAuth();
   const stats = useStats();
   const isNew = stats.sightings === 0;
-  // TODO: replace with the real leaderboard rank once flocks/leaderboard exist.
-  const rank = stats.sightings >= 20 ? 'top 100 birders' : stats.sightings >= 5 ? 'top 1k birders' : 'top 10k birders';
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.bgApp }} edges={['top']}>
@@ -33,10 +31,6 @@ export default function Profile() {
           <T v="bodyMd" color={colors.textSubtle}>
             {isNew ? 'brand new diary' : `keeping this diary since ${user?.createdAt ? monthYear(user.createdAt) : 'today'}`}
           </T>
-          <View style={[styles.rank, { borderColor: colors.borderDefault }]}>
-            <T v="ui">{rank}</T>
-            <ArrowIcon color={colors.iconDefault} />
-          </View>
         </View>
 
         <View style={{ flexDirection: 'row', gap: space.sm }}>
@@ -76,7 +70,6 @@ export default function Profile() {
 
 const styles = StyleSheet.create({
   nest: { alignSelf: 'flex-end', flexDirection: 'row', alignItems: 'center', gap: space.sm, paddingTop: space.lg },
-  rank: { flexDirection: 'row', alignItems: 'center', gap: space.sm, paddingHorizontal: space.md, height: 34, borderRadius: radius.pill, borderWidth: 1, borderStyle: 'dashed', marginTop: space.xs },
   stat: { flex: 1, alignItems: 'center', gap: space.sm, paddingVertical: space.lg, borderRadius: radius.lg },
   milestone: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingHorizontal: space.md, paddingVertical: space.md, borderRadius: radius.md },
   empty: { width: 32, height: 32, borderRadius: 16, borderWidth: 1, borderStyle: 'dashed' },

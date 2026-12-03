@@ -1,6 +1,7 @@
 import { Photo } from '../components/Photo';
 import { useState } from 'react';
-import { ActivityIndicator, ScrollView, StyleSheet, View, useWindowDimensions, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
+import { ActivityIndicator, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
+import Animated, { Extrapolation, interpolate, interpolateColor, runOnJS, useAnimatedScrollHandler, useAnimatedStyle, useSharedValue, type SharedValue } from 'react-native-reanimated';
 import { Press as Pressable } from '../components/Press';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { SvgXml } from 'react-native-svg';
@@ -57,14 +58,18 @@ export default function Bird() {
       player.replace({ uri: r.url }); player.play(); setCurrent(i);
     } catch { /* couldn't play — leave it */ }
   };
-  // your photos first, then reference photos from iNaturalist (each with its credit)
-  const photos: { uri: string; focus?: { x: number; y: number }; credit?: string }[] = [
-    ...(s?.entries ?? []).filter((e) => e.photo).map((e) => ({ uri: e.photo!, focus: e.photoFocus })),
-    ...(inat?.photos ?? []).map((p) => ({ uri: p.url, credit: p.credit })),
-  ];
+  // reference photos from iNaturalist (each with its credit). The birder's own photos live in "your sightings" below.
+  const photos: { uri: string; focus?: { x: number; y: number }; credit?: string }[] =
+    (inat?.photos ?? []).map((p) => ({ uri: p.url, credit: p.credit }));
   const [slide, setSlide] = useState(0);
   const slideW = width - space.lg * 2;
-  const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => setSlide(Math.round(e.nativeEvent.contentOffset.x / slideW));
+  // the dots follow your finger: the long one shrinks as the next one grows
+  const pos = useSharedValue(0);
+  const onScroll = useAnimatedScrollHandler((e) => {
+    pos.value = e.contentOffset.x / slideW;
+    const i = Math.round(pos.value);
+    if (i !== slide) runOnJS(setSlide)(i);
+  }, [slideW, slide]);
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.bgApp }} edges={['top', 'bottom']}>
@@ -73,9 +78,9 @@ export default function Bird() {
 
         <View style={{ gap: space.sm }}>
           {photos.length ? (
-            <ScrollView horizontal pagingEnabled showsHorizontalScrollIndicator={false} onMomentumScrollEnd={onScroll} style={{ borderRadius: radius.xl }}>
+            <Animated.ScrollView horizontal pagingEnabled decelerationRate="fast" showsHorizontalScrollIndicator={false} onScroll={onScroll} scrollEventThrottle={16} style={{ borderRadius: radius.xl }}>
               {photos.map((p, i) => <Photo key={`${p.uri}-${i}`} uri={p.uri} focus={p.focus} style={{ width: slideW, height: 240, borderRadius: radius.xl }} />)}
-            </ScrollView>
+            </Animated.ScrollView>
           ) : (
             <View style={[styles.photo, { backgroundColor: colors.softNeutralFill }]}><BirdThumb size={96} /></View>
           )}
@@ -84,7 +89,7 @@ export default function Bird() {
           ) : null}
           {photos.length > 1 ? (
             <View style={styles.dots}>
-              {photos.map((p, i) => <View key={i} style={[styles.dot, i === slide && styles.dotOn, { backgroundColor: i === slide ? colors.actionPrimary : colors.borderDefault }]} />)}
+              {photos.map((p, i) => <Dot key={i} i={i} pos={pos} on={colors.actionPrimary} off={colors.borderDefault} />)}
             </View>
           ) : null}
         </View>
@@ -174,11 +179,18 @@ export default function Bird() {
   );
 }
 
+function Dot({ i, pos, on, off }: { i: number; pos: SharedValue<number>; on: string; off: string }) {
+  const st = useAnimatedStyle(() => {
+    const near = interpolate(Math.abs(pos.value - i), [0, 1], [1, 0], Extrapolation.CLAMP);
+    return { width: 8 + 24 * near, backgroundColor: interpolateColor(near, [0, 1], [off, on]) };
+  });
+  return <Animated.View style={[styles.dot, st]} />;
+}
+
 const styles = StyleSheet.create({
   photo: { height: 240, borderRadius: radius.xl, alignItems: 'center', justifyContent: 'center' },
   dots: { flexDirection: 'row', justifyContent: 'center', gap: 4 },
   dot: { width: 8, height: 8, borderRadius: 4 },
-  dotOn: { width: 32 },
   rec: { flexDirection: 'row', alignItems: 'center', gap: space.md, padding: space.md, borderRadius: radius.lg },
   play: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
   bar: { width: 4, height: 14, borderRadius: 2 },

@@ -15,7 +15,9 @@ async function signedIn(req: Request) {
 const KEY = Deno.env.get('XC_KEY') ?? '';
 const cors = {
   'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+  // the web app (app.ojiugo.club) sends a few extra supabase headers; phones don't care about these
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-supabase-api-version, x-region, accept, accept-profile, content-profile',
+  'Access-Control-Max-Age': '86400',
   'Access-Control-Allow-Methods': 'POST, GET, OPTIONS',
 };
 function json(body: unknown, status = 200, maxAge = 0) {
@@ -55,9 +57,19 @@ Deno.serve(async (req) => {
     const common = String(p.common ?? '').trim().slice(0, 80);
     if (!scientific && !common) return json({ error: 'scientific or common name needed' }, 400);
 
-    const base = scientific ? `sp:"${scientific}"` : `en:"${common}"`;
-    let recs = await search(`${base} q:A`);
-    if (recs.length < 3) recs = recs.concat(await search(base));
+    // Names differ between projects (iNaturalist calls the Shikra "Tachyspiza badia", xeno-canto may still use
+    // "Accipiter badius"), so try the scientific name first, then genus + species, then the English name.
+    const [genus, epithet] = scientific.split(/\s+/);
+    const tries = [
+      ...(scientific ? [`sp:"${scientific}" q:A`, `sp:"${scientific}"`] : []),
+      ...(genus && epithet ? [`gen:${genus} sp:${epithet}`] : []),
+      ...(common ? [`en:"${common}" q:A`, `en:"${common}"`] : []),
+    ];
+    let recs: Rec[] = [];
+    for (const q of tries) {
+      recs = recs.concat(await search(q).catch(() => [] as Rec[]));
+      if (recs.filter((r) => r.file).length >= 3) break;
+    }
 
     // best first; one of each kind (song, call…) where we can, three at most
     const seen = new Set<string>(); const kinds = new Set<string>(); const picked: Rec[] = [];

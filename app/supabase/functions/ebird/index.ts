@@ -16,7 +16,9 @@ async function signedIn(req: Request) {
 const KEY = Deno.env.get('EBIRD_KEY') ?? '';
 const cors = {
   'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+  // the web app (app.ojiugo.club) sends a few extra supabase headers; phones don't care about these
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-supabase-api-version, x-region, accept, accept-profile, content-profile',
+  'Access-Control-Max-Age': '86400',
   'Access-Control-Allow-Methods': 'POST, GET, OPTIONS',
 };
 

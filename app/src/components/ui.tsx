@@ -110,7 +110,9 @@ export function Field({ label, error, hint, secure, ...input }: TextInputProps &
           placeholderTextColor={colors.textDisabled}
           onFocus={(e) => { setFocused(true); input.onFocus?.(e); }}
           onBlur={(e) => { setFocused(false); input.onBlur?.(e); }}
-          style={[type.bodyMd as TextStyle, styles.input, { color: colors.textDefault, outlineWidth: 0 }]}
+          style={[type.bodyMd as TextStyle, styles.input, { color: colors.textDefault, outlineWidth: 0, outlineStyle: 'none' } as unknown as TextStyle,
+            // on the web, the hand-drawn font has no password dot, so hidden passwords use the phone's own font
+            secure && hidden && Platform.OS === 'web' ? ({ fontFamily: 'system-ui, -apple-system, sans-serif', letterSpacing: 2 } as TextStyle) : null]}
         />
         {secure ? (
           <Pressable accessibilityRole="button" accessibilityLabel={hidden ? 'show password' : 'hide password'} onPress={() => setHidden(!hidden)} hitSlop={10}>

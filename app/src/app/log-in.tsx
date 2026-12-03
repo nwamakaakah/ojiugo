@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { View } from 'react-native';
 import { Press as Pressable } from '../components/Press';
 import { router } from 'expo-router';
-import { BackLink, Button, Divider, Field, Heading, Notice, Screen, SocialRow, T } from '../components/ui';
+import { BackLink, Button, Field, Heading, Notice, Screen, T } from '../components/ui';
 import { useAuth } from '../lib/auth';
 import { useTheme } from '../theme/ThemeProvider';
 import { space } from '../theme/tokens';
@@ -14,7 +14,6 @@ export default function LogIn() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | undefined>();
   const [busy, setBusy] = useState(false);
-  const [note, setNote] = useState<string | null>(null);
 
   const submit = async () => {
     if (!email.trim() || !password) return setError('pop in your email and password first');
@@ -44,9 +43,6 @@ export default function LogIn() {
       <View style={{ flex: 1, minHeight: space['3xl'] }} />
       <View style={{ gap: space.lg }}>
         <Button title="open my diary" onPress={submit} loading={busy} />
-        <Divider label="or continue with" />
-        <SocialRow onPress={() => setNote('google and apple sign-in switch on once your supabase project is connected')} />
-        {note ? <Notice>{note}</Notice> : null}
         <Button variant="ghost" title="i don't have a diary - get one" onPress={() => router.replace('/sign-up')} />
       </View>
     </Screen>
