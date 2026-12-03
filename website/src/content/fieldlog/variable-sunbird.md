@@ -20,8 +20,4 @@ photos:
   - { src: /images/fieldlog/variable-sunbird-2.jpg, label: "juvenile male", alt: "a young male variable sunbird perched on a bare branch against a blue sky", focus: "62% 48%" }
 sounds: []
 summary: "A tiny, jewel-bright sunbird of gardens and fences — how to recognise the variable sunbird, what it sounds like, and where to see it in Nigeria."
-family: "sunbirds (Nectariniidae)"
-identify: "Tiny, about 10 cm long, with a thin, curved bill for sipping nectar. Adult males have a glossy metallic green head and back, a purple-blue band across the breast and a bright yellow belly. Females are plain olive-grey above and pale yellowish below, with a faint pale stripe over the eye. Young males look like females with patches of shiny green or blue coming through."
-voice: "A busy, high-pitched twittering song, and sharp 'tsik' calls given often as it moves about — usually heard before it's seen."
-where: "Common in much of Nigeria all year round: gardens, compounds, farm edges, savanna and forest edges, wherever there are flowering shrubs and trees. Watch flowers like hibiscus and ixora, and wires and fences nearby, where males perch to call."
 ---

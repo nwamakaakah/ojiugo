@@ -4,8 +4,7 @@ interface Props { variant?: 'nav' | 'back' | 'none'; backHref?: string; backLabe
 const { variant = 'nav', backHref = '/', backLabel = 'back' } = Astro.props;
 const path = Astro.url.pathname;
 const links = [
-  { href: '/leaderboard', label: 'leaderboard' },
-  { href: '/shop', label: 'shop' },
+  { href: '/fieldlog', label: 'fieldlog' },
   { href: '/blog', label: 'birdie blog' },
 ];
 const isActive = (href: string) => path === href || path.startsWith(href + '/');
