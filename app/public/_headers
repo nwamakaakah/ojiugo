@@ -1,0 +1,10 @@
+# app code and images carry a fingerprint in their name, so they can be kept for a year
+/_expo/static/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+# the page itself is always checked, so updates show up straight away
+/index.html
+  Cache-Control: no-cache
+/
+  Cache-Control: no-cache

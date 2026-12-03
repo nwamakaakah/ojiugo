@@ -45,9 +45,24 @@ export default function EntryDetail() {
     const ok = await confirm({ title: 'tear this page out?', body: 'this can’t be undone — the sighting and its page are gone for good', cancel: 'keep it', confirm: 'yes, tear it out', tone: 'critical' });
     if (ok) { cue('tear'); await deleteEntry(e.id); router.replace('/torn'); }
   };
+  // in a browser: iPhones and most Androids get the share sheet (with "Save Image"); computers download the file
+  const saveOnWeb = async () => {
+    const dataUrl = await captureRef(cardRef, { format: 'png', quality: 1, result: 'data-uri' });
+    const name = `ọjịugo-${(e.species || 'mystery bird').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.png`;
+    const blob = await (await fetch(dataUrl)).blob();
+    const file = new File([blob], name, { type: 'image/png' });
+    const nav = navigator as Navigator & { canShare?: (d: { files: File[] }) => boolean };
+    if (nav.canShare?.({ files: [file] })) {
+      try { await nav.share({ files: [file], title: 'my birdie card' }); setSharing(false); return; }
+      catch (err) { if ((err as Error)?.name === 'AbortError') return; }   // closed the share sheet
+    }
+    const a = document.createElement('a'); a.href = dataUrl; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setSharing(false);
+    setTimeout(() => router.push('/stamp-saved'), 350);
+  };
   const download = async () => {
     try {
-      if (Platform.OS === 'web') { toast({ text: 'saving cards works in the phone app' }); return; }
+      if (Platform.OS === 'web') { await saveOnWeb(); return; }
       const uri = await captureRef(cardRef, { format: 'png', quality: 1, result: 'tmpfile' });
       // save straight to Photos; if the phone won't allow that (e.g. in Expo Go), open the share sheet instead,
       // where "Save image" and WhatsApp etc. are one tap away

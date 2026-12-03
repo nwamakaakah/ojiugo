@@ -58,7 +58,8 @@ export default function Settings() {
         </Group>
 
         <Group title="preferences">
-          <ToggleRow title="notifications" value={notify} onChange={toggleNotify} />
+          {/* reminders are scheduled by the phone app; a browser can't keep them, so the web app leaves the switch out */}
+          {Platform.OS !== 'web' ? <ToggleRow title="notifications" value={notify} onChange={toggleNotify} /> : null}
           <Row label="theme" value={look} onPress={() => router.push('/settings-theme')} />
         </Group>
 

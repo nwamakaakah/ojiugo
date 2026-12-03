@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <!-- viewport-fit=cover lets the app sit under the notch / home bar; the app keeps its own safe areas -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>ọjịugo</title>
+    <meta name="description" content="your cosy little journal for every feathered friend you meet" />
+    <meta name="theme-color" content="#F7F2E6" />
+    <meta name="robots" content="noindex" />
+
+    <!-- added to the home screen: opens full-screen with the ọjịugo icon -->
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="ọjịugo" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      html, body { height: 100%; }
+      body { overflow: hidden; margin: 0; background: #F7F2E6; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
+      #root { display: flex; height: 100%; flex: 1; }
+      /* shown while the diary loads, replaced as soon as the app starts */
+      .boot { flex: 1; display: flex; align-items: center; justify-content: center; }
+      .boot img { width: 120px; height: auto; animation: boot-breathe 1.6s ease-in-out infinite; }
+      @keyframes boot-breathe { 50% { opacity: .55; transform: scale(.96); } }
+      @media (prefers-color-scheme: dark) { body { background: #221d17; } }
+    </style>
+  </head>
+
+  <body>
+    <noscript>ọjịugo needs JavaScript switched on to open your diary.</noscript>
+    <div id="root"><div class="boot"><img src="/icons/boot.png" alt="ọjịugo" /></div></div>
+  </body>
+</html>
