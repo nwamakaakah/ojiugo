@@ -54,7 +54,7 @@ const fieldlog = defineCollection({
     voice: z.string().optional(),       // what it sounds like
     where: z.string().optional(),       // where & when to see it in Nigeria
   }).transform((d) => {
-    const sightings = [...d.sightings].sort((x, y) => y.date.valueOf() - x.date.valueOf());
+    const sightings = [...d.sightings].sort((x, y) => y.date.valueOf() - x.date.valueOf() || (y.time ?? '').localeCompare(x.time ?? ''));   // newest first, later in the day first
     const last = sightings[0];
     return { ...d, sightings, seen: last.date, place: last.place, state: last.state, firstSeen: sightings.at(-1)!.date, timesSeen: sightings.length };
   }),
