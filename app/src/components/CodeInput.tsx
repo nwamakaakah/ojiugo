@@ -27,8 +27,11 @@ export function CodeInput({ value, onChange, length = 6, onFilled, autoFocus = t
           const ch = value[i];
           const active = i === Math.min(value.length, length - 1);
           return (
-            <View key={i} style={[styles.slot, { borderBottomColor: active ? colors.actionPrimary : colors.borderDefault }]}>
-              <T v="label" color={ch ? colors.textDefault : colors.textDisabled}>{ch ?? '0'}</T>
+            <View key={i} style={[styles.slot, {
+              borderBottomColor: active ? colors.actionPrimary : colors.borderDefault,
+              borderBottomWidth: active ? 2 : 1,
+            }]}>
+              <T v="title" style={styles.digit} color={ch ? colors.textDefault : colors.textDisabled}>{ch ?? '·'}</T>
             </View>
           );
         })}
@@ -45,8 +48,10 @@ export function CodeInput({ value, onChange, length = 6, onFilled, autoFocus = t
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', gap: space.md },
-  slot: { flex: 1, alignItems: 'center', paddingVertical: space.sm, borderBottomWidth: 1 },
+  row: { flexDirection: 'row', gap: space.sm },
+  // lined slots like the other fields, but tall with big digits — easy to read at arm's length
+  slot: { flex: 1, height: 60, alignItems: 'center', justifyContent: 'flex-end', paddingBottom: space.sm },
+  digit: { fontSize: 30, lineHeight: 36 },
   // covers the slots; see-through but still a real, tappable field
   overlay: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, color: 'transparent', opacity: 0.02, fontSize: 16 /* 16px stops iOS zooming in */ },
 });

@@ -2,11 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
 import { Press as Pressable } from '../components/Press';
 import { router, useLocalSearchParams } from 'expo-router';
+import * as Clipboard from 'expo-clipboard';
+import { Platform } from 'react-native';
 import { BackLink, Button, Heading, Notice, Screen, T } from '../components/ui';
 import { CodeInput } from '../components/CodeInput';
 import { CODE_LENGTH, DEMO_RESET_CODE, RESEND_SECS, useAuth } from '../lib/auth';
 import { useTheme } from '../theme/ThemeProvider';
-import { space } from '../theme/tokens';
+import { radius, space } from '../theme/tokens';
 import { startFresh } from '../lib/nav';
 
 /**
@@ -47,6 +49,19 @@ export default function VerifyCode() {
     setSent('a new code is on its way — the old one won’t work any more');
   };
 
+  // "paste code": reads the clipboard, keeps just the digits, and checks it straight away
+  const paste = async () => {
+    setError(undefined);
+    let text = '';
+    try {
+      text = Platform.OS === 'web' && navigator.clipboard?.readText ? await navigator.clipboard.readText() : await Clipboard.getStringAsync();
+    } catch { /* the browser said no */ }
+    const digits = text.replace(/\D/g, '').slice(0, CODE_LENGTH);
+    if (digits.length < CODE_LENGTH) { setError('no code on your clipboard yet — copy it from the email first'); return; }
+    setCode(digits);
+    check(digits);
+  };
+
   const check = async (c = code) => {
     if (c.length < CODE_LENGTH || checking.current) return;
     checking.current = true; setBusy(true); setError(undefined); setSent(undefined);
@@ -75,17 +90,19 @@ export default function VerifyCode() {
     <Screen scroll>
       <View style={{ gap: space.sm }}>
         <BackLink to={signup ? '/sign-up' : '/log-in'} />
-        <Heading sub={signup
-          ? (p.unconfirmed ? 'your email still needs confirming — we’ve sent a fresh code to' : 'one last step — we’ve sent a 6-digit code to')
-          : 'we’ve sent a 6-digit code to'}>
-          {signup ? 'confirm your email' : 'check your email'}
-        </Heading>
-        <T v="label">{email}</T>
+        <Heading>{signup ? 'confirm your email' : 'check your email'}</Heading>
+        <T v="bodyMd" color={colors.textSubtle}>
+          {signup && p.unconfirmed ? 'your email still needs confirming — ' : ''}we’ve sent a 6-digit code to{' '}
+          <T v="bodyMd" style={{ fontWeight: '600' }} color={colors.textDefault}>{email}</T>. it can take a minute to arrive — check spam or promotions too.
+        </T>
       </View>
       <View style={{ gap: space.lg, marginTop: space.xl }}>
         <T v="label" color={colors.textLight}>ENTER CODE</T>
         <CodeInput value={code} length={CODE_LENGTH} onChange={(v) => { setCode(v); setError(undefined); }} onFilled={check} />
-        <T v="bodySm" color={colors.textSubtle}>it can take a minute to arrive — check spam or promotions too.</T>
+        <Pressable accessibilityRole="button" onPress={paste} hitSlop={6}
+          style={{ alignSelf: 'flex-start', borderWidth: 1, borderColor: colors.borderDefault, borderRadius: radius.pill, paddingHorizontal: space.md, paddingVertical: space.xs }}>
+          <T v="ui">paste code</T>
+        </Pressable>
         {secs > 0
           ? <T v="bodySm" color={colors.textSubtle}>you can ask for a new code in {secs} secs</T>
           : (
@@ -95,13 +112,13 @@ export default function VerifyCode() {
           )}
         {error ? <Notice>{error}</Notice> : null}
         {sent ? <T v="bodySm" color={colors.textSubtle}>{sent}</T> : null}
-        <Pressable onPress={() => router.replace(signup ? '/sign-up' : '/reset-password')} hitSlop={8} style={{ alignSelf: 'flex-start' }}>
-          <T v="bodySm" color={colors.textSubtle}>wrong email? <T v="bodySm" color={colors.textInteractive} style={{ textDecorationLine: 'underline' }}>change it</T></T>
-        </Pressable>
         {isDemo ? <Notice>demo mode: use the code {DEMO_RESET_CODE}</Notice> : null}
       </View>
       <View style={{ flex: 1, minHeight: space['3xl'] }} />
-      <Button title={signup ? 'confirm & open my diary' : 'verify & continue'} onPress={() => check()} disabled={code.length < CODE_LENGTH} loading={busy} />
+      <View style={{ gap: space.lg }}>
+        <Button title={signup ? 'confirm & open my diary' : 'verify & continue'} onPress={() => check()} disabled={code.length < CODE_LENGTH} loading={busy} />
+        <Button variant="ghost" arrow={false} title="wrong email? change it" onPress={() => router.replace(signup ? '/sign-up' : '/reset-password')} />
+      </View>
     </Screen>
   );
 }
