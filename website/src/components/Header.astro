@@ -30,7 +30,7 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
           {links.map((l) => <a class="t-button" href={l.href} aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a>)}
         </nav>
       )}
-      <span class="pill cta-pill"><a class="get t-button" href={getAppHref}>get the app</a></span>
+      <span class="pill cta-pill"><a class="get t-button" href={getAppHref}>open the app</a></span>
       {variant === 'nav' && (
         <button class="pill menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
           <img src="/icons/hamburger.svg" alt="" width="29" height="16" />
@@ -54,7 +54,7 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
     </div>
     <nav class="menu-links" aria-label="Mobile">
       {links.map((l) => <a href={l.href} aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a>)}
-      <a class="btn t-button" href={getAppHref}>get the app <span class="icon"><img src="/icons/arrow.svg" alt="" /></span></a>
+      <a class="btn t-button" href={getAppHref}>open the app <span class="icon"><img src="/icons/arrow.svg" alt="" /></span></a>
     </nav>
   </div>
 )}

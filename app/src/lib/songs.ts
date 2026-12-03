@@ -14,10 +14,11 @@ export async function birdSongs(scientific?: string, common?: string): Promise<S
   if (!supabase || !(scientific || common)) return null;
   const k = `ojiugo.songs.${(scientific || common)!.toLowerCase()}`;
   const cached = await storage.get<{ at: number; songs: Song[] } | null>(k, null);
-  if (cached && Date.now() - cached.at < MONTH) return cached.songs;
+  // an empty answer isn't kept (names differ between projects, and lookups improve) — ask again next time
+  if (cached && cached.songs.length && Date.now() - cached.at < MONTH) return cached.songs;
   const { data, error } = await supabase.functions.invoke<{ recordings: Song[] }>('birdsong', { body: { scientific, common } });
-  if (error || !data?.recordings) return cached?.songs ?? null;
-  await storage.set(k, { at: Date.now(), songs: data.recordings });
+  if (error || !data?.recordings) return cached?.songs?.length ? cached.songs : null;
+  if (data.recordings.length) await storage.set(k, { at: Date.now(), songs: data.recordings });
   return data.recordings;
 }
 

@@ -9,8 +9,10 @@ async function signedIn(req: Request) {
   if (!token || token.startsWith('sb_')) return false;
   const url = Deno.env.get('SUPABASE_URL'), anon = Deno.env.get('SUPABASE_ANON_KEY');
   if (!url || !anon) return false;
-  const { data, error } = await createClient(url, anon).auth.getUser(token);
-  return !error && !!data.user;
+  try {
+    const { data, error } = await createClient(url, anon).auth.getUser(token);
+    return !error && !!data.user;
+  } catch (e) { console.error('sign-in check failed:', String(e)); return false; }
 }
 
 const KEY = Deno.env.get('EBIRD_KEY') ?? '';

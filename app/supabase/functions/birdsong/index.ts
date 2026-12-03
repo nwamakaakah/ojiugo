@@ -8,8 +8,10 @@ async function signedIn(req: Request) {
   if (!token || token.startsWith('sb_')) return false;
   const url = Deno.env.get('SUPABASE_URL'), anon = Deno.env.get('SUPABASE_ANON_KEY');
   if (!url || !anon) return false;
-  const { data, error } = await createClient(url, anon).auth.getUser(token);
-  return !error && !!data.user;
+  try {
+    const { data, error } = await createClient(url, anon).auth.getUser(token);
+    return !error && !!data.user;
+  } catch (e) { console.error('sign-in check failed:', String(e)); return false; }
 }
 
 const KEY = Deno.env.get('XC_KEY') ?? '';
@@ -42,7 +44,11 @@ const licence = (u?: string) => { const m = (u ?? '').match(/licenses\/([a-z-]+)
 async function search(query: string) {
   const url = `https://xeno-canto.org/api/3/recordings?query=${encodeURIComponent(query)}&key=${encodeURIComponent(KEY)}`;
   const r = await fetch(url);
-  if (!r.ok) throw new Error(`xeno-canto replied ${r.status}`);
+  if (!r.ok) {
+    const why = (await r.text().catch(() => '')).slice(0, 300);
+    console.error(`birdsong: xeno-canto replied ${r.status} for ${query}: ${why}`);
+    throw new Error(`xeno-canto replied ${r.status}`);
+  }
   const data = (await r.json()) as { recordings?: Rec[] };
   return data.recordings ?? [];
 }
@@ -51,7 +57,7 @@ Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
   if (!(await signedIn(req))) return json({ error: 'please sign in' }, 401);
   try {
-    if (!KEY) return json({ error: 'XC_KEY secret is not set' }, 500);
+    if (!KEY) { console.error('birdsong: XC_KEY secret is not set'); return json({ error: 'XC_KEY secret is not set' }, 500); }
     const p = req.method === 'POST' ? await req.json().catch(() => ({})) : Object.fromEntries(new URL(req.url).searchParams);
     const scientific = String(p.scientific ?? '').trim().slice(0, 80);
     const common = String(p.common ?? '').trim().slice(0, 80);
@@ -91,6 +97,7 @@ Deno.serve(async (req) => {
     }));
     return json({ recordings }, 200, 86400);
   } catch (e) {
+    console.error('birdsong failed:', String(e));
     return json({ error: String(e) }, 500);
   }
 });

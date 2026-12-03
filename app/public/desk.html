@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ọjịugo</title>
+    <meta name="description" content="your cosy little journal for every feathered friend you meet" />
+    <meta name="theme-color" content="#E9E3D3" />
+    <meta name="robots" content="noindex" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <style>
+      html, body { height: 100%; margin: 0; }
+      body {
+        background: #E9E3D3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+        font-family: 'Mali', ui-rounded, system-ui, sans-serif; color: #6b655b; overflow: hidden;
+      }
+      .phone {
+        width: 400px; height: min(860px, calc(100vh - 96px)); border-radius: 40px; overflow: hidden;
+        background: #F7F2E6; box-shadow: 0 0 0 10px #2c261f, 0 30px 80px rgba(44, 38, 31, .35);
+      }
+      iframe { width: 100%; height: 100%; border: 0; display: block; }
+      p { margin: 0; font-size: 13px; letter-spacing: .2px; }
+      a { color: #575f47; }
+      @media (prefers-color-scheme: dark) {
+        body { background: #171310; color: #aaa497; }
+        .phone { background: #221d17; box-shadow: 0 0 0 10px #2c261f, 0 30px 80px rgba(0, 0, 0, .5); }
+        a { color: #c6c7b8; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="phone"><iframe id="app" title="ọjịugo" allow="geolocation; clipboard-write; web-share"></iframe></div>
+    <p>ọjịugo is made for your phone — open <a href="https://app.ojiugo.club" id="link">app.ojiugo.club</a> there to take it birding</p>
+    <script>
+      // the app runs inside the frame at phone size; the address bar follows along so links and reloads still work
+      var start = '/';
+      try { start = decodeURIComponent(location.hash.slice(1)) || '/'; } catch (e) {}
+      if (start.charAt(0) !== '/' || start.indexOf('/desk.html') === 0) start = '/';
+      var frame = document.getElementById('app');
+      frame.src = start;
+      frame.addEventListener('load', function () {
+        try {
+          var w = frame.contentWindow;
+          var sync = function () { history.replaceState(null, '', '/desk.html#' + encodeURIComponent(w.location.pathname + w.location.search)); };
+          sync();
+          var push = w.history.pushState, rep = w.history.replaceState;
+          w.history.pushState = function () { push.apply(this, arguments); sync(); };
+          w.history.replaceState = function () { rep.apply(this, arguments); sync(); };
+          w.addEventListener('popstate', sync);
+        } catch (e) {}
+      });
+    </script>
+  </body>
+</html>

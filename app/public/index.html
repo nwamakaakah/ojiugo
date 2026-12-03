@@ -10,6 +10,17 @@
     <meta name="theme-color" content="#F7F2E6" />
     <meta name="robots" content="noindex" />
 
+    <!-- on a computer, show the app at phone size: hand over to a page that holds it in a phone-shaped frame -->
+    <script>
+      (function () {
+        try {
+          if (window.self !== window.top) return;
+          if (!window.matchMedia('(min-width: 720px) and (hover: hover)').matches) return;
+          var here = location.pathname + location.search + location.hash;
+          location.replace('/desk.html#' + encodeURIComponent(here));
+        } catch (e) {}
+      })();
+    </script>
     <!-- added to the home screen: opens full-screen with the ọjịugo icon -->
     <link rel="manifest" href="/manifest.json" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
