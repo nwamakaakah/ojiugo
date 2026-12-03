@@ -78,10 +78,12 @@ const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
 
   <section class="section body">
     <div class="read content">
-      <div class="note">
-        <h2>my little note</h2>
-        <div class="t-body-lg"><Content /></div>
-      </div>
+      {entry.body?.trim() && (
+        <div class="note">
+          <h2>my little note</h2>
+          <div class="t-body-lg"><Content /></div>
+        </div>
+      )}
 
       {guide.length > 0 && (
         <div class="guide">
