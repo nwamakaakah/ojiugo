@@ -14,7 +14,7 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 const d = post.data;
 ---
-<Base title={d.title} description={d.summary} image={d.image} imageAlt={d.imageAlt || d.title} article={{ published: d.date, modified: d.updated, author: d.author === 'nwamaka' ? 'Nwamaka Akah' : d.author }} header="back" backHref="/blog" backLabel="back to birdie blog">
+<Base title={d.title} description={d.summary} image={d.image} imageAlt={d.imageAlt || d.title} article={{ published: d.date, modified: d.updated, author: d.author === 'nwamaka' ? 'Nwamaka Akah' : d.author }} crumbs={[{ name: 'birdie blog', path: '/blog' }, { name: d.title, path: `/blog/${post.id}` }]} header="back" backHref="/blog" backLabel="back to birdie blog">
   <section class="section top">
     <div class="read head">
       <h1>{d.title}</h1>

@@ -27,13 +27,19 @@ interface Props {
   noindex?: boolean;
   /** for blog articles: tells Google it's an article, by whom and when */
   article?: { published: Date; modified?: Date; author?: string };
+  /** the full browser-tab / Google title, when it should say more than "title · ọjịugo" (searchable words first) */
+  seoTitle?: string;
+  /** where this page sits, for Google's breadcrumb trail: [{ name: 'fieldlog', path: '/fieldlog' }, …] (home is added for you) */
+  crumbs?: { name: string; path: string }[];
+  /** extra structured data for this page (e.g. the bird a fieldlog page is about) */
+  extraLd?: Record<string, unknown>;
 }
 const {
   title, description = 'ọjịugo is a cosy bird diary for noticing, naming and remembering the birds around you — made in Nigeria.',
   header = 'nav', backHref, backLabel, footer = 'full', image = '/og/ojiugo.png', imageAlt = 'ọjịugo — your cosy bird diary',
-  noindex = false, article,
+  noindex = false, article, seoTitle, crumbs, extraLd,
 } = Astro.props;
-const fullTitle = title ? `${title} · ọjịugo` : 'ọjịugo — your cosy bird diary';
+const fullTitle = seoTitle ?? (title ? `${title} · ọjịugo` : 'ọjịugo — your cosy bird diary');
 const site = Astro.site ?? new URL('https://ojiugo.club');
 const canonical = new URL(Astro.url.pathname.replace(/\/?$/, '/').replace(/^\/\/$/, '/'), site).href;
 const imageUrl = new URL(image, site).href;
@@ -46,6 +52,11 @@ const ld = article
   : Astro.url.pathname === '/'
     ? { '@context': 'https://schema.org', '@graph': [{ ...org, '@id': `${site.href}#org` }, { '@type': 'WebSite', name: 'ọjịugo', url: site.href, publisher: { '@id': `${site.href}#org` }, inLanguage: 'en' }] }
     : null;
+const crumbLd = crumbs?.length
+  ? { '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+      itemListElement: [{ name: 'ọjịugo', path: '/' }, ...crumbs].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.path, site).href })) }
+  : null;
+const lds = [ld, crumbLd, extraLd ? { '@context': 'https://schema.org', ...extraLd } : null].filter(Boolean);
 ---
 <!doctype html>
 <html lang="en">
@@ -64,7 +75,7 @@ const ld = article
     <!-- how links look when shared on WhatsApp, X, LinkedIn, iMessage… -->
     <meta property="og:site_name" content="ọjịugo" />
     <meta property="og:type" content={article ? 'article' : 'website'} />
-    <meta property="og:title" content={title ?? 'ọjịugo — your cosy bird diary'} />
+    <meta property="og:title" content={seoTitle ?? title ?? 'ọjịugo — your cosy bird diary'} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={imageUrl} />
@@ -72,10 +83,10 @@ const ld = article
     <meta property="og:locale" content="en_NG" />
     {article && <meta property="article:published_time" content={article.published.toISOString()} />}
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title ?? 'ọjịugo — your cosy bird diary'} />
+    <meta name="twitter:title" content={seoTitle ?? title ?? 'ọjịugo — your cosy bird diary'} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageUrl} />
-    {ld && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
+    {lds.map((x) => <script type="application/ld+json" set:html={JSON.stringify(x)} />)}
     <meta name="theme-color" content="#f7f2e6" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {faces.map(([, , u]) => <link rel="preload" href={u} as="font" type="font/woff2" crossorigin />)}

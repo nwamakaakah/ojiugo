@@ -55,19 +55,26 @@ async function nameHere(lat: number, lon: number): Promise<Place | null> {
         return { name: spot, area, lat, lon };
       }
     }
-  } catch { /* fall through to Photon */ }
-  return placeAt(lat, lon).catch(() => null);
+  } catch { /* the browser has no map service of its own — fall through to Photon */ }
+  // Photon sometimes stumbles on the first try; give it one more go before giving up
+  for (let i = 0; i < 2; i++) {
+    const p = await placeAt(lat, lon).catch(() => null);
+    if (p) return p;
+  }
+  return null;
 }
 
 /** Where the phone is now, named. Asks for permission the first time. */
-export async function placeHere(): Promise<{ place: Place | null; error?: string }> {
+export async function placeHere(): Promise<{ place: Place | null; coords?: { lat: number; lon: number }; error?: string }> {
   const perm = await Location.requestForegroundPermissionsAsync();
   if (perm.status !== 'granted') return { place: null, error: 'ọjịugo needs location access to find where you are — you can still type the spot' };
   try {
     const pos = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
     const { latitude: lat, longitude: lon } = pos.coords;
     const named = await nameHere(lat, lon);
-    return { place: named ? { ...named, lat, lon } : { name: 'where I was standing', area: '', lat, lon } };
+    // if nothing can name the spot, keep the coordinates but never save a made-up name — the birder names it
+    if (!named) return { place: null, coords: { lat, lon }, error: 'found you, but couldn’t name this spot — type what you call it' };
+    return { place: { ...named, lat, lon } };
   } catch {
     return { place: null, error: 'couldn’t find you just now — try again outside, or type the spot' };
   }

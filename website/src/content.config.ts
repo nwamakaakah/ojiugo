@@ -28,14 +28,35 @@ const fieldlog = defineCollection({
   schema: z.object({
     name: z.string(),
     scientific: z.string(),
-    seen: z.coerce.date(),
-    time: z.string().optional(),
-    place: z.string(),
-    placeDetail: z.string().optional(),
-    state: z.string(),
-    coordinates: z.string().optional(),
-    photos: z.array(z.object({ src: z.string(), label: z.string().optional(), alt: z.string().optional() })).default([]),
+    // the names people call it at home — Igbo first, then any others (Yoruba, Hausa, …)
+    localNames: z.array(z.object({
+      lang: z.string(),                 // e.g. "igbo"
+      name: z.string(),
+      meaning: z.string().optional(),   // what the name means, if it says something
+      where: z.string().optional(),     // where it's said, e.g. "Awka", "Nsukka" — names change town to town
+    })).default([]),
+    // every time I've seen it — newest or oldest first, the page sorts them
+    sightings: z.array(z.object({
+      date: z.coerce.date(),
+      time: z.string().optional(),
+      place: z.string(),                // short name, shown on the fieldlog card
+      placeDetail: z.string().optional(),
+      state: z.string(),
+      coordinates: z.string().optional(), // kept private — never shown on the site
+      note: z.string().optional(),
+    })).min(1),
+    photos: z.array(z.object({ src: z.string(), label: z.string().optional(), alt: z.string().optional(), focus: z.string().optional() /* where the bird sits, e.g. "50% 80%" */ })).default([]),
     sounds: z.array(z.object({ label: z.string(), src: z.string().optional(), duration: z.string().optional() })).default([]),
+    // a short guide to the bird — what people search for (shown under "about the bird", and read by Google)
+    summary: z.string().optional(),     // one line for search results and link previews
+    family: z.string().optional(),
+    identify: z.string().optional(),    // how to recognise it
+    voice: z.string().optional(),       // what it sounds like
+    where: z.string().optional(),       // where & when to see it in Nigeria
+  }).transform((d) => {
+    const sightings = [...d.sightings].sort((x, y) => y.date.valueOf() - x.date.valueOf());
+    const last = sightings[0];
+    return { ...d, sightings, seen: last.date, place: last.place, state: last.state, firstSeen: sightings.at(-1)!.date, timesSeen: sightings.length };
   }),
 });
 

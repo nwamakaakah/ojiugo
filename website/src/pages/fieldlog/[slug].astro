@@ -16,16 +16,36 @@ const inPublic = (p?: string) => !!p && fs.existsSync(path.join(process.cwd(), '
 const real = d.photos.filter((p) => inPublic(p.src));
 const slides = real.length ? real : [{ src: '', label: d.photos[0]?.label, alt: d.name }];
 const dots = Math.max(slides.length, 1);
+const guide = [
+  { h: 'how to recognise it', t: d.identify },
+  { h: 'what it sounds like', t: d.voice },
+  { h: 'where to see it in Nigeria', t: d.where },
+].filter((g) => g.t);
+// tells search engines this page is about a bird species
+const ld = {
+  '@type': 'Article',
+  headline: `${d.name} (${d.scientific})`,
+  description: d.summary,
+  author: { '@type': 'Person', name: 'Nwamaka Akah' },
+  datePublished: d.seen.toISOString().slice(0, 10),
+  about: { '@type': 'Taxon', name: d.scientific, alternateName: [d.name, ...d.localNames.map((n) => n.name)], taxonRank: 'species', ...(d.family ? { parentTaxon: { '@type': 'Taxon', name: d.family } } : {}) },
+  ...(real[0] ? { image: new URL(real[0].src, Astro.site ?? 'https://ojiugo.club').href } : {}),
+};
 const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
 ---
-<Base title={d.name} description={`${d.name} (${d.scientific}) — seen at ${d.place}, ${d.state}. a page from my ọjịugo field log.`} image={d.photos[0]?.src} imageAlt={d.photos[0]?.alt ?? d.name} header="back" backHref="/fieldlog" backLabel="back to fieldlog">
+<Base title={d.name} seoTitle={`${d.name} — call, ID & where to see it in Nigeria · ọjịugo`}
+  description={d.summary ?? `${d.name} (${d.scientific}) — seen at ${d.place}, ${d.state}. a page from my ọjịugo field log.`}
+  image={d.photos[0]?.src} imageAlt={d.photos[0]?.alt ?? d.name}
+  crumbs={[{ name: 'fieldlog', path: '/fieldlog' }, { name: d.name, path: `/fieldlog/${entry.id}` }]}
+  extraLd={ld}
+  header="back" backHref="/fieldlog" backLabel="back to fieldlog">
   <section class="section top">
     <div class="read hero">
       <div class="frame" data-carousel>
         {slides.map((s, i) => (
           <figure class="slide" data-slide data-label={s.label ?? ''} hidden={i !== 0}>
             {s.src
-              ? <img src={s.src} alt={s.alt ?? d.name} loading={i === 0 ? 'eager' : 'lazy'} />
+              ? <img src={s.src} alt={s.alt ?? d.name} loading={i === 0 ? 'eager' : 'lazy'} style={s.focus ? `object-position: ${s.focus}` : undefined} />
               : <div class="ph"><span class="pen"><img src="/icons/pen.svg" alt="" /></span></div>}
           </figure>
         ))}
@@ -42,6 +62,17 @@ const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
     <div class="read names">
       <h1>{d.name}</h1>
       <p class="t-body-lg">{d.scientific}</p>
+      {d.localNames.length > 0 && (
+        <ul class="local">
+          {d.localNames.map((n) => (
+            <li>
+              <span class="t-overline">{n.lang}</span>
+              <span class="t-label lname" lang={n.lang === 'igbo' ? 'ig' : n.lang === 'yoruba' ? 'yo' : n.lang === 'hausa' ? 'ha' : undefined}>{n.name}</span>
+              {(n.meaning || n.where) && <span class="t-body-sm lmeta">{[n.meaning && `“${n.meaning}”`, n.where && `said in ${n.where}`].filter(Boolean).join(' · ')}</span>}
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   </section>
 
@@ -51,6 +82,19 @@ const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
         <h2>my little note</h2>
         <div class="t-body-lg"><Content /></div>
       </div>
+
+      {guide.length > 0 && (
+        <div class="guide">
+          <h2>about the {d.name.toLowerCase()}</h2>
+          {d.family && <p class="t-body-sm family">family: {d.family}</p>}
+          {guide.map((g) => (
+            <div class="g">
+              <h3 class="t-overline">{g.h}</h3>
+              <p class="t-body-lg">{g.t}</p>
+            </div>
+          ))}
+        </div>
+      )}
 
       {sounds.length > 0 && (
         <div class="sounds">
@@ -69,15 +113,25 @@ const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
         </div>
       )}
 
-      <div class="details">
-        <div class="col">
-          <div class="item"><p class="t-overline">seen</p><div class="meta-row t-label"><span>{longDate(d.seen)}</span>{d.time && <><img class="dot" src="/icons/dot.svg" alt="" /><span>{d.time}</span></>}</div></div>
-          {d.coordinates && <div class="item"><p class="t-overline">coordinates</p><p class="t-label">{d.coordinates}</p></div>}
-        </div>
-        <div class="col">
-          <div class="item"><p class="t-overline">place</p><p class="t-label">{d.placeDetail ?? d.place}</p></div>
-          <div class="item"><p class="t-overline">state</p><p class="t-label">{d.state}</p></div>
-        </div>
+      <div class="seen">
+        <h2>times I’ve seen it</h2>
+        <p class="t-body-sm count">{d.timesSeen === 1 ? 'seen once so far' : `seen ${d.timesSeen} times`} · first seen {longDate(d.firstSeen)}</p>
+        <ol class="sightings">
+          {d.sightings.map((s, i) => (
+            <li class="sighting">
+              <div class="when">
+                <p class="t-label">{longDate(s.date)}</p>
+                {s.time && <p class="t-caption">{s.time}</p>}
+                {i === d.sightings.length - 1 && <span class="first t-caption">first seen</span>}
+              </div>
+              <div class="where">
+                <p class="t-label">{s.placeDetail ?? s.place}</p>
+                <p class="t-caption">{s.state}</p>
+                {s.note && <p class="t-body-md snote">{s.note}</p>}
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </div>
   </section>
@@ -127,15 +181,29 @@ const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
   .content { display: flex; flex-direction: column; gap: 48px; }
   .note { display: flex; flex-direction: column; gap: 16px; }
   h2 { font-weight: 600; font-size: 22px; line-height: 30px; }
+  .guide { display: flex; flex-direction: column; gap: 20px; }
+  .guide .g { display: flex; flex-direction: column; gap: 8px; }
+  .family { color: var(--text-light); margin-top: -12px; }
   .sounds { display: flex; flex-direction: column; gap: 12px; }
   .sound { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: var(--radius-lg); background: var(--surface-page); }
   .play { width: 32px; height: 32px; padding: 0; border: 0; background: none; cursor: pointer; flex: none; }
-  .play:disabled { cursor: default; }
+  .play:disabled { cursor: default; opacity: .35; }
   .play img { width: 32px; height: 32px; }
   .sound-label { flex: 1; }
-  .details { display: flex; gap: 24px; }
-  .col { flex: 1; display: flex; flex-direction: column; gap: 24px; }
-  .item { display: flex; flex-direction: column; gap: 12px; }
+  .local { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .local li { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; padding: 8px 14px; border-radius: 9999px; background: var(--surface-page); }
+  .lname { font-size: 17px; }
+  .lmeta { color: var(--text-light); }
+  .seen { display: flex; flex-direction: column; gap: 16px; }
+  .count { color: var(--text-light); margin-top: -8px; }
+  .sightings { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .sighting { display: grid; grid-template-columns: 9.5rem 1fr; gap: 16px; padding: 16px 0; border-top: 1px solid var(--border-subtle, rgba(34,29,23,.12)); }
+  .sighting:last-child { border-bottom: 1px solid var(--border-subtle, rgba(34,29,23,.12)); }
+  .when, .where { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+  .when .t-caption, .where .t-caption { color: var(--text-light); }
+  .first { margin-top: 4px; padding: 2px 10px; border-radius: 9999px; background: var(--soft-wonder-fill); color: var(--text-default) !important; }
+  .snote { margin-top: 6px; color: var(--text-subtle); }
+  @media (max-width: 480px) { .sighting { grid-template-columns: 1fr; gap: 8px; } }
   @media (max-width: 1024px) {
     .top { padding-top: 130px; }
     .frame { height: auto; aspect-ratio: 700 / 358; }

@@ -36,11 +36,12 @@ export function PlaceField({ place, coords, onChange, onPicked, autoFocus }: {
   const [near, setNear] = useState<{ lat: number; lon: number } | null>(null);
   const [recent, setRecent] = useState<Recent[]>([]);
   const [typed, setTyped] = useState(false);
+  const found = useRef('');   // coordinates of a spot GPS found but couldn't name — kept until they name it or clear it
   const blurTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     storage.get<string>('ojiugo.lastCoords', '').then((c) => setNear(parseCoords(c)));
-    storage.get<Recent[]>(RECENT, []).then(setRecent);
+    storage.get<Recent[]>(RECENT, []).then((r) => setRecent(r.filter((x) => x.label !== 'where I was standing')));   // an old stand-in name, never a real place
   }, []);
 
   // search as they type (a short pause first, so it isn't firing on every letter)
@@ -65,23 +66,28 @@ export function PlaceField({ place, coords, onChange, onPicked, autoFocus }: {
   };
   const done = (label: string, c: string) => {
     tick();
-    setTyped(false); setResults(null); setFocus(false); setNote('');
+    found.current = ''; setTyped(false); setResults(null); setFocus(false); setNote('');
     onChange(label, c); onPicked?.(label, c);
     if (label) remember(label, c);
     if (c) storage.set('ojiugo.lastCoords', c);
   };
   const pick = (p: Place) => done(placeLabel(p), formatCoords(p.lat, p.lon));   // name, town, state — coordinates kept quietly
-  const keepTyped = () => done(q, '');
+  const keepTyped = () => done(q, found.current);   // a name typed for the spot GPS just found keeps its coordinates
 
   const here = async () => {
     if (blurTimer.current) clearTimeout(blurTimer.current);
     setLocating(true); setNote('');
     const r = await placeHere();
     setLocating(false);
-    if (r.place) pick(r.place); else setNote(r.error ?? 'couldn’t find you — try typing the place instead');
+    if (r.place) pick(r.place);
+    else {
+      // we know where they are but not what it's called: keep the spot, let them type its name
+      if (r.coords) { const c = formatCoords(r.coords.lat, r.coords.lon); found.current = c; onChange('', c); storage.set('ojiugo.lastCoords', c); setTyped(true); }
+      setNote(r.error ?? 'couldn’t find you — try typing the place instead');
+    }
   };
 
-  const clear = () => { setTyped(true); onChange('', ''); setResults(null); setFocus(true); };
+  const clear = () => { found.current = ''; setTyped(true); onChange('', ''); setResults(null); setFocus(true); };
 
   const showRecent = focus && !typed && recent.length > 0;
   const showResults = focus && typed && q.length >= 2;
@@ -94,7 +100,7 @@ export function PlaceField({ place, coords, onChange, onPicked, autoFocus }: {
     <View style={{ gap: space.xs }}>
       <Line value={place} placeholder="search a place, or name the spot" autoFocus={autoFocus} selectTextOnFocus
         returnKeyType="done" autoCorrect={false}
-        onChangeText={(v) => { setTyped(true); onChange(v, ''); }}   // typed by hand: the old coordinates no longer belong to it
+        onChangeText={(v) => { setTyped(true); onChange(v, found.current); }}   // typed by hand: old coordinates go, unless they're naming the spot GPS just found
         onSubmitEditing={() => (results?.length ? pick(results[0]) : q ? keepTyped() : undefined)}
         onFocus={() => { if (blurTimer.current) clearTimeout(blurTimer.current); setFocus(true); }}
         onBlur={() => { blurTimer.current = setTimeout(() => setFocus(false), 200); }}

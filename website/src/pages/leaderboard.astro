@@ -8,7 +8,7 @@ const COMING_SOON = true;
 const periods = [['week', 'this week'], ['month', 'this month'], ['all', 'all time']] as const;
 const ord = (n: number) => `${n}${['th', 'st', 'nd', 'rd'][(n % 100 > 10 && n % 100 < 14) ? 0 : Math.min(n % 10, 4) % 4] ?? 'th'}`;
 ---
-<Base title="leaderboard" description="every sighting you log counts — here's how the ọjịugo flock stacks up.">
+<Base title="leaderboard" noindex description="every sighting you log counts — here's how the ọjịugo flock stacks up.">
   <section class="section intro">
     <div class="inner center">
       <p class="t-overline">the birding band</p>
