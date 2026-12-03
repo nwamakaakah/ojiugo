@@ -6,3 +6,4 @@ dist/
 *.keystore
 *.jks
 .DS_Store
+app/supabase/.temp/

@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import { APP_URL } from '../data/site';
+const phones = [
+  { name: 'on an iPhone', note: 'use Safari', steps: ['open app.ojiugo.club in Safari', 'tap the share button (the square with an arrow)', 'scroll down and tap “Add to Home Screen”, then “Add”'] },
+  { name: 'on an Android phone', note: 'use Chrome', steps: ['open app.ojiugo.club in Chrome', 'tap the three dots in the top corner', 'tap “Install app” (or “Add to Home screen”), then “Install”'] },
+];
+---
+<Base title="get the app" description="ọjịugo works in your phone’s browser — free, on iPhone and Android, nothing to download. here’s how to keep it on your home screen like any other app." header="back" backHref="/" backLabel="back" footer="mini">
+  <section class="section intro">
+    <div class="intro-text">
+      <p class="t-overline">FREE • IPHONE &amp; ANDROID</p>
+      <h1>your diary, right in your browser</h1>
+      <p class="t-body-lg lede">there’s nothing to download. open ọjịugo, start your diary, then add it to your home screen — it opens full-screen with its own icon, just like any other app</p>
+      <a class="btn t-button open" href={APP_URL}>open ọjịugo <Arrow /></a>
+    </div>
+  </section>
+
+  <section class="section steps-wrap">
+    <div class="phones">
+      {phones.map((p) => (
+        <article class="phone">
+          <div class="head">
+            <img src="/icons/app-icon.png" alt="" width="40" height="40" />
+            <div><h2>{p.name}</h2><p class="t-body-sm">{p.note}</p></div>
+          </div>
+          <ol>
+            {p.steps.map((s) => <li class="t-body-md">{s}</li>)}
+          </ol>
+        </article>
+      ))}
+    </div>
+    <p class="t-body-sm later">already a waitlist friend? we’ll still write when ọjịugo lands in the App Store and Google Play — <a href="/waitlist">hear when it does</a></p>
+  </section>
+</Base>
+
+<style>
+  .intro { padding-top: 200px; display: flex; justify-content: center; }
+  .intro-text { display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; max-width: 640px; }
+  h1 { font-weight: 600; font-size: clamp(40px, 5vw, 64px); line-height: 1.094; }
+  .open { width: 100%; max-width: 420px; margin-top: 8px; }
+  .steps-wrap { padding-top: 80px; padding-bottom: 100px; display: flex; flex-direction: column; align-items: center; gap: 40px; }
+  .phones { width: 100%; max-width: 860px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .phone { background: var(--surface-page); border-radius: var(--radius-xl); padding: 32px; display: flex; flex-direction: column; gap: 24px; }
+  .head { display: flex; align-items: center; gap: 14px; }
+  .head img { border-radius: 10px; }
+  .head h2 { font-size: 20px; line-height: 26px; font-weight: 600; }
+  .head p { color: var(--text-light); }
+  ol { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 12px; }
+  li::marker { color: var(--text-light); font-weight: 600; }
+  .later { color: var(--text-light); text-align: center; max-width: 560px; }
+  .later a { color: var(--text-interactive); text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 1024px) {
+    .intro { padding-top: 150px; }
+    h1 { font-size: 40px; line-height: 48px; }
+    .steps-wrap { padding-top: 56px; padding-bottom: 64px; }
+    .phones { grid-template-columns: 1fr; gap: 16px; }
+    .phone { padding: 24px; }
+  }
+</style>

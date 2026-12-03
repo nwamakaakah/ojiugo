@@ -2,12 +2,12 @@
 import Base from '../../layouts/Base.astro';
 import Arrow from '../../components/Arrow.astro';
 ---
-<Base title="join our waitlist" description="be one of the first to use ọjịugo, the cosy bird diary for noticing and naming the birds around you." header="back" backHref="/" backLabel="back" footer="mini">
+<Base title="hear when ọjịugo lands in the stores" description="ọjịugo already works in your phone’s browser. leave your email to hear when it lands in the App Store and Google Play." header="back" backHref="/" backLabel="back" footer="mini">
   <section class="section intro">
     <div class="intro-text">
       <p class="t-overline">BE THE FIRST TO KNOW</p>
-      <h1>join our waitlist</h1>
-      <p class="t-body-lg lede">ọjịugo is almost ready to fly. leave your email and we’ll let you know the day it lands in the App Store and Google Play</p>
+      <h1>hear when it lands</h1>
+      <p class="t-body-lg lede">ọjịugo is already open in your phone’s browser at <a href="https://app.ojiugo.club">app.ojiugo.club</a>. leave your email and we’ll let you know the day it lands in the App Store and Google Play too</p>
     </div>
   </section>
   <section class="section form-wrap">
@@ -17,7 +17,7 @@ import Arrow from '../../components/Arrow.astro';
         <input class="input" id="waitlist-email" name="email" type="email" autocomplete="email" required aria-describedby="waitlist-msg" />
         <span class="t-body-sm msg" id="waitlist-msg" role="alert"></span>
       </label>
-      <button class="btn t-button" type="submit" disabled>join waitlist <Arrow /></button>
+      <button class="btn t-button" type="submit" disabled>keep me posted <Arrow /></button>
     </form>
   </section>
 </Base>
@@ -60,4 +60,5 @@ import Arrow from '../../components/Arrow.astro';
     .form-wrap { padding-top: 64px; padding-bottom: 64px; }
     .form { gap: 32px; }
   }
+  .lede a { color: var(--text-interactive); text-decoration: underline; text-underline-offset: 3px; }
 </style>
