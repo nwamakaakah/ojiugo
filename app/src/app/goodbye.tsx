@@ -46,7 +46,7 @@ export default function Goodbye() {
       <View style={{ flex: 1, minHeight: space['3xl'] }} />
       <View style={{ gap: space.md }}>
         <Button title="continue" onPress={next} />
-        <Button variant="ghost" title="keep my diary" onPress={() => router.back()} />
+        <Button variant="ghost" title="keep my diary" onPress={() => (router.canGoBack() ? router.back() : router.replace('/settings'))} />
       </View>
     </Screen>
   );

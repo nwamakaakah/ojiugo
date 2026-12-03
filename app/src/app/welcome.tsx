@@ -4,6 +4,8 @@ import { Button, Screen, T } from '../components/ui';
 import { EyeLogo } from '../components/illustrations';
 import { useTheme } from '../theme/ThemeProvider';
 import { space } from '../theme/tokens';
+import { Press as Pressable } from '../components/Press';
+import { openWebsite } from '../lib/website';
 
 export default function Welcome() {
   const { colors } = useTheme();
@@ -19,6 +21,9 @@ export default function Welcome() {
       <View style={{ gap: space.sm }}>
         <Button title="start a diary" onPress={() => router.push('/sign-up')} />
         <Button variant="ghost" title="i already have a diary - open it" onPress={() => router.push('/log-in')} />
+        <Pressable accessibilityRole="link" onPress={() => openWebsite()} hitSlop={8} style={{ alignSelf: 'center', paddingVertical: space.xs }}>
+          <T v="caption" color={colors.textLight}>new here? visit ojiugo.club</T>
+        </Pressable>
       </View>
     </Screen>
   );

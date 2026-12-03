@@ -1,5 +1,5 @@
 import { Photo } from '../components/Photo';
-import { useRef, useState, type ComponentRef } from 'react';
+import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import { Modal, Platform, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { Press as Pressable } from '../components/Press';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -34,6 +34,15 @@ export default function EntryDetail() {
   const [sharing, setSharing] = useState(false);
   const [look, setLook] = useState<CardStyle>('leafy');
   const cardRef = useRef<ComponentRef<typeof View>>(null);
+  // web: the card picture is made as soon as the card is on screen (and again if the look changes), so tapping
+  // "download card" can open the share sheet straight away — browsers only allow that right after a tap
+  const prepared = useRef<Promise<string> | null>(null);
+  useEffect(() => {
+    prepared.current = null;
+    if (Platform.OS !== 'web' || !sharing) return;
+    const t = setTimeout(() => { prepared.current = cardPicture(cardRef.current as unknown as HTMLElement); prepared.current.catch(() => {}); }, 700);
+    return () => clearTimeout(t);
+  }, [sharing, look]);
   if (!e) return <SafeAreaView style={{ flex: 1, backgroundColor: colors.bgApp, padding: space.lg }}><BackLink />{e === null ? <T v="bodyMd" style={{ marginTop: space.xl }}>this page isn’t in your diary any more</T> : null}</SafeAreaView>;
 
   const named = !!e.species;
@@ -47,14 +56,14 @@ export default function EntryDetail() {
   };
   // in a browser: iPhones and most Androids get the share sheet (with "Save Image"); computers download the file
   const saveOnWeb = async () => {
-    const dataUrl = await captureRef(cardRef, { format: 'png', quality: 1, result: 'data-uri' });
+    const dataUrl = await (prepared.current ?? cardPicture(cardRef.current as unknown as HTMLElement));
     const name = `ọjịugo-${(e.species || 'mystery bird').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.png`;
     const blob = await (await fetch(dataUrl)).blob();
     const file = new File([blob], name, { type: 'image/png' });
     const nav = navigator as Navigator & { canShare?: (d: { files: File[] }) => boolean };
     if (nav.canShare?.({ files: [file] })) {
       try { await nav.share({ files: [file], title: 'my birdie card' }); setSharing(false); return; }
-      catch (err) { if ((err as Error)?.name === 'AbortError') return; }   // closed the share sheet
+      catch (err) { if ((err as Error)?.name === 'AbortError') return; }   // closed the share sheet; anything else → plain download
     }
     const a = document.createElement('a'); a.href = dataUrl; a.download = name; document.body.appendChild(a); a.click(); a.remove();
     setSharing(false);
@@ -77,7 +86,7 @@ export default function EntryDetail() {
       }
       setSharing(false);
       if (saved) setTimeout(() => router.push('/stamp-saved'), 350);
-    } catch { toast({ text: 'couldn’t save the card — try again?' }); }
+    } catch (err) { console.error('[ọjịugo] card save failed', err); toast({ text: 'couldn’t save the card — try again?' }); }
   };
 
   return (
@@ -170,3 +179,11 @@ const styles = StyleSheet.create({
   learn: { height: 52, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center', marginTop: space.lg },
   sheetBtn: { flex: 1, height: 52, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
 });
+
+/** Web only: the card as a PNG (data URL), drawn at phone-screen sharpness. Photos are fetched with CORS so the picture can be saved. */
+async function cardPicture(node: HTMLElement | null): Promise<string> {
+  if (!node) throw new Error('card not on screen');
+  const html2canvas = (await import('html2canvas-pro')).default;
+  const canvas = await html2canvas(node, { useCORS: true, backgroundColor: null, logging: false, scale: Math.max(2, window.devicePixelRatio || 1) });
+  return canvas.toDataURL('image/png');
+}

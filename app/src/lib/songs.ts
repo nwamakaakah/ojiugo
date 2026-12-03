@@ -22,14 +22,16 @@ export async function birdSongs(scientific?: string, common?: string): Promise<S
   return data.recordings;
 }
 
-export function useBirdSongs(scientific?: string, common?: string) {
-  const [songs, setSongs] = useState<Song[] | null>(null);
+/** undefined while looking, null if there's nothing (or no signal), otherwise the recordings. */
+export function useBirdSongs(scientific?: string, common?: string, wait = false) {
+  const [songs, setSongs] = useState<Song[] | null | undefined>(undefined);
   useEffect(() => {
     let live = true;
-    setSongs(null);
-    if (!scientific && !common) return;
+    setSongs(undefined);
+    if (wait) return;                                   // still finding out the bird's proper name
+    if (!scientific && !common) { setSongs(null); return; }
     birdSongs(scientific, common).then((s) => { if (live) setSongs(s); }).catch(() => {});
     return () => { live = false; };
-  }, [scientific, common]);
+  }, [scientific, common, wait]);
   return songs;
 }

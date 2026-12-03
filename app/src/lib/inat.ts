@@ -67,8 +67,8 @@ const IUCN: Record<string, string> = {
   Q211005: 'least concern', Q719675: 'near threatened', Q278113: 'vulnerable', Q11394: 'endangered',
   Q219127: 'critically endangered', Q239509: 'extinct in the wild', Q237350: 'extinct', Q3245245: 'data deficient',
 };
-/** Backup for the survival outlook: Wikidata, found through the bird's Wikipedia page or its scientific name. */
-async function wikidataStatus(scientific: string, wikipedia?: string): Promise<string | undefined> {
+/** Backup for the survival outlook (doesn't hold up the page): Wikidata, found through the bird's Wikipedia page or its scientific name. */
+export async function wikidataStatus(scientific: string, wikipedia?: string): Promise<string | undefined> {
   try {
     const page = wikipedia?.replace(/^http:/, 'https:').replace(/^https:\/\/en\.m\./, 'https://en.');
     const q = `SELECT ?s WHERE {
@@ -117,7 +117,7 @@ export async function birdDetails(name: string): Promise<BirdDetails | null> {
     const iucn = (c?: { authority?: string } | null) => !!c && /iucn/i.test(c.authority ?? '');
     const all = t.conservation_statuses ?? [];
     const cs = (iucn(t.conservation_status) ? t.conservation_status : null) ?? all.find((c) => iucn(c) && !c.place) ?? all.find(iucn);
-    const outlook = cs?.status_name ? cs.status_name.toLowerCase() : await wikidataStatus(t.name, t.wikipedia_url ?? undefined);
+    const outlook = cs?.status_name ? cs.status_name.toLowerCase() : undefined;   // Wikidata fills the gap later (useOutlook)
     d = {
       id: t.id,
       common: cap(t.preferred_common_name ?? t.name),
@@ -145,4 +145,24 @@ export function useBirdDetails(name?: string) {
     return () => { live = false; };
   }, [name]);
   return d;
+}
+
+/** Survival outlook for a bird page: iNaturalist's if it has one, otherwise asked of Wikidata in the background (kept a month). */
+export function useOutlook(d: BirdDetails | null | undefined) {
+  const [wd, setWd] = useState<string | undefined>(undefined);
+  useEffect(() => {
+    setWd(undefined);
+    if (!d || d.status) return;
+    let live = true;
+    const k = `ojiugo.outlook.${d.scientific.toLowerCase()}`;
+    (async () => {
+      const cached = await storage.get<{ at: number; s?: string } | null>(k, null);
+      if (cached?.s && Date.now() - cached.at < MONTH) { if (live) setWd(cached.s); return; }
+      const s = await wikidataStatus(d.scientific, d.wikipedia);
+      if (s) await storage.set(k, { at: Date.now(), s });
+      if (live) setWd(s);
+    })().catch(() => {});
+    return () => { live = false; };
+  }, [d]);
+  return d?.status ?? wd;
 }

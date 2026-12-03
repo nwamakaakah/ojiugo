@@ -9,10 +9,11 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { BackLink, T } from '../components/ui';
 import { Icon } from '../components/Icon';
 import { BirdThumb } from '../components/BirdThumb';
+import { Bone, Breathe } from '../components/Skeleton';
 import { collection, shortDate, updateEntry, useEntries } from '../lib/entries';
 import { nameMystery } from '../lib/naming';
 import { speciesInfo } from '../lib/species';
-import { useBirdDetails } from '../lib/inat';
+import { useBirdDetails, useOutlook } from '../lib/inat';
 import { sameBird, seenAgo, useNearbyBirds } from '../lib/ebird';
 import { useBirdSongs } from '../lib/songs';
 import { useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
@@ -31,6 +32,7 @@ export default function Bird() {
   const s = collection(all).find((x) => x.name.toLowerCase() === name.toLowerCase());
   const own = speciesInfo(name);
   const inat = useBirdDetails(name);           // undefined while looking it up, null if unknown / offline
+  const outlook = useOutlook(inat);            // fills in a moment later if it comes from Wikidata
   const nearby = useNearbyBirds();               // null until known (or no location yet)
   const near = (nearby ?? []).find((b) => sameBird(b, name) || (!!inat?.scientific && sameBird(b, inat.scientific)));
   // your own notes win; iNaturalist fills the gaps
@@ -40,7 +42,7 @@ export default function Bird() {
     // the same four for every bird, from real data: iNaturalist (outlook, family, how often it's seen) and eBird (near you)
     facts: inat
       ? [
-          ...(inat.status ? [{ label: 'survival outlook', value: inat.status }] : []),
+          ...(outlook ? [{ label: 'survival outlook', value: outlook }] : []),
           ...(inat.family ? [{ label: 'family', value: inat.family }] : []),
           ...(inat.observed ? [{ label: 'seen worldwide', value: `${count(inat.observed)} times` }] : []),
           ...(nearby ? [{ label: 'near you', value: near ? `seen ${seenAgo(near.seen)}` : 'not reported lately' }] : []),
@@ -50,7 +52,10 @@ export default function Bird() {
   };
   // songs & calls from xeno-canto — asked for once iNaturalist has given us the proper (scientific) name
   const ready = !!own.scientific || inat !== undefined;
-  const songs = useBirdSongs(ready ? info.scientific : undefined, ready ? name : undefined);
+  const songs = useBirdSongs(info.scientific, name, !ready);
+  // first visit: placeholders until each part has come in (later visits are instant — it's all kept on the phone)
+  const loadingInfo = inat === undefined && !own.about;
+  const loadingSongs = !own.recordings?.length && songs === undefined;
   const recordings = own.recordings?.length ? own.recordings.map((r) => ({ ...r, url: r.url ?? '', credit: '', licence: '' })) : songs ?? [];
   // one player for the page: tap a recording to play, tap again to pause
   const player = useAudioPlayer(null);
@@ -87,6 +92,8 @@ export default function Bird() {
             <Animated.ScrollView horizontal pagingEnabled decelerationRate="fast" showsHorizontalScrollIndicator={false} onScroll={onScroll} scrollEventThrottle={16} style={{ borderRadius: radius.xl }}>
               {photos.map((p, i) => <Photo key={`${p.uri}-${i}`} uri={p.uri} focus={p.focus} style={{ width: slideW, height: 240, borderRadius: radius.xl }} />)}
             </Animated.ScrollView>
+          ) : loadingInfo ? (
+            <Breathe><Bone h={240} r={radius.xl} /></Breathe>
           ) : (
             <View style={[styles.photo, { backgroundColor: colors.softNeutralFill }]}><BirdThumb size={96} /></View>
           )}
@@ -102,10 +109,16 @@ export default function Bird() {
 
         <View style={{ gap: space.xs }}>
           <T v="title" style={{ fontSize: 24 }}>{name}</T>
-          {info.scientific ? <T v="bodySm" color={colors.textSubtle} style={{ fontStyle: 'italic' }}>{info.scientific}</T> : null}
+          {info.scientific ? <T v="bodySm" color={colors.textSubtle} style={{ fontStyle: 'italic' }}>{info.scientific}</T>
+            : loadingInfo ? <Breathe style={{ paddingTop: 4 }}><Bone w={140} h={12} /></Breathe> : null}
         </View>
 
-        {recordings.length ? (
+        {loadingSongs ? (
+          <Breathe style={{ gap: space.md }}>
+            <Bone w={110} h={10} />
+            {[0, 1].map((i) => <Bone key={i} h={66} r={radius.lg} />)}
+          </Breathe>
+        ) : recordings.length ? (
           <View style={{ gap: space.md }}>
             <T v="overline" color={colors.textLight}>songs & calls</T>
             {recordings.map((r, i) => {
@@ -129,6 +142,19 @@ export default function Bird() {
             })}
             <T v="caption" color={colors.textLight}>recordings via xeno-canto{recordings[0]?.licence ? ` (${recordings[0].licence})` : ''} • songs & calls vary by region</T>
           </View>
+        ) : null}
+
+        {loadingInfo ? (
+          <Breathe style={{ gap: space.xl }}>
+            <View style={{ gap: space.md }}>
+              <Bone w={60} h={10} />
+              <Bone h={14} /><Bone h={14} /><Bone h={14} /><Bone w="70%" h={14} />
+            </View>
+            <View style={{ gap: space.md }}>
+              <Bone w={90} h={10} />
+              <View style={styles.facts}>{[0, 1, 2, 3].map((i) => <Bone key={i} w="47.5%" h={110} r={radius.lg} />)}</View>
+            </View>
+          </Breathe>
         ) : null}
 
         {info.about ? (

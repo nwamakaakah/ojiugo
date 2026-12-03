@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Linking, Platform, ScrollView, View } from 'react-native';
+import { Platform, ScrollView, View } from 'react-native';
 import { Press as Pressable } from '../components/Press';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
@@ -7,6 +7,7 @@ import { BackLink, T } from '../components/ui';
 import { Group, Row, ToggleRow } from '../components/settings';
 import { useToast } from '../components/Toast';
 import { useAuth } from '../lib/auth';
+import { openWebsite } from '../lib/website';
 import { countryByName, SEASON_NAME } from '../lib/countries';
 import { storage } from '../lib/storage';
 import { askForPermission, refreshReminders } from '../lib/reminders';
@@ -65,7 +66,8 @@ export default function Settings() {
 
         <Group title="about">
           <Row title="data & credits" sub="xeno-canto • inat • ebird" />
-          <Row title="privacy" onPress={() => Linking.openURL(PRIVACY_URL)} />
+          <Row title="ọjịugo website" sub="ojiugo.club" onPress={() => openWebsite()} />
+          <Row title="privacy" onPress={() => openWebsite('/privacy')} />
         </Group>
 
         <View style={{ gap: space.lg, marginTop: space.lg }}>

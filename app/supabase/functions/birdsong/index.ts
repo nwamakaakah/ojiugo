@@ -71,11 +71,9 @@ Deno.serve(async (req) => {
       ...(genus && epithet ? [`gen:${genus} sp:${epithet}`] : []),
       ...(common ? [`en:"${common}" q:A`, `en:"${common}"`] : []),
     ];
-    let recs: Rec[] = [];
-    for (const q of tries) {
-      recs = recs.concat(await search(q).catch(() => [] as Rec[]));
-      if (recs.filter((r) => r.file).length >= 3) break;
-    }
+    // all at once (each takes a moment), then keep them in the order above
+    const found = await Promise.all(tries.map((q) => search(q).catch(() => [] as Rec[])));
+    const recs: Rec[] = found.flat();
 
     // best first; one of each kind (song, call…) where we can, three at most
     const seen = new Set<string>(); const kinds = new Set<string>(); const picked: Rec[] = [];
