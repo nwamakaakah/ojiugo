@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="message sent" header="none" footer="mini" noindex>
+  <section class="section done">
+    <img class="nest" src="/illustrations/nest.svg" alt="" width="285" height="160" />
+    <div class="text">
+      <h1 data-still>message sent</h1>
+      <p class="t-body-md">thank you for writing — we’ll reply to your email within a few days</p>
+    </div>
+    <div class="actions">
+      <a class="btn t-button" href="/">back home</a>
+      <a class="again" href="/contact">send another</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .done { min-height: calc(100vh - 104px); padding-top: 200px; padding-bottom: 100px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 32px; text-align: center; }
+  .nest { width: 285px; height: auto; }
+  .text { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+  h1 { font-weight: 600; font-size: 32px; line-height: 36px; }
+  .text p { max-width: 320px; }
+  .actions { width: 100%; max-width: 526px; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+  .btn { width: 100%; }
+  .again { color: var(--text-interactive); text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 1024px) { .done { padding-top: 100px; } }
+</style>

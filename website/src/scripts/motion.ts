@@ -85,7 +85,7 @@ if (reduce) {
   const whenIdle = (fn: () => void) => intro.then(() => ('requestIdleCallback' in window ? requestIdleCallback(() => fn(), { timeout: 600 }) : setTimeout(fn, 50)));
 
   /* ---------- page entrance: headline words tumble in ---------- */
-  const h1 = document.querySelector<HTMLElement>('main h1');
+  const h1 = document.querySelector<HTMLElement>('main h1:not([data-still])');
   if (h1) {
     const words = splitWords(h1);
     // tumble in: each word drops from a little below with a tilt and lands with a soft bounce.

@@ -6,6 +6,6 @@ export default defineConfig({
   trailingSlash: 'ignore',
   integrations: [
     // sitemap.xml for search engines — leaves out pages that shouldn't show up in search results
-    sitemap({ filter: (page) => !/\/(auth|waitlist\/success|admin)\b/.test(page) }),
+    sitemap({ filter: (page) => !/\/(auth|waitlist\/success|contact\/sent|admin)\b/.test(page) }),
   ],
 });

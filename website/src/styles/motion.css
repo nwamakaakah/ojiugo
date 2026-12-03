@@ -59,7 +59,7 @@ html.lenis, html.lenis body { height: auto; }
 
 /* split text pieces */
 .w, .ch { display: inline-block; will-change: transform; }
-.h1-wait main h1 { visibility: hidden; }
+.h1-wait main h1:not([data-still]) { visibility: hidden; }
 h1 .w, h2 .w { padding-bottom: .06em; }
 .birds { display: inline-block; cursor: pointer; }
 .gap { display: inline-block; width: .28em; }

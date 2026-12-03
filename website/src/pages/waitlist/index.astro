@@ -23,7 +23,8 @@ import Arrow from '../../components/Arrow.astro';
 </Base>
 
 <script>
-  import { saveEmail } from '../../data/signup';
+  import { prefetch, saveEmail } from '../../data/signup';
+  prefetch('/waitlist/success');
   const form = document.querySelector<HTMLFormElement>('[data-waitlist]')!;
   const input = form.querySelector<HTMLInputElement>('input')!;
   const msg = form.querySelector<HTMLElement>('.msg')!;
