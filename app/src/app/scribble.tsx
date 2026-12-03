@@ -76,8 +76,11 @@ export default function QuickScribble() {
           {edit === 'place' ? (
             <View style={card}>
               <T v="overline" color={colors.textSubtle}>fix your location</T>
-              <PlaceField place={draftPlace} coords={draftCoords} onChange={(p, c) => { setDraftPlace(p); setDraftCoords(c); }} />
-              <SmallButton title="save changes" onPress={savePlace} />
+              <PlaceField place={draftPlace} coords={draftCoords} autoFocus
+                onChange={(p, c) => { setDraftPlace(p); setDraftCoords(c); }}
+                onPicked={(p, c) => { setPlace(p); setCoords(c); setEdit(null); }} />
+              {/* picking from the list applies it straight away; this is only for a name typed by hand */}
+              {draftPlace.trim() !== place ? <SmallButton title="save changes" onPress={savePlace} /> : null}
             </View>
           ) : null}
           {edit === 'time' ? (

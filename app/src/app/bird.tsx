@@ -1,5 +1,5 @@
-import { Photo } from '../components/Photo';
-import { useState } from 'react';
+import { WholePhoto } from '../components/Photo';
+import { useEffect, useState } from 'react';
 import { ActivityIndicator, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import Animated, { Extrapolation, interpolate, interpolateColor, runOnJS, useAnimatedScrollHandler, useAnimatedStyle, useSharedValue, type SharedValue } from 'react-native-reanimated';
 import { Press as Pressable } from '../components/Press';
@@ -58,9 +58,11 @@ export default function Bird() {
   const loadingSongs = !own.recordings?.length && songs === undefined;
   const recordings = own.recordings?.length ? own.recordings.map((r) => ({ ...r, url: r.url ?? '', credit: '', licence: '' })) : songs ?? [];
   // one player for the page: tap a recording to play, tap again to pause
-  const player = useAudioPlayer(null);
+  const player = useAudioPlayer(null, { updateInterval: 200 });   // frequent updates, so the progress line moves smoothly
   const status = useAudioPlayerStatus(player);
   const [current, setCurrent] = useState<number | null>(null);
+  // when a recording ends, rewind it so the next tap plays it from the start
+  useEffect(() => { if (status.didJustFinish) { try { player.pause(); player.seekTo(0); } catch { /* nothing to rewind */ } } }, [status.didJustFinish, player]);
   const toggle = (i: number) => {
     const r = recordings[i];
     if (!r?.url) return;
@@ -70,8 +72,8 @@ export default function Bird() {
     } catch { /* couldn't play — leave it */ }
   };
   // reference photos from iNaturalist (each with its credit). The birder's own photos live in "your sightings" below.
-  const photos: { uri: string; focus?: { x: number; y: number }; credit?: string }[] =
-    (inat?.photos ?? []).map((p) => ({ uri: p.url, credit: p.credit }));
+  const photos: { uri: string; thumb?: string; credit?: string }[] =
+    (inat?.photos ?? []).map((p) => ({ uri: p.url, thumb: p.thumb, credit: p.credit }));
   const [slide, setSlide] = useState(0);
   const slideW = width - space.lg * 2;
   // the dots follow your finger: the long one shrinks as the next one grows
@@ -90,10 +92,10 @@ export default function Bird() {
         <View style={{ gap: space.sm }}>
           {photos.length ? (
             <Animated.ScrollView horizontal pagingEnabled decelerationRate="fast" showsHorizontalScrollIndicator={false} onScroll={onScroll} scrollEventThrottle={16} style={{ borderRadius: radius.xl }}>
-              {photos.map((p, i) => <Photo key={`${p.uri}-${i}`} uri={p.uri} focus={p.focus} style={{ width: slideW, height: 240, borderRadius: radius.xl }} />)}
+              {photos.map((p, i) => <WholePhoto key={`${p.uri}-${i}`} uri={p.uri} thumb={p.thumb} width={slideW} height={PHOTO_H} radius={radius.xl} />)}
             </Animated.ScrollView>
           ) : loadingInfo ? (
-            <Breathe><Bone h={240} r={radius.xl} /></Breathe>
+            <Breathe><Bone h={PHOTO_H} r={radius.xl} /></Breathe>
           ) : (
             <View style={[styles.photo, { backgroundColor: colors.softNeutralFill }]}><BirdThumb size={96} /></View>
           )}
@@ -124,9 +126,11 @@ export default function Bird() {
             {recordings.map((r, i) => {
               const on = current === i && status.playing;
               const waiting = current === i && !status.isLoaded;
+              const active = current === i && status.isLoaded && status.duration > 0;
+              const done = active ? Math.min(1, status.currentTime / status.duration) : 0;
               return (
                 <Pressable key={i} accessibilityRole="button" accessibilityLabel={`${on ? 'pause' : 'play'} ${r.kind}`} onPress={() => toggle(i)}
-                  style={[styles.rec, { backgroundColor: colors.surfacePage }]}>
+                  style={[styles.rec, { backgroundColor: colors.surfacePage, overflow: 'hidden' }]}>
                   <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: colors.actionPrimary, alignItems: 'center', justifyContent: 'center', paddingLeft: on || waiting ? 0 : 3 }}>
                     {waiting ? <ActivityIndicator size="small" color={colors.textOnPrimary} />
                       : on ? <View style={{ flexDirection: 'row', gap: 4 }}><View style={[styles.bar, { backgroundColor: colors.textOnPrimary }]} /><View style={[styles.bar, { backgroundColor: colors.textOnPrimary }]} /></View>
@@ -136,7 +140,13 @@ export default function Bird() {
                     <T v="label">{r.kind}</T>
                     <T v="bodySm" color={colors.textLight}>{[r.place, r.credit && `© ${r.credit}`].filter(Boolean).join(' • ')}</T>
                   </View>
-                  <T v="caption" color={colors.textLight}>{r.length}</T>
+                  <T v="caption" color={active ? colors.textDefault : colors.textLight}>{active && done > 0 ? `${clock(status.currentTime)} / ${r.length}` : r.length}</T>
+                  {/* how far through it is: a thin line along the bottom of the card */}
+                  {active ? (
+                    <View style={[styles.track, { backgroundColor: colors.borderSubtle }]}>
+                      <View style={{ width: `${done * 100}%`, height: '100%', backgroundColor: colors.actionPrimary, borderRadius: 2 }} />
+                    </View>
+                  ) : null}
                 </Pressable>
               );
             })}
@@ -212,6 +222,12 @@ export default function Bird() {
 }
 
 // 48213 → "48k", 1520 → "1.5k", 312 → "312"
+// 75.4 → "1:15"
+const clock = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+
+// tall enough for upright birds on a perch, still shows wide shots well
+const PHOTO_H = 280;
+
 const count = (n: number) => (n >= 1e6 ? `${(n / 1e6).toFixed(1).replace(/\.0$/, '')}m` : n >= 1e4 ? `${Math.round(n / 1e3)}k` : n >= 1e3 ? `${(n / 1e3).toFixed(1).replace(/\.0$/, '')}k` : String(n));
 
 function Dot({ i, pos, on, off }: { i: number; pos: SharedValue<number>; on: string; off: string }) {
@@ -223,12 +239,13 @@ function Dot({ i, pos, on, off }: { i: number; pos: SharedValue<number>; on: str
 }
 
 const styles = StyleSheet.create({
-  photo: { height: 240, borderRadius: radius.xl, alignItems: 'center', justifyContent: 'center' },
+  photo: { height: PHOTO_H, borderRadius: radius.xl, alignItems: 'center', justifyContent: 'center' },
   dots: { flexDirection: 'row', justifyContent: 'center', gap: 4 },
   dot: { width: 8, height: 8, borderRadius: 4 },
   rec: { flexDirection: 'row', alignItems: 'center', gap: space.md, padding: space.md, borderRadius: radius.lg },
   play: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
   bar: { width: 4, height: 14, borderRadius: 2 },
+  track: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 3 },
   facts: { flexDirection: 'row', flexWrap: 'wrap', gap: space.md },
   decide: { flexDirection: 'row', alignItems: 'center', gap: space.sm, padding: space.lg, borderTopWidth: StyleSheet.hairlineWidth },
   no: { paddingHorizontal: space.md, paddingVertical: space.md },
