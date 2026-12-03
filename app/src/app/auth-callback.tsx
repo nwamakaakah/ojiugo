@@ -19,17 +19,23 @@ export default function AuthCallback() {
   const params = useLocalSearchParams<{ code?: string; access_token?: string; refresh_token?: string; error_description?: string }>();
   const [failed, setFailed] = useState(false);
   const done = useRef(false);
+  const recovery = useRef(false);   // a "reset password" link: go and set a new password, not straight to the diary
 
   const finish = () => {
     if (done.current) return;
     done.current = true;
-    startFresh('/');   // index sends them to the country picker or their diary
+    if (recovery.current) startFresh('/new-password');
+    else startFresh('/');   // index sends them to the country picker or their diary
   };
 
   // 1. any way we end up signed in counts
   useEffect(() => {
     if (!supabase) { setFailed(true); return; }
-    const { data: sub } = supabase.auth.onAuthStateChange((_e, session) => { if (session) finish(); });
+    if (typeof window !== 'undefined' && /type=recovery/.test(window.location?.hash ?? '')) recovery.current = true;
+    const { data: sub } = supabase.auth.onAuthStateChange((e, session) => {
+      if (e === 'PASSWORD_RECOVERY') recovery.current = true;
+      if (session) finish();
+    });
     supabase.auth.getSession().then(({ data }) => { if (data.session) finish(); });
     const t = setTimeout(() => { if (!done.current) setFailed(true); }, 8000);
     return () => { sub.subscription.unsubscribe(); clearTimeout(t); };
@@ -48,6 +54,7 @@ export default function AuthCallback() {
         hash.get(k) ?? query.get(k) ?? (params[k] as string | undefined) ?? null;
 
       if (get('error_description')) { setFailed(true); return; }
+      if ((hash.get('type') ?? query.get('type')) === 'recovery') recovery.current = true;
       const access_token = get('access_token'), refresh_token = get('refresh_token'), code = get('code');
       try {
         if (access_token && refresh_token) {

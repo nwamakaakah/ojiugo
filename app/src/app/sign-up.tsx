@@ -26,6 +26,7 @@ export default function SignUp() {
     const res = await signUp(name.trim(), email.trim(), password);
     setBusy(false);
     if (res.error) return setErrors({ form: res.error });
+    if (res.needsCode) return router.push({ pathname: '/verify-code', params: { email: email.trim().toLowerCase(), purpose: 'signup' } });
     startFresh('/country');
   };
 

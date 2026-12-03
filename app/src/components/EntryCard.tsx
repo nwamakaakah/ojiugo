@@ -29,7 +29,13 @@ export function EntryCard({ entry, index, wide }: { entry: Entry; index: number;
           // no photo: the card's colour with Figma's noise, and the foliage filling the card (spilling past its edges)
           <>
             <Image source={grain} resizeMode="cover" style={[StyleSheet.absoluteFill, { width: "100%", height: "100%" }]} />
-            <View style={styles.art}><SvgXml xml={leafXml} width="100%" height="100%" preserveAspectRatio="xMidYMax slice" /></View>
+            {wide ? (
+              // a wide card: two clumps of foliage (the second one mirrored), so it isn't one leaf blown up and cropped
+              <>
+                <View style={{ position: 'absolute', top: 8, bottom: 0, left: -16, width: 220 }}><SvgXml xml={leafXml} width="100%" height="100%" preserveAspectRatio="xMidYMax meet" /></View>
+                <View style={{ position: 'absolute', top: 8, bottom: 0, right: -16, width: 220, transform: [{ scaleX: -1 }] }}><SvgXml xml={leafXml} width="100%" height="100%" preserveAspectRatio="xMidYMax meet" /></View>
+              </>
+            ) : <View style={styles.art}><SvgXml xml={leafXml} width="100%" height="100%" preserveAspectRatio="xMidYMax slice" /></View>}
           </>
         )}
       {/* the name sits on a frosted strip, straight edges, full width */}

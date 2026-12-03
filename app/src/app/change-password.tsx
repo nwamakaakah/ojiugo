@@ -26,8 +26,10 @@ export default function ChangePassword() {
     router.replace('/password-set');
   };
   const forgot = async () => {
-    if (user?.email) await sendResetCode(user.email);
-    router.push({ pathname: '/verify-code', params: { email: user?.email ?? '' } });
+    if (!user?.email) return;
+    const r = await sendResetCode(user.email);
+    // even if sending hiccups, the code screen shows the problem and offers "send again"
+    router.push({ pathname: '/verify-code', params: { email: user.email, purpose: 'reset', ...(r.error ? { sendError: r.error } : {}) } });
   };
 
   return (

@@ -18,21 +18,21 @@ export default function ResetPassword() {
     const res = await sendResetCode(email.trim());
     setBusy(false);
     if (res.error) return setError(res.error);
-    router.push({ pathname: '/verify-code', params: { email: email.trim() } });
+    router.push({ pathname: '/verify-code', params: { email: email.trim().toLowerCase(), purpose: 'reset' } });
   };
 
   return (
     <Screen scroll>
       <View style={{ gap: space.sm }}>
         <BackLink to={'/log-in'} />
-        <Heading sub="we'll send a code to get you back in">reset your password</Heading>
+        <Heading sub="we’ll email you a 6-digit code to get you back in">reset your password</Heading>
       </View>
       <View style={{ gap: space.xl, marginTop: space.xl }}>
         <Field label="your email" value={email} onChangeText={(t) => { setEmail(t); setError(undefined); }} keyboardType="email-address" autoCapitalize="none" autoComplete="email" error={error} />
       </View>
       <View style={{ flex: 1, minHeight: space['3xl'] }} />
       <View style={{ gap: space.sm }}>
-        <Button title="send reset link" onPress={submit} loading={busy} />
+        <Button title="send me a code" onPress={submit} loading={busy} />
         <Button variant="ghost" title="i remember my password" onPress={() => router.replace('/log-in')} />
       </View>
     </Screen>

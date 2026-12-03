@@ -29,12 +29,12 @@ export default function Entries() {
   const header = (
     <View style={{ gap: space.lg, paddingBottom: space.md }}>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-        <View style={{ gap: space.xs }}>
+        <View style={{ gap: space.xs, flex: 1, flexShrink: 1, paddingRight: space.sm }}>
           <T v="displayLg">your entries</T>
           <T v="overline" color={colors.textLight}>{stats.sightings} sightings  •  {stats.species} species</T>
         </View>
         <Pressable accessibilityRole="button" onPress={flip} style={[styles.pill, { borderColor: colors.borderDefault }]}>
-          <T v="ui">{list ? 'view as shelf' : 'view as list'}</T>
+          <T v="ui" numberOfLines={1}>{list ? 'view as shelf' : 'view as list'}</T>
         </Pressable>
       </View>
       <Pressable accessibilityRole="search" onPress={() => router.push('/search')} style={[styles.search, { borderBottomColor: colors.borderDefault }]}>
@@ -82,7 +82,7 @@ export default function Entries() {
 }
 
 const styles = StyleSheet.create({
-  pill: { borderWidth: 1, borderRadius: radius.pill, paddingHorizontal: space.md, paddingVertical: space.xs, marginTop: space.xs },
+  pill: { flexShrink: 0, borderWidth: 1, borderRadius: radius.pill, paddingHorizontal: space.md, paddingVertical: space.xs, marginTop: space.xs },
   search: { flexDirection: 'row', alignItems: 'center', gap: space.sm, borderBottomWidth: 1, paddingBottom: space.sm },
   banner: { flexDirection: 'row', alignItems: 'center', gap: space.md, padding: space.lg, borderRadius: radius.lg },
 });

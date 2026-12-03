@@ -6,7 +6,7 @@ import { useAuth } from '../lib/auth';
 import { space } from '../theme/tokens';
 
 export default function NewPassword() {
-  const { updatePassword } = useAuth();
+  const { updatePassword, user, ready: authReady } = useAuth();
   const [pw, setPw] = useState('');
   const [confirm, setConfirm] = useState('');
   const [error, setError] = useState<string | undefined>();
@@ -22,6 +22,20 @@ export default function NewPassword() {
     if (res.error) return setError(res.error);
     router.replace('/password-set');
   };
+
+  // only reachable signed in (the code or the email link signs you in) — otherwise the reset has lapsed
+  if (authReady && !user) {
+    return (
+      <Screen scroll>
+        <BackLink to={'/log-in'} />
+        <View style={{ marginTop: space.xl }}>
+          <Heading sub="ask for a new code and you’ll be back here in a minute">this reset has timed out</Heading>
+        </View>
+        <View style={{ flex: 1, minHeight: space['3xl'] }} />
+        <Button title="send me a new code" onPress={() => router.replace('/reset-password')} />
+      </Screen>
+    );
+  }
 
   return (
     <Screen scroll>

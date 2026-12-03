@@ -27,6 +27,10 @@ import Base from '../../layouts/Base.astro';
     document.getElementById('title')!.textContent = 'that link has flown off';
     document.getElementById('note')!.textContent = 'it may have expired — open the app and sign in with your email and password';
   } else {
+    if (new URLSearchParams(location.hash.slice(1)).get('type') === 'recovery') {
+      document.getElementById('title')!.textContent = 'let’s set a new password';
+      document.getElementById('note')!.textContent = 'taking you back to ọjịugo…';
+    }
     location.href = target;
     setTimeout(() => { document.getElementById('note')!.textContent = 'tap below if your diary didn’t open on its own'; }, 1500);
   }

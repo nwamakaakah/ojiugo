@@ -10,7 +10,13 @@ export type User = { id: string; email: string; name?: string; country?: string;
 /** How long a closed diary is kept before it's cleared for good. */
 export const CLOSING_DAYS = 30;
 export const clearsOn = (closingAt: string) => new Date(new Date(closingAt).getTime() + CLOSING_DAYS * 86_400_000);
-type Result = { error?: string };
+/** `needsCode`: a code has been emailed and the birder should go to the code screen. */
+type Result = { error?: string; needsCode?: boolean };
+/** Length of the emailed codes — must match "Email OTP length" in Supabase (Auth → Providers → Email). */
+export const CODE_LENGTH = 6;
+/** Supabase won't send another email to the same address within this many seconds. */
+export const RESEND_SECS = 60;
+const clean = (email: string) => email.trim().toLowerCase();
 
 type AuthCtx = {
   user: User | null;
@@ -20,6 +26,9 @@ type AuthCtx = {
   signIn: (email: string, password: string) => Promise<Result>;
   sendResetCode: (email: string) => Promise<Result>;
   verifyResetCode: (email: string, code: string) => Promise<Result>;
+  /** Signing up: the 6-digit code from the "confirm your email" message. */
+  verifySignupCode: (email: string, code: string) => Promise<Result>;
+  resendSignupCode: (email: string) => Promise<Result>;
   updatePassword: (password: string) => Promise<Result>;
   updateProfile: (p: Partial<Pick<User, 'name' | 'country'>>) => Promise<Result>;
   /** Checks the current password before setting a new one. */
@@ -38,10 +47,20 @@ const friendly = (msg?: string) => {
   if (!msg) return 'something went a little sideways, try again?';
   const m = msg.toLowerCase();
   if (m.includes('invalid login')) return 'that email and password don’t match a diary yet';
-  if (m.includes('already registered') || m.includes('already exists')) return 'there’s already a diary with this email, try opening it';
-  if (m.includes('token') || m.includes('otp')) return 'that code didn’t work, check it or ask for a new one';
+  if (m.includes('email not confirmed')) return 'your email isn’t confirmed yet';
+  if (m.includes('already registered') || m.includes('already exists')) return 'there’s already a diary with this email — try opening it instead';
+  if (m.includes('expired')) return 'that code has expired — ask for a new one below';
+  if (m.includes('token') || m.includes('otp')) return 'that code didn’t work — check it, or ask for a new one';
+  // Supabase: "For security purposes, you can only request this after 42 seconds."
+  const wait = m.match(/after (\d+) seconds?/);
+  if (wait) return `give it ${wait[1]} more seconds, then try again`;
+  if (m.includes('rate limit') || m.includes('too many')) return 'we’ve sent a lot of emails just now — wait a few minutes and try again';
+  if (m.includes('error sending') || m.includes('smtp')) return 'we couldn’t send the email just now — try again in a minute';
+  if (m.includes('network') || m.includes('fetch')) return 'can’t reach ọjịugo right now — check your connection';
+  if (m.includes('should be different') || m.includes('same password')) return 'that’s your old password — pick a new one';
+  if (m.includes('weak') || m.includes('at least')) return 'that password is too easy to guess — make it a little longer';
+  if (m.includes('session missing') || m.includes('not authenticated') || m.includes('jwt')) return 'this reset has timed out — ask for a new code and try again';
   if (m.includes('delete_my_account') || m.includes('could not find the function')) return 'the diary database isn’t set up yet — run schema.sql in Supabase first';
-  if (m.includes('password')) return msg;
   return msg;
 };
 
@@ -87,47 +106,77 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
     return {
       user, ready, isDemo,
-      async signUp(name, email, password) {
+      async signUp(name, rawEmail, password) {
+        const email = clean(rawEmail);
         if (supabase) {
-          // the confirm link goes to ojiugo.club/auth/callback, which hands the birder back to this app
+          // the email carries a 6-digit code (typed into the app) and a link (a fallback that lands on ojiugo.club/auth/callback)
           const back = Linking.createURL('auth-callback');
           const emailRedirectTo = `https://ojiugo.club/auth/callback?to=${encodeURIComponent(back)}`;
           const { data, error } = await supabase.auth.signUp({ email, password, options: { data: { name }, emailRedirectTo } });
           if (error) return { error: friendly(error.message) };
-          // with "Confirm email" switched on in Supabase there's no session until the link is clicked
-          if (!data.session) return { error: 'we’ve sent you an email — tap the link in it, then open your diary' };
+          // Supabase hides whether an email is taken: for an existing, confirmed address it "succeeds" with no identities
+          if (data.user && (data.user.identities ?? []).length === 0) return { error: friendly('already registered') };
+          // "Confirm email" on: no session until they type the code
+          if (!data.session) return { needsCode: true };
           return {};
         }
         const list = await demoAccounts();
-        if (list.some((a) => a.email === email.toLowerCase())) return { error: friendly('already registered') };
-        const acc = { id: String(Date.now()), email: email.toLowerCase(), password, name, createdAt: new Date().toISOString() };
+        if (list.some((a) => a.email === email)) return { error: friendly('already registered') };
+        const acc = { id: String(Date.now()), email, password, name, createdAt: new Date().toISOString() };
         await storage.set(DEMO_KEY, [...list, acc]); await demoLogin(acc); return {};
       },
-      async signIn(email, password) {
+      async verifySignupCode(rawEmail, code) {
+        const email = clean(rawEmail);
         if (supabase) {
-          const { error } = await supabase.auth.signInWithPassword({ email, password });
+          let { error } = await supabase.auth.verifyOtp({ email, token: code, type: 'signup' });
+          // some projects issue the confirm code as a plain email code
+          if (error && !/expired|rate|after \d+/i.test(error.message)) ({ error } = await supabase.auth.verifyOtp({ email, token: code, type: 'email' }));
           return { error: error ? friendly(error.message) : undefined };
         }
-        const acc = (await demoAccounts()).find((a) => a.email === email.toLowerCase() && a.password === password);
-        if (!acc) return { error: friendly('invalid login') };
-        await demoLogin(acc); return {};
+        return code === DEMO_CODE ? {} : { error: friendly('otp') };
       },
-      async sendResetCode(email) {
-        setPendingResetEmail(email.toLowerCase());
+      async resendSignupCode(rawEmail) {
+        const email = clean(rawEmail);
         if (supabase) {
-          // Sends a 6-digit code (enable "OTP" in the Supabase email template — see README).
-          const { error } = await supabase.auth.resetPasswordForEmail(email);
+          const { error } = await supabase.auth.resend({ type: 'signup', email });
           return { error: error ? friendly(error.message) : undefined };
         }
         return {};
       },
-      async verifyResetCode(email, code) {
+      async signIn(rawEmail, password) {
+        const email = clean(rawEmail);
+        if (supabase) {
+          const { error } = await supabase.auth.signInWithPassword({ email, password });
+          if (error && /email not confirmed/i.test(error.message)) {
+            // signed up but never confirmed: send a fresh code and take them to type it
+            const r = await supabase.auth.resend({ type: 'signup', email });
+            return r.error ? { error: friendly(r.error.message) } : { needsCode: true };
+          }
+          return { error: error ? friendly(error.message) : undefined };
+        }
+        const acc = (await demoAccounts()).find((a) => a.email === email && a.password === password);
+        if (!acc) return { error: friendly('invalid login') };
+        await demoLogin(acc); return {};
+      },
+      async sendResetCode(rawEmail) {
+        const email = clean(rawEmail);
+        setPendingResetEmail(email);
+        if (supabase) {
+          // The "Reset password" email must show {{ .Token }} (the 6-digit code) — see README.
+          const back = Linking.createURL('auth-callback');
+          const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: `https://ojiugo.club/auth/callback?to=${encodeURIComponent(back)}` });
+          return { error: error ? friendly(error.message) : undefined };
+        }
+        return {};
+      },
+      async verifyResetCode(rawEmail, code) {
+        const email = clean(rawEmail);
         if (supabase) {
           const { error } = await supabase.auth.verifyOtp({ email, token: code, type: 'recovery' });
           return { error: error ? friendly(error.message) : undefined };
         }
         if (code !== DEMO_CODE) return { error: friendly('otp') };
-        const acc = (await demoAccounts()).find((a) => a.email === (pendingResetEmail ?? email.toLowerCase()));
+        const acc = (await demoAccounts()).find((a) => a.email === (pendingResetEmail ?? email));
         if (acc) await demoLogin(acc);
         return {};
       },

@@ -1,17 +1,28 @@
-import { useRef, type ComponentRef } from 'react';
 import { StyleSheet, TextInput, View, type TextStyle } from 'react-native';
-import { Press as Pressable } from './Press';
 import { useTheme } from '../theme/ThemeProvider';
 import { space, type } from '../theme/tokens';
 import { T } from './ui';
 
-/** Six underlined digit slots backed by one hidden input (works with SMS/email autofill). */
-export function CodeInput({ value, onChange, length = 6 }: { value: string; onChange: (v: string) => void; length?: number }) {
+/**
+ * Six underlined digit slots with one real input laid invisibly over the top of them — so a tap lands in the
+ * input itself (the keyboard opens every time, even in Safari), long-press → Paste works, and the phone's
+ * "from Mail / Messages" code suggestion fills it in.
+ */
+export function CodeInput({ value, onChange, length = 6, onFilled, autoFocus = true }: {
+  value: string; onChange: (v: string) => void; length?: number;
+  /** called once all the digits are in — typed, pasted or autofilled */
+  onFilled?: (code: string) => void;
+  autoFocus?: boolean;
+}) {
   const { colors } = useTheme();
-  const ref = useRef<ComponentRef<typeof TextInput>>(null);
+  const take = (t: string) => {
+    const v = t.replace(/\D/g, '').slice(0, length);   // pasted "123 456" or "code: 123456" both work
+    onChange(v);
+    if (v.length === length) onFilled?.(v);
+  };
   return (
-    <Pressable onPress={() => ref.current?.focus()} accessibilityLabel="verification code">
-      <View style={styles.row}>
+    <View accessibilityLabel="verification code">
+      <View style={styles.row} pointerEvents="none">
         {Array.from({ length }).map((_, i) => {
           const ch = value[i];
           const active = i === Math.min(value.length, length - 1);
@@ -23,17 +34,19 @@ export function CodeInput({ value, onChange, length = 6 }: { value: string; onCh
         })}
       </View>
       <TextInput maxFontSizeMultiplier={1.2}
-        ref={ref} value={value} autoFocus maxLength={length}
-        onChangeText={(t) => onChange(t.replace(/\D/g, '').slice(0, length))}
-        keyboardType="number-pad" textContentType="oneTimeCode" autoComplete="one-time-code"
-        style={[type.bodyMd as TextStyle, styles.hidden]}
+        value={value} autoFocus={autoFocus} maxLength={length + 8 /* room for a pasted code with spaces */}
+        onChangeText={take}
+        keyboardType="number-pad" inputMode="numeric" textContentType="oneTimeCode" autoComplete="one-time-code"
+        autoCorrect={false} spellCheck={false} caretHidden selectionColor="transparent"
+        style={[type.bodyMd as TextStyle, styles.overlay]}
       />
-    </Pressable>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', gap: space.md },
   slot: { flex: 1, alignItems: 'center', paddingVertical: space.sm, borderBottomWidth: 1 },
-  hidden: { position: 'absolute', opacity: 0, width: 1, height: 1 },
+  // covers the slots; see-through but still a real, tappable field
+  overlay: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, color: 'transparent', opacity: 0.02, fontSize: 16 /* 16px stops iOS zooming in */ },
 });
