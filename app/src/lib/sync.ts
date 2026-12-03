@@ -188,6 +188,12 @@ export function startSync() {
   AppState.addEventListener('change', (s) => { if (s === 'active') { push(); pull(); } });
 }
 
+/** Closing a diary: drop this phone's copy (the server keeps it for the 30 days). */
+export async function forgetThisPhone() {
+  if (!uid) return;
+  await storage.remove(cacheKey(uid));
+}
+
 /** Used by "delete account": removes this birder's photos through the Storage API first. */
 export async function removeAllPhotos() {
   if (!supabase || !uid) return;

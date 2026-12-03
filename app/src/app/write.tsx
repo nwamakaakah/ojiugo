@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ScrollView, View } from 'react-native';
+import { Platform, ScrollView, View } from 'react-native';
 import { Press as Pressable } from '../components/Press';
 import { router, useLocalSearchParams } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -70,11 +70,15 @@ export default function Write() {
     const a = r.assets[0];
     try {
       // shrink big camera photos so they upload quickly (long side 1800px is plenty for every card)
+      // on the web a picked photo only lives as long as the tab, so it's kept inside the diary itself
+      // (a little smaller there) until it's safely uploaded
+      const web = Platform.OS === 'web', max = web ? 1400 : 1800;
       const long = Math.max(a.width, a.height);
       const ctx = ImageManipulator.manipulate(a.uri);
-      if (long > 1800) ctx.resize(a.width >= a.height ? { width: 1800 } : { height: 1800 });
-      const img = await (await ctx.renderAsync()).saveAsync({ compress: 0.82, format: SaveFormat.JPEG });
-      setPhoto(img.uri); setPhotoSize({ width: img.width, height: img.height });
+      if (long > max) ctx.resize(a.width >= a.height ? { width: max } : { height: max });
+      const img = await (await ctx.renderAsync()).saveAsync({ compress: web ? 0.75 : 0.82, format: SaveFormat.JPEG, base64: web });
+      const uri = web && img.base64 ? (img.base64.startsWith('data:') ? img.base64 : `data:image/jpeg;base64,${img.base64}`) : img.uri;
+      setPhoto(uri); setPhotoSize({ width: img.width, height: img.height });
     } catch {
       setPhoto(a.uri); setPhotoSize({ width: a.width, height: a.height });
     }

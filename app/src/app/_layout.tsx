@@ -20,7 +20,7 @@ SplashScreen.preventAutoHideAsync().catch(() => {});
 
 const TABS = ['entries', 'flocks', 'calls', 'me'];
 const SHEETS = ['scribble', 'write', 'name', 'search'];
-const MOMENTS = ['auth-callback', 'entry-saved', 'scribble-saved', 'rewritten', 'torn', 'stamp-saved', 'mystery-result', 'milestone', 'location-set', 'password-set', 'loading'];
+const MOMENTS = ['auth-callback', 'entry-saved', 'scribble-saved', 'rewritten', 'torn', 'stamp-saved', 'mystery-result', 'milestone', 'location-set', 'password-set', 'diary-deleted', 'welcome-back', 'loading'];
 
 function Root() {
   const { colors } = useTheme();

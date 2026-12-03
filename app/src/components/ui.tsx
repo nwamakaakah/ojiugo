@@ -74,7 +74,7 @@ export function Heading({ children, sub }: { children: ReactNode; sub?: string }
 }
 
 export function Button({ title, onPress, disabled, loading, variant = 'primary', arrow = true, style }: {
-  title: string; onPress?: () => void; disabled?: boolean; loading?: boolean; variant?: 'primary' | 'ghost'; arrow?: boolean; style?: ViewStyle;
+  title: string; onPress?: () => void; disabled?: boolean; loading?: boolean; variant?: 'primary' | 'ghost' | 'critical'; arrow?: boolean; style?: ViewStyle;
 }) {
   const { colors } = useTheme();
   const off = disabled || loading;
@@ -88,7 +88,7 @@ export function Button({ title, onPress, disabled, loading, variant = 'primary',
   return (
     <Pressable haptic
       accessibilityRole="button" accessibilityState={{ disabled: !!off }} onPress={onPress} disabled={off}
-      style={({ pressed }) => [styles.btn, { backgroundColor: off ? colors.actionPrimaryDisabled : pressed ? colors.actionPrimaryPressed : colors.actionPrimary }, style]}
+      style={({ pressed }) => [styles.btn, { backgroundColor: off ? colors.actionPrimaryDisabled : variant === 'critical' ? colors.actionCritical : pressed ? colors.actionPrimaryPressed : colors.actionPrimary, opacity: pressed && variant === 'critical' && !off ? 0.85 : 1 }, style]}
     >
       <T v="button" color={off ? colors.actionPrimaryDisabledLabel : colors.textOnPrimary}>{loading ? 'one moment…' : title}</T>
       {arrow && !loading ? <ArrowIcon color={off ? colors.actionPrimaryDisabledLabel : colors.textOnPrimary} /> : null}

@@ -73,3 +73,20 @@ end $$;
 
 revoke all on function public.delete_my_account() from public, anon;
 grant execute on function public.delete_my_account() to authenticated;
+
+-- ─────────────────────────────────────────────────────────────
+-- Closing a diary (offboarding)
+-- Deleting puts the diary away for 30 days (the app marks the account as closing);
+-- the "purge" edge function clears it for good once the 30 days are up.
+-- Why people leave is kept here on its own — nothing in it points back to the birder.
+-- ─────────────────────────────────────────────────────────────
+create table if not exists public.goodbyes (
+  id          bigint generated always as identity primary key,
+  created_at  timestamptz not null default now(),
+  reasons     text[] not null default '{}',
+  note        text check (note is null or char_length(note) <= 1000)
+);
+alter table public.goodbyes enable row level security;
+drop policy if exists "leave a goodbye note" on public.goodbyes;
+create policy "leave a goodbye note" on public.goodbyes for insert to authenticated with check (true);
+grant insert on public.goodbyes to authenticated;

@@ -6,7 +6,6 @@ import { router } from 'expo-router';
 import { BackLink, T } from '../components/ui';
 import { Group, Row, ToggleRow } from '../components/settings';
 import { useToast } from '../components/Toast';
-import { useConfirm } from '../components/Confirm';
 import { useAuth } from '../lib/auth';
 import { countryByName, SEASON_NAME } from '../lib/countries';
 import { storage } from '../lib/storage';
@@ -19,9 +18,8 @@ export const PRIVACY_URL = 'https://ojiugo.club/privacy';
 // Settings / Account — "nestkeeping" (Figma 2012:10112)
 export default function Settings() {
   const { colors, lightMode } = useTheme();
-  const { user, signOut, deleteAccount } = useAuth();
+  const { user, signOut } = useAuth();
   const toast = useToast();
-  const confirm = useConfirm();
   const [notify, setNotify] = useState(true);
   useEffect(() => { storage.get('ojiugo.notifications', true).then(setNotify); }, []);
 
@@ -41,11 +39,8 @@ export default function Settings() {
     refreshReminders();
     toast({ text: v ? 'notifications turned on' : 'notifications turned off', kind: 'bell', tone: v ? 'on' : 'off' });
   };
-  const confirmDelete = async () => {
-    const ok = await confirm({ title: 'delete your diary?', body: 'this can’t be undone — every page and photo in your diary is gone for good', cancel: 'keep it', confirm: 'yes, delete it', tone: 'critical' });
-    if (!ok) return;
-    const r = await deleteAccount(); if (!r.error) router.replace('/welcome'); else toast({ text: r.error });
-  };
+  const confirmDelete = () => router.push('/goodbye');
+
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.bgApp }} edges={['top', 'bottom']}>
