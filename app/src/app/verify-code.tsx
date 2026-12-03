@@ -39,7 +39,7 @@ export default function VerifyCode() {
   return (
     <Screen scroll>
       <View style={{ gap: space.sm }}>
-        <BackLink />
+        <BackLink to={'/log-in'} />
         <Heading sub="we sent a little code to your inbox">verify your email</Heading>
       </View>
       <View style={{ gap: space.lg, marginTop: space.xl }}>

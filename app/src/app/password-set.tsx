@@ -4,6 +4,7 @@ import { Button, Screen, T } from '../components/ui';
 import { Sparkles } from '../components/illustrations';
 import { useTheme } from '../theme/ThemeProvider';
 import { space } from '../theme/tokens';
+import { startFresh } from '../lib/nav';
 
 export default function PasswordSet() {
   const { colors } = useTheme();
@@ -16,7 +17,7 @@ export default function PasswordSet() {
           <T v="bodyMd" color={colors.textSubtle}>your new lock is in place</T>
         </View>
       </View>
-      <Button title="back to my diary" arrow={false} onPress={() => router.replace('/')} />
+      <Button title="back to my diary" arrow={false} onPress={() => startFresh('/')} />
     </Screen>
   );
 }

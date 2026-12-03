@@ -116,7 +116,7 @@ export default function Write() {
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.bgApp }} edges={['top', 'bottom']}>
       <ScrollView contentContainerStyle={{ padding: space.lg, gap: space['2xl'], paddingBottom: space['3xl'] }} keyboardShouldPersistTaps="handled">
         <View style={{ gap: space.sm }}>
-          <BackLink />
+          <BackLink to={'/entries'} />
           <T v="displayLg">{isRewrite ? 'rewrite this entry' : 'write your diary'}</T>
           <T v="bodyLg" color={colors.textSubtle}>{isRewrite ? 'polish your notes — nothing’s set in stone' : 'take your time — this one’s for keeps'}</T>
         </View>

@@ -9,6 +9,7 @@ import { forgetThisPhone } from '../lib/sync';
 import { longDate } from '../lib/entries';
 import { useTheme } from '../theme/ThemeProvider';
 import { space } from '../theme/tokens';
+import { startFresh } from '../lib/nav';
 
 // Opened a closed diary within its 30 days: bring it back, or leave it closed
 export default function WelcomeBack() {
@@ -23,9 +24,9 @@ export default function WelcomeBack() {
     const r = await reopenDiary();
     setBusy(false);
     if (r.error) return toast({ text: r.error });
-    router.replace('/');
+    startFresh('/');
   };
-  const leave = async () => { await forgetThisPhone().catch(() => {}); await signOut(); router.replace('/welcome'); };
+  const leave = async () => { await forgetThisPhone().catch(() => {}); await signOut(); startFresh('/welcome'); };
 
   return (
     <Screen>

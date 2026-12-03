@@ -33,7 +33,7 @@ export default function ChangePassword() {
   return (
     <Screen scroll>
       <View style={{ gap: space.sm }}>
-        <BackLink />
+        <BackLink to={'/settings'} />
         <T v="displayLg" style={{ fontSize: 26, lineHeight: 30 }}>change your password</T>
       </View>
       <View style={{ gap: space.xl, marginTop: space.lg }}>

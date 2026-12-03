@@ -13,6 +13,7 @@ import { storage } from '../lib/storage';
 import { askForPermission, refreshReminders } from '../lib/reminders';
 import { useTheme } from '../theme/ThemeProvider';
 import { radius, space } from '../theme/tokens';
+import { startFresh } from '../lib/nav';
 
 export const PRIVACY_URL = 'https://ojiugo.club/privacy';
 
@@ -47,7 +48,7 @@ export default function Settings() {
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.bgApp }} edges={['top', 'bottom']}>
       <ScrollView contentContainerStyle={{ padding: space.lg, gap: space.xl }}>
         <View style={{ gap: space.sm }}>
-          <BackLink />
+          <BackLink to={'/me'} />
           <T v="displayLg" style={{ fontSize: 26, lineHeight: 30 }}>nestkeeping</T>
         </View>
 
@@ -71,7 +72,7 @@ export default function Settings() {
         </Group>
 
         <View style={{ gap: space.lg, marginTop: space.lg }}>
-          <Pressable accessibilityRole="button" onPress={async () => { await signOut(); router.replace('/welcome'); }}
+          <Pressable accessibilityRole="button" onPress={async () => { await signOut(); startFresh('/welcome'); }}
             style={({ pressed }) => ({ height: 48, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.borderDefault, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}>
             <T v="ui">sign out</T>
           </Pressable>

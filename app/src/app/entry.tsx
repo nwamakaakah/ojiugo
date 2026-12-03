@@ -48,7 +48,7 @@ export default function EntryDetail() {
     const t = setTimeout(() => { prepared.current = cardPicture(cardRef.current as unknown as HTMLElement); prepared.current.catch(() => {}); }, 700);
     return () => clearTimeout(t);
   }, [sharing, look]);
-  if (!e) return <SafeAreaView style={{ flex: 1, backgroundColor: colors.bgApp, padding: space.lg }}><BackLink />{e === null ? <T v="bodyMd" style={{ marginTop: space.xl }}>this page isn’t in your diary any more</T> : null}</SafeAreaView>;
+  if (!e) return <SafeAreaView style={{ flex: 1, backgroundColor: colors.bgApp, padding: space.lg }}><BackLink to={'/entries'} />{e === null ? <T v="bodyMd" style={{ marginTop: space.xl }}>this page isn’t in your diary any more</T> : null}</SafeAreaView>;
 
   const named = !!e.species;
   const info = named ? speciesInfo(e.species!) : {};
@@ -97,7 +97,7 @@ export default function EntryDetail() {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.bgApp }} edges={['top', 'bottom']}>
       <ScrollView contentContainerStyle={{ padding: space.lg, paddingBottom: space['3xl'] }}>
-        <BackLink />
+        <BackLink to={'/entries'} />
         <Rise delay={60}>
         <View style={[styles.page, { backgroundColor: colors.surfacePage, shadowColor: colors.shadow }]}>
           <View style={[styles.tape, { backgroundColor: colors.softNeutralFill }]} />

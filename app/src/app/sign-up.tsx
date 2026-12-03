@@ -4,6 +4,7 @@ import { router } from 'expo-router';
 import { BackLink, Button, Field, Heading, Notice, Screen } from '../components/ui';
 import { useAuth } from '../lib/auth';
 import { space } from '../theme/tokens';
+import { startFresh } from '../lib/nav';
 
 const emailOk = (e: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e.trim());
 
@@ -25,13 +26,13 @@ export default function SignUp() {
     const res = await signUp(name.trim(), email.trim(), password);
     setBusy(false);
     if (res.error) return setErrors({ form: res.error });
-    router.replace('/country');
+    startFresh('/country');
   };
 
   return (
     <Screen scroll>
       <View style={{ gap: space.sm }}>
-        <BackLink />
+        <BackLink to={'/welcome'} />
         <Heading>this diary belongs to…</Heading>
       </View>
       <View style={{ gap: space.xl, marginTop: space.xl }}>

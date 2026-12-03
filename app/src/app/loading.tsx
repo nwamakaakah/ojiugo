@@ -5,10 +5,11 @@ import { Screen, T } from '../components/ui';
 import { Leaves } from '../components/illustrations';
 import { useTheme } from '../theme/ThemeProvider';
 import { space } from '../theme/tokens';
+import { startFresh } from '../lib/nav';
 
 export default function Loading() {
   const { colors } = useTheme();
-  useEffect(() => { const t = setTimeout(() => router.replace('/entries'), 1800); return () => clearTimeout(t); }, []);
+  useEffect(() => { const t = setTimeout(() => startFresh('/entries'), 1800); return () => clearTimeout(t); }, []);
   return (
     <Screen>
       <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: space.lg }}>

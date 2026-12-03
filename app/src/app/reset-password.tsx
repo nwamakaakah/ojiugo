@@ -24,7 +24,7 @@ export default function ResetPassword() {
   return (
     <Screen scroll>
       <View style={{ gap: space.sm }}>
-        <BackLink />
+        <BackLink to={'/log-in'} />
         <Heading sub="we'll send a code to get you back in">reset your password</Heading>
       </View>
       <View style={{ gap: space.xl, marginTop: space.xl }}>

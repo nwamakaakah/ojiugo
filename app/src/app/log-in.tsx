@@ -6,6 +6,7 @@ import { BackLink, Button, Field, Heading, Notice, Screen, T } from '../componen
 import { useAuth } from '../lib/auth';
 import { useTheme } from '../theme/ThemeProvider';
 import { space } from '../theme/tokens';
+import { startFresh } from '../lib/nav';
 
 export default function LogIn() {
   const { signIn } = useAuth();
@@ -21,13 +22,13 @@ export default function LogIn() {
     const res = await signIn(email.trim(), password);
     setBusy(false);
     if (res.error) return setError(res.error);
-    router.replace('/');
+    startFresh('/');
   };
 
   return (
     <Screen scroll>
       <View style={{ gap: space.sm }}>
-        <BackLink />
+        <BackLink to={'/welcome'} />
         <Heading>your diary’s been waiting</Heading>
       </View>
       <View style={{ gap: space.xl, marginTop: space.xl }}>

@@ -3,7 +3,8 @@ import { ScrollView, StyleSheet, Text, TextInput, View, type TextInputProps, typ
 import { Press as Pressable } from './Press';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { SvgXml } from 'react-native-svg';
-import { router } from 'expo-router';
+import { router, type Href } from 'expo-router';
+import { goBack } from '../lib/nav';
 import { useTheme } from '../theme/ThemeProvider';
 import { fonts, radius, space, type } from '../theme/tokens';
 import { arrowSvg, backSvg } from './svgs';
@@ -53,10 +54,11 @@ export function T({ v = 'bodyMd', color, style, children, ...rest }: { v?: keyof
   return <Text maxFontSizeMultiplier={MAX_SCALE} {...rest} style={[type[v] as TextStyle, { color: color ?? colors.textDefault }, style as TextStyle, roomy(flat)]}>{children}</Text>;
 }
 
-export function BackLink({ label = 'back', onPress }: { label?: string; onPress?: () => void }) {
+/** "← back". `to` is where it goes when there's no history (e.g. after a reload on the web): the screen this one belongs under. */
+export function BackLink({ label = 'back', onPress, to = '/' }: { label?: string; onPress?: () => void; to?: Href }) {
   const { colors } = useTheme();
   return (
-    <Pressable accessibilityRole="button" onPress={onPress ?? (() => (router.canGoBack() ? router.back() : router.replace('/')))}  /* nothing to go back to (e.g. after a reload): home decides — your diary, or welcome if signed out */ style={styles.back} hitSlop={12}>
+    <Pressable accessibilityRole="button" onPress={onPress ?? (() => goBack(to))} style={styles.back} hitSlop={12}>
       <ArrowIcon color={colors.iconDefault} back />
       <T v="ui" color={colors.textDefault}>{label}</T>
     </Pressable>

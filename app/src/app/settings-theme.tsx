@@ -25,7 +25,7 @@ export default function ThemePicker() {
   return (
     <Screen>
       <View style={{ gap: space.sm }}>
-        <BackLink />
+        <BackLink to={'/settings'} />
         <T v="displayLg" style={{ fontSize: 26, lineHeight: 30 }}>choose the look</T>
       </View>
       <View style={{ gap: space.md, marginTop: space.xl }}>

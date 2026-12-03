@@ -25,7 +25,7 @@ export default function Scribbles() {
         contentContainerStyle={{ paddingHorizontal: space.xl, paddingTop: space.lg, paddingBottom: space['2xl'], gap: space.xl }}
         ListHeaderComponent={
           <View style={{ gap: space.sm, marginBottom: space.sm }}>
-            <BackLink />
+            <BackLink to={'/entries'} />
             <T v="displayLg">scribbles</T>
             <T v="bodyLg" color={colors.textSubtle}>quick notes waiting for the full story</T>
           </View>

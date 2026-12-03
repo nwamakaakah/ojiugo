@@ -26,7 +26,7 @@ export default function NewPassword() {
   return (
     <Screen scroll>
       <View style={{ gap: space.sm }}>
-        <BackLink />
+        <BackLink to={'/log-in'} />
         <Heading>set a new password</Heading>
       </View>
       <View style={{ gap: space.xl, marginTop: space.xl }}>

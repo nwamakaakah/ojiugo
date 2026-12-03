@@ -7,6 +7,7 @@ import { Button, Screen, T } from '../components/ui';
 import { Sparkles } from '../components/illustrations';
 import { useTheme } from '../theme/ThemeProvider';
 import { space } from '../theme/tokens';
+import { startFresh } from '../lib/nav';
 
 // Where the "confirm your email" link lands (via ojiugo.club/auth/callback, which hands the birder back to the app).
 // The link carries the new session (as #access_token… or ?code=…). We sign the birder in and carry on.
@@ -22,7 +23,7 @@ export default function AuthCallback() {
   const finish = () => {
     if (done.current) return;
     done.current = true;
-    router.replace('/');   // index sends them to the country picker or their diary
+    startFresh('/');   // index sends them to the country picker or their diary
   };
 
   // 1. any way we end up signed in counts

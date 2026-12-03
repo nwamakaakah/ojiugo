@@ -85,7 +85,7 @@ export default function Bird() {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.bgApp }} edges={['top', 'bottom']}>
       <ScrollView contentContainerStyle={{ padding: space.lg, gap: space.xl, paddingBottom: space['3xl'] }}>
-        <BackLink />
+        <BackLink to={'/flocks'} />
 
         <View style={{ gap: space.sm }}>
           {photos.length ? (

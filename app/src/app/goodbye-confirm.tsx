@@ -8,6 +8,7 @@ import { CLOSING_DAYS, clearsOn, useAuth } from '../lib/auth';
 import { longDate } from '../lib/entries';
 import { useTheme } from '../theme/ThemeProvider';
 import { radius, space } from '../theme/tokens';
+import { startFresh } from '../lib/nav';
 
 // Offboarding, step 2 of 2 — what happens next, and type "delete" to confirm
 export default function GoodbyeConfirm() {
@@ -34,13 +35,13 @@ export default function GoodbyeConfirm() {
     const r = await closeDiary(reasons, p.note);
     setBusy(false);
     if (r.error) return toast({ text: r.error });
-    router.replace({ pathname: '/diary-deleted', params: { until } });
+    startFresh({ pathname: '/diary-deleted', params: { until } });
   };
 
   return (
     <Screen scroll>
       <View style={{ gap: space.sm }}>
-        <BackLink />
+        <BackLink to={'/goodbye'} />
         <T v="displayLg" style={{ fontSize: 26, lineHeight: 30 }}>close your diary?</T>
         <T v="bodyMd" color={colors.textSubtle}>here’s what happens next</T>
       </View>

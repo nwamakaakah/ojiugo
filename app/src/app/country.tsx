@@ -27,7 +27,7 @@ export default function CountryPicker() {
   return (
     <Screen>
       <View style={{ gap: space.sm }}>
-        <BackLink />
+        <BackLink to={inSettings ? '/settings' : '/'} />
         <Heading sub="this sets your seasons — rains & dry, or the classic four">where do you bird?</Heading>
       </View>
       {inSettings && current ? (

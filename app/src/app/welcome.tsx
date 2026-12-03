@@ -1,14 +1,17 @@
 import { View } from 'react-native';
-import { router } from 'expo-router';
+import { Redirect, router } from 'expo-router';
 import { Button, Screen, T } from '../components/ui';
 import { EyeLogo } from '../components/illustrations';
 import { useTheme } from '../theme/ThemeProvider';
 import { space } from '../theme/tokens';
 import { Press as Pressable } from '../components/Press';
 import { openWebsite } from '../lib/website';
+import { useAuth } from '../lib/auth';
 
 export default function Welcome() {
   const { colors } = useTheme();
+  const { user } = useAuth();
+  if (user) return <Redirect href="/" />;   // already signed in (e.g. pressed back past the diary): straight to it
   return (
     <Screen>
       <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: space.lg }}>

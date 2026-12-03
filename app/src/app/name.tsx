@@ -24,7 +24,7 @@ export default function TwoToName() {
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.bgApp }} edges={['top', 'bottom']}>
       <ScrollView contentContainerStyle={{ padding: space.lg, gap: space.xl }} keyboardShouldPersistTaps="handled">
         <View style={{ gap: space.sm }}>
-          <BackLink />
+          <BackLink to={'/entries'} />
           <T v="displayLg">two to name</T>
           <T v="bodyLg" color={colors.textSubtle}>we think we spotted these — your call</T>
         </View>

@@ -43,7 +43,7 @@ export default function Search() {
         ListHeaderComponent={
           <View style={{ gap: space.xl, marginBottom: space.lg }}>
             <View style={{ gap: space.sm }}>
-              <BackLink />
+              <BackLink to={'/entries'} />
               <T v="displayLg">looking for a memory?</T>
             </View>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.sm }}>

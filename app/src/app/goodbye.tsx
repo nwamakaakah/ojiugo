@@ -26,7 +26,7 @@ export default function Goodbye() {
   return (
     <Screen scroll>
       <View style={{ gap: space.sm }}>
-        <BackLink />
+        <BackLink to={'/settings'} />
         <T v="displayLg" style={{ fontSize: 26, lineHeight: 30 }}>before you go</T>
         <T v="bodyMd" color={colors.textSubtle}>what made you want to close your diary? it helps us make ọjịugo better for every birder</T>
       </View>

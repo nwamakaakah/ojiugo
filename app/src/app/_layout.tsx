@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Stack, router } from 'expo-router';
+import { Stack, router, usePathname } from 'expo-router';
 import { Platform, Pressable, Text, View } from 'react-native';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
@@ -7,7 +7,7 @@ import { useFonts, Mali_400Regular, Mali_500Medium, Mali_600SemiBold, Mali_700Bo
 import { Caveat_700Bold } from '@expo-google-fonts/caveat';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ThemeProvider, useTheme } from '../theme/ThemeProvider';
-import { AuthProvider } from '../lib/auth';
+import { AuthProvider, useAuth } from '../lib/auth';
 import { ToastProvider } from '../components/Toast';
 import { ConfirmProvider } from '../components/Confirm';
 import { BlurTarget, BlurTargetProvider } from '../components/BlurTarget';
@@ -22,11 +22,25 @@ const TABS = ['entries', 'flocks', 'calls', 'me'];
 const SHEETS = ['scribble', 'write', 'name', 'search'];
 const MOMENTS = ['auth-callback', 'entry-saved', 'scribble-saved', 'rewritten', 'torn', 'stamp-saved', 'mystery-result', 'milestone', 'location-set', 'password-set', 'diary-deleted', 'welcome-back', 'loading'];
 
+// screens anyone may see; every other screen is part of someone's diary
+const OPEN = ['/', '/welcome', '/sign-up', '/log-in', '/reset-password', '/verify-code', '/new-password', '/auth-callback', '/password-set', '/diary-deleted'];
+
+/** Signed out (e.g. pressed the browser's back button after signing out)? Diary screens go back to the welcome screen. */
+function GuardDiary() {
+  const { user, ready } = useAuth();
+  const path = usePathname();
+  useEffect(() => {
+    if (ready && !user && !OPEN.includes(path)) router.replace('/welcome');
+  }, [ready, user, path]);
+  return null;
+}
+
 function Root() {
   const { colors } = useTheme();
   return (
     <>
       <StatusBar style={colors.isDark ? 'light' : 'dark'} />
+      <GuardDiary />
       <BlurTarget>
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bgApp }, animation: 'ios_from_right', animationDuration: 320 }}>
         {/* the four tabs switch in place so the nav bar never moves or flickers; their content rises in on its own */}

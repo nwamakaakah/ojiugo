@@ -59,7 +59,7 @@ export default function QuickScribble() {
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.bgApp }} edges={['top', 'bottom']}>
       <ScrollView contentContainerStyle={{ padding: space.lg, gap: space.xl, flexGrow: 1 }} keyboardShouldPersistTaps="handled">
         <View style={{ gap: space.sm }}>
-          <BackLink />
+          <BackLink to={'/entries'} />
           <T v="displayLg">quick scribble</T>
           <T v="bodyLg" color={colors.textSubtle}>jot it down now, fill it in later</T>
         </View>
