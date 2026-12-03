@@ -62,6 +62,26 @@ function plain(html?: string | null, max = 3) {
 const familyName = (a?: { name: string; preferred_common_name?: string }) =>
   a ? (a.preferred_common_name ?? a.name).toLowerCase().replace(/,? and /, ' & ') : undefined;
 
+// IUCN Red List categories as Wikidata stores them (property P141)
+const IUCN: Record<string, string> = {
+  Q211005: 'least concern', Q719675: 'near threatened', Q278113: 'vulnerable', Q11394: 'endangered',
+  Q219127: 'critically endangered', Q239509: 'extinct in the wild', Q237350: 'extinct', Q3245245: 'data deficient',
+};
+/** Backup for the survival outlook: Wikidata, found through the bird's Wikipedia page or its scientific name. */
+async function wikidataStatus(scientific: string, wikipedia?: string): Promise<string | undefined> {
+  try {
+    const page = wikipedia?.replace(/^http:/, 'https:').replace(/^https:\/\/en\.m\./, 'https://en.');
+    const q = `SELECT ?s WHERE {
+      { ?t wdt:P225 ${JSON.stringify(scientific)} } ${page ? `UNION { <${encodeURI(decodeURI(page))}> schema:about ?t }` : ''}
+      ?t wdt:P141 ?s } LIMIT 1`;
+    const r = await fetch(`https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(q)}`, { headers: { Accept: 'application/sparql-results+json' } });
+    if (!r.ok) return undefined;
+    const j = (await r.json()) as { results?: { bindings?: { s?: { value?: string } }[] } };
+    const id = j.results?.bindings?.[0]?.s?.value?.split('/').pop();
+    return id ? IUCN[id] : undefined;
+  } catch { return undefined; }
+}
+
 async function get<T>(path: string, params: Record<string, string>, signal?: AbortSignal): Promise<T> {
   const res = await fetch(`${API}${path}?${new URLSearchParams({ locale: 'en', ...params })}`, { signal, headers: { Accept: 'application/json' } });
   if (!res.ok) throw new Error(`iNaturalist ${res.status}`);
@@ -76,7 +96,7 @@ export async function searchBirds(q: string, signal?: AbortSignal): Promise<Bird
     .map((t) => ({ id: t.id, common: cap(t.preferred_common_name ?? t.name), scientific: t.name, thumb: open(t.default_photo) ? size(t.default_photo!, 'square') : undefined }));
 }
 
-const key = (name: string) => `ojiugo.inat3.${name.trim().toLowerCase()}`;   // inat2: now with family & sightings count
+const key = (name: string) => `ojiugo.inat4.${name.trim().toLowerCase()}`;   // inat2: now with family & sightings count
 
 /** Everything for a bird's page, looked up by the name in the diary (common or scientific). */
 export async function birdDetails(name: string): Promise<BirdDetails | null> {
@@ -97,6 +117,7 @@ export async function birdDetails(name: string): Promise<BirdDetails | null> {
     const iucn = (c?: { authority?: string } | null) => !!c && /iucn/i.test(c.authority ?? '');
     const all = t.conservation_statuses ?? [];
     const cs = (iucn(t.conservation_status) ? t.conservation_status : null) ?? all.find((c) => iucn(c) && !c.place) ?? all.find(iucn);
+    const outlook = cs?.status_name ? cs.status_name.toLowerCase() : await wikidataStatus(t.name, t.wikipedia_url ?? undefined);
     d = {
       id: t.id,
       common: cap(t.preferred_common_name ?? t.name),
@@ -104,7 +125,7 @@ export async function birdDetails(name: string): Promise<BirdDetails | null> {
       about: plain(t.wikipedia_summary),
       wikipedia: t.wikipedia_url ?? undefined,
       photos,
-      status: cs?.status_name ? cs.status_name.toLowerCase() : undefined,
+      status: outlook,
       family: familyName(t.ancestors?.find((a) => a.rank === 'family')),
       observed: t.observations_count ?? undefined,
     };
