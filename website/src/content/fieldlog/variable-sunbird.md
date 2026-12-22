@@ -18,13 +18,13 @@ sightings:
     place: "Lekki"
     placeDetail: "Lekki"
     state: "Lagos"
-    note: "A juvenile male, hopping from tree to tree and calling the whole time, maybe letting its parents know where it was. It wasn't alone, but i never spotted the others in the trees it chose."
+    note: "A juvenile male, hopping from tree to tree and calling the whole time, maybe letting its parents know where it was. It wasn't alone, but I never spotted the others in the trees it chose."
   - date: 2026-07-17
     time: "15:43"
     place: "Lugbe"
     placeDetail: "Lugbe"
     state: "Abuja"
-    note: "Perched on a barbed-wire fence, scanning the bushes below for what i guessed was a last meal before settling in for the night. every so often it called out. These sunbirds usually forage in pairs, so a female, or another male, was probably somewhere close."
+    note: "Perched on a barbed-wire fence, scanning the bushes below for what I guessed was a last meal before settling in for the night. Every so often it called out. These sunbirds usually forage in pairs, so a female, or another male, was probably somewhere close."
   - date: 2026-08-11
     time: "12:15"
     place: "Amawbia"

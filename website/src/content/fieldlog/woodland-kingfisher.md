@@ -19,7 +19,7 @@ sightings:
     note: "I saw a pair on an electric wire. One of them spread its wings, presumably to assert dominance over the other or as a courtship signal"
   - date: 2026-08-02
     time: "07:29"
-    place: "Nike lake"
+    place: "Nike Lake"
     state: "Enugu"
     note: "This one was very shy, it kept flying from tree branch to tree branch to evade me. However, I already knew it from its bright blue plumage, which was exceptionally brilliant under the glare of street lights"
   - date: 2026-08-11
@@ -56,8 +56,8 @@ sightings:
     place: "Amawbia"
     state: "Anambra"
 photos:
-  - { src: /images/fieldlog/woodland-kingfisher-1.jpg, label: "a pair", alt: "two woodland kingfishers perched on an electric wire against a grey sky", focus: "45% 65%" }
-  - { src: /images/fieldlog/woodland-kingfisher-2.jpg, label: "lone", alt: "a woodland kingfisher, bright blue with a red-and-black bill, perched on a cable in front of a metal roof", focus: "52% 52%" }
+  - { src: /images/fieldlog/woodland-kingfisher-1.jpg, label: "A pair", alt: "two woodland kingfishers perched on an electric wire against a grey sky", focus: "45% 65%" }
+  - { src: /images/fieldlog/woodland-kingfisher-2.jpg, label: "Lone", alt: "a woodland kingfisher, bright blue with a red-and-black bill, perched on a cable in front of a metal roof", focus: "52% 52%" }
   - { src: /images/fieldlog/woodland-kingfisher-3.jpg, alt: "two woodland kingfishers on a cable and a wall beside a house", focus: "55% 62%" }
 sounds: []
 summary: "A bright blue kingfisher that lives away from water — the woodland kingfisher (nkenu in Igbo), and where to see it in Nigeria."
