@@ -16,6 +16,6 @@ photos:
   - { src: /images/fieldlog/brown-babbler-2.jpg, alt: "a brown babbler in profile on a white wall, its yellow eye and scaly breast showing", focus: "50% 51%" }
   - { src: /images/fieldlog/brown-babbler-3.jpg, alt: "a brown babbler standing on a weathered wall in front of a grey tiled roof", focus: "50% 82%" }
 sounds:
-  - { label: "call", src: /audio/brown-babbler-call.mp3, duration: "1:42" }
+  - { label: "call", place: "Abuja", src: /audio/brown-babbler-call.mp3, duration: "1:42" }
 summary: "A yellow-eyed brown bird that moves in packs — photos of the brown babbler, its call, and where it was seen in Nigeria."
 ---

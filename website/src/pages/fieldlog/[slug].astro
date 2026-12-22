@@ -112,7 +112,7 @@ const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
                 <img class="i-play" src="/icons/play.svg" alt="" />
                 <img class="i-pause" src="/icons/pause.svg" alt="" />
               </button>
-              <span class="t-label sound-label">{s.label}</span>
+              <span class="sound-text"><span class="t-label sound-label">{s.label}</span>{s.place && <span class="t-body-sm sound-place">recorded in {s.place}</span>}</span>
               <span class="t-caption time" data-time>{s.duration}</span>
               {s.playable && <audio preload="none" src={s.src}></audio>}
               {s.playable && <span class="track" aria-hidden="true"><span class="fill" data-fill></span></span>}
@@ -251,7 +251,8 @@ const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
   .play img { width: 32px; height: 32px; }
   .play .i-pause, .playing .play .i-play { display: none; }
   .playing .play .i-pause { display: block; }
-  .sound-label { flex: 1; }
+  .sound-text { flex: 1; display: flex; flex-direction: column; }
+  .sound-place { color: var(--text-light); }
   .time { font-variant-numeric: tabular-nums; }
   .active .time { color: var(--text-default); }
   .track { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--bg-desk); opacity: 0; transition: opacity .2s ease; }

@@ -46,7 +46,7 @@ const fieldlog = defineCollection({
       note: z.string().optional(),
     })).min(1),
     photos: z.array(z.object({ src: z.string(), label: z.string().optional(), alt: z.string().optional(), focus: z.string().optional() /* where the bird sits, e.g. "50% 80%" */ })).default([]),
-    sounds: z.array(z.object({ label: z.string(), src: z.string().optional(), duration: z.string().optional() })).default([]),
+    sounds: z.array(z.object({ label: z.string(), place: z.string().optional() /* where it was recorded */, src: z.string().optional(), duration: z.string().optional() })).default([]),
     // a short guide to the bird — what people search for (shown under "about the bird", and read by Google)
     summary: z.string().optional(),     // one line for search results and link previews
     family: z.string().optional(),
