@@ -104,11 +104,13 @@ const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
           {sounds.map((s) => (
             <div class="sound">
               <button class="play" type="button" data-play disabled={!s.playable} aria-label={s.playable ? `play ${s.label}` : `${s.label} — recording coming soon`}>
-                <img src="/icons/play.svg" alt="" />
+                <img class="i-play" src="/icons/play.svg" alt="" />
+                <img class="i-pause" src="/icons/pause.svg" alt="" />
               </button>
               <span class="t-label sound-label">{s.label}</span>
-              <span class="t-caption">{s.duration}</span>
+              <span class="t-caption time" data-time>{s.duration}</span>
               {s.playable && <audio preload="none" src={s.src}></audio>}
+              {s.playable && <span class="track" aria-hidden="true"><span class="fill" data-fill></span></span>}
             </div>
           ))}
           <div class="meta-row t-caption"><span>recordings by me</span><img class="dot" src="/icons/dot.svg" alt="" /><span>songs &amp; calls vary by region</span></div>
@@ -152,10 +154,33 @@ const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
   };
   document.querySelector('[data-prev]')?.addEventListener('click', () => go(i - 1));
   document.querySelector('[data-next]')?.addEventListener('click', () => go(i + 1));
+  // tap to play, tap again to pause; the card shows a pause button, the time and a progress line (same as the app)
+  const clock = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
   document.querySelectorAll<HTMLElement>('.sound').forEach((row) => {
-    const audio = row.querySelector('audio'); const btn = row.querySelector('[data-play]');
-    if (!audio || !btn) return;
-    btn.addEventListener('click', () => { if (audio.paused) { document.querySelectorAll('audio').forEach((a) => a !== audio && a.pause()); audio.play(); } else audio.pause(); });
+    const audio = row.querySelector('audio'); const btn = row.querySelector<HTMLButtonElement>('[data-play]');
+    const time = row.querySelector<HTMLElement>('[data-time]'); const fill = row.querySelector<HTMLElement>('[data-fill]');
+    if (!audio || !btn || !time || !fill) return;
+    const name = row.querySelector('.sound-label')?.textContent ?? ''; const length = time.textContent ?? '';
+    let frame = 0;
+    const draw = () => {
+      const t = audio.currentTime; const started = t > 0 && !audio.ended;
+      fill.style.width = started && audio.duration ? `${Math.min(100, (t / audio.duration) * 100)}%` : '0';
+      const text = started || !audio.paused ? `${clock(t)} / ${length}` : length;
+      if (time.textContent !== text) time.textContent = text;
+      row.classList.toggle('active', started || !audio.paused);
+    };
+    const tick = () => { draw(); if (!audio.paused) frame = requestAnimationFrame(tick); };
+    const sync = () => {
+      const on = !audio.paused && !audio.ended;
+      row.classList.toggle('playing', on); btn.setAttribute('aria-label', `${on ? 'pause' : 'play'} ${name}`);
+      cancelAnimationFrame(frame); if (on) tick(); else draw();
+    };
+    ['play', 'pause', 'ended'].forEach((ev) => audio.addEventListener(ev, sync));
+    btn.addEventListener('click', () => {
+      if (!audio.paused) { audio.pause(); return; }
+      document.querySelectorAll('audio').forEach((a) => a !== audio && a.pause());
+      audio.play().catch(sync);
+    });
   });
 </script>
 
@@ -187,11 +212,18 @@ const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
   .guide .g { display: flex; flex-direction: column; gap: 8px; }
   .family { color: var(--text-light); margin-top: -12px; }
   .sounds { display: flex; flex-direction: column; gap: 12px; }
-  .sound { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: var(--radius-lg); background: var(--surface-page); }
+  .sound { position: relative; overflow: hidden; display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: var(--radius-lg); background: var(--surface-page); }
   .play { width: 32px; height: 32px; padding: 0; border: 0; background: none; cursor: pointer; flex: none; }
   .play:disabled { cursor: default; opacity: .35; }
   .play img { width: 32px; height: 32px; }
+  .play .i-pause, .playing .play .i-play { display: none; }
+  .playing .play .i-pause { display: block; }
   .sound-label { flex: 1; }
+  .time { font-variant-numeric: tabular-nums; }
+  .active .time { color: var(--text-default); }
+  .track { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--bg-desk); opacity: 0; transition: opacity .2s ease; }
+  .active .track { opacity: 1; }
+  .fill { display: block; width: 0; height: 100%; border-radius: 2px; background: var(--action-primary); }
   .local { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
   .local li { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; padding: 8px 14px; border-radius: 9999px; background: var(--surface-page); }
   .lname { font-size: 17px; }

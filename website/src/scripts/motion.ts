@@ -168,7 +168,8 @@ if (reduce) {
   document.addEventListener('click', (e) => {
     const el = (e.target as Element).closest<HTMLElement>(PRESSABLE); if (!el) return;
     const r = el.getBoundingClientRect();
-    burst(e.clientX || r.left + r.width / 2, e.clientY || r.top + r.height / 2); chirp();
+    burst(e.clientX || r.left + r.width / 2, e.clientY || r.top + r.height / 2);
+    if (!el.matches('[data-play]')) chirp();   // never over a real bird recording
     // let the feathers fly for a beat before an in-site link changes the page
     const a = el.closest('a');
     if (a && a.origin === location.origin && !a.target && !a.hasAttribute('download') && !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) && !a.getAttribute('href')?.startsWith('#')) {
