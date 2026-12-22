@@ -14,6 +14,6 @@ sounds:
   - { label: "song", src: /audio/common-bulbul-song.mp3, duration: "0:18" }
   - { label: "call", src: /audio/common-bulbul-call.mp3, duration: "0:35" }
 summary: "A loud, early-rising bird of rooftops and gardens — hear the common bulbul's song and call, and how to recognise it."
-identify: "the common bulbul spots a different shades of grey, with its head being the darkest. it looks like most other birds but can be easily identified through its \"cap\" - a slightly longer and upwards tilting of feathers on its head. i cannot yet tell a male apart from the female or a juvenile apart from an adult"
+identify: "the common bulbul sports different shades of brown, with its head being the darkest. it looks like most other birds but can be easily identified through its \"cap\" - a slightly longer and upwards tilting of feathers on its head. i cannot yet tell a male apart from the female or a juvenile apart from an adult"
 where: "they are early birds so they start to forage even before the break of dawn. you will most likely hear them first before seeing them. they enjoy rooftop views but may sometimes perch on your plantain or banana tree."
 ---
