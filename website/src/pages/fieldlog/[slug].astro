@@ -31,6 +31,12 @@ const ld = {
   about: { '@type': 'Taxon', name: d.scientific, alternateName: [d.name, ...d.localNames.map((n) => n.name)], taxonRank: 'species', ...(d.family ? { parentTaxon: { '@type': 'Taxon', name: d.family } } : {}) },
   ...(real[0] ? { image: new URL(real[0].src, Astro.site ?? 'https://ojiugo.club').href } : {}),
 };
+// "times I've seen it": a dot for every sighting, stacked over the month it happened in (one strip per year, newest year first)
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+const seen = d.sightings.map((s, i) => ({ ...s, i }));
+const years = [...new Set(seen.map((s) => s.date.getUTCFullYear()))];
+const start = Math.max(0, seen.findIndex((s) => s.note));   // open on the newest sighting that has a note
+const mixed = seen.some((s) => s.note) && seen.some((s) => !s.note);
 const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
 ---
 <Base title={d.name} seoTitle={`${d.name} — call, ID & where to see it in Nigeria · ọjịugo`}
@@ -120,22 +126,38 @@ const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
       <div class="seen">
         <h2>times I’ve seen it</h2>
         <p class="t-body-sm count">{d.timesSeen === 1 ? 'seen once so far' : `seen ${d.timesSeen} times`} · first seen {longDate(d.firstSeen)}</p>
-        <ol class="sightings">
-          {d.sightings.map((s, i) => (
-            <li class="sighting">
-              <div class="when">
-                <p class="t-label">{longDate(s.date)}</p>
-                {s.time && <p class="t-caption">{s.time}</p>}
-                {i === d.sightings.length - 1 && <span class="first t-caption">first seen</span>}
-              </div>
-              <div class="where">
-                <p class="t-label">{s.placeDetail ?? s.place}</p>
-                <p class="t-caption">{s.state}</p>
-                {s.note && <p class="t-body-md snote">{s.note}</p>}
-              </div>
-            </li>
+        {years.map((y) => (
+          <div class="year">
+            {years.length > 1 && <p class="t-label">{y}</p>}
+            <div class="months">
+              {MONTHS.map((m, k) => (
+                <div class="month">
+                  {seen.filter((s) => s.date.getUTCFullYear() === y && s.date.getUTCMonth() === k).map((s) => (
+                    <button type="button" class:list={['mark', { noted: s.note }]} data-mark={s.i} data-quiet aria-pressed={s.i === start ? 'true' : 'false'}
+                      aria-label={[longDate(s.date), s.time, s.placeDetail ?? s.place, s.note && 'with a note'].filter(Boolean).join(', ')}><span></span></button>
+                  ))}
+                </div>
+              ))}
+            </div>
+            <div class="labels t-caption" aria-hidden="true">{MONTHS.map((m) => <span>{m}</span>)}</div>
+          </div>
+        ))}
+        {mixed && <p class="t-caption key">darker dots have a note</p>}
+        <div class="open" aria-live="polite">
+          {seen.map((s) => (
+            <div class:list={['sighting', { on: s.i === start }]} data-sighting>
+              <p><span class="t-label">{longDate(s.date)}</span><span class="t-body-sm"> · {[s.placeDetail ?? s.place, s.state].filter(Boolean).join(', ')}{s.time && ` · ${s.time}`}</span></p>
+              {s.note && <p class="t-body-md">{s.note}</p>}
+            </div>
           ))}
-        </ol>
+        </div>
+        {seen.length > 1 && (
+          <div class="arrows">
+            <button class="pill arrow-pill" type="button" data-earlier data-quiet aria-label="earlier sighting"><span class="flip"><img src="/icons/back.svg" alt="" /></span></button>
+            <p class="t-body-sm caption" data-which>{seen.length - start} of {seen.length}</p>
+            <button class="pill arrow-pill" type="button" data-later data-quiet aria-label="later sighting"><span><img src="/icons/back.svg" alt="" /></span></button>
+          </div>
+        )}
       </div>
     </div>
   </section>
@@ -154,6 +176,20 @@ const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
   };
   document.querySelector('[data-prev]')?.addEventListener('click', () => go(i - 1));
   document.querySelector('[data-next]')?.addEventListener('click', () => go(i + 1));
+  // tap a dot to read that sighting, or step through them with the arrows (they go round at the ends)
+  const marks = [...document.querySelectorAll<HTMLElement>('[data-mark]')];
+  const notes = [...document.querySelectorAll<HTMLElement>('[data-sighting]')];   // newest first
+  const which = document.querySelector<HTMLElement>('[data-which]');
+  let at = Math.max(0, notes.findIndex((n) => n.classList.contains('on')));
+  const show = (n: number) => {
+    at = (n + notes.length) % notes.length;
+    notes.forEach((el, k) => el.classList.toggle('on', k === at));
+    marks.forEach((m) => m.setAttribute('aria-pressed', String(Number(m.dataset.mark) === at)));
+    if (which) which.textContent = `${notes.length - at} of ${notes.length}`;
+  };
+  marks.forEach((m) => m.addEventListener('click', () => show(Number(m.dataset.mark))));
+  document.querySelector('[data-earlier]')?.addEventListener('click', () => show(at + 1));
+  document.querySelector('[data-later]')?.addEventListener('click', () => show(at - 1));
   // tap to play, tap again to pause; the card shows a pause button, the time and a progress line (same as the app)
   const clock = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
   document.querySelectorAll<HTMLElement>('.sound').forEach((row) => {
@@ -230,14 +266,22 @@ const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
   .lmeta { color: var(--text-light); }
   .seen { display: flex; flex-direction: column; gap: 16px; }
   .count { color: var(--text-light); margin-top: -8px; }
-  .sightings { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-  .sighting { display: grid; grid-template-columns: 9.5rem 1fr; gap: 16px; padding: 16px 0; border-top: 1px solid var(--border-subtle, rgba(34,29,23,.12)); }
-  .sighting:last-child { border-bottom: 1px solid var(--border-subtle, rgba(34,29,23,.12)); }
-  .when, .where { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
-  .when .t-caption, .where .t-caption { color: var(--text-light); }
-  .first { margin-top: 4px; padding: 2px 10px; border-radius: 9999px; background: var(--soft-wonder-fill); color: var(--text-default) !important; }
-  .snote { margin-top: 6px; color: var(--text-subtle); }
-  @media (max-width: 480px) { .sighting { grid-template-columns: 1fr; gap: 8px; } }
+  .year { display: flex; flex-direction: column; gap: 6px; }
+  .months, .labels { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .months { border-bottom: 1px solid var(--border-default); padding-bottom: 6px; }
+  .month { display: flex; flex-direction: column; justify-content: flex-end; min-height: 24px; }
+  .labels { text-align: center; }
+  .mark { width: 100%; height: 24px; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: pointer; }
+  .mark span { width: 14px; height: 14px; border-radius: 50%; background: color-mix(in srgb, var(--action-primary) 45%, var(--bg-app)); transition: transform .2s ease; }
+  .mark.noted span { background: var(--action-primary); }
+  .mark:hover span { transform: scale(1.15); }
+  .mark[aria-pressed='true'] span { width: 12px; height: 12px; outline: 2px solid var(--action-primary); outline-offset: 2px; }
+  .mark:focus-visible { outline: 2px solid var(--action-primary); outline-offset: -1px; border-radius: 6px; }
+  .key { color: var(--text-light); margin-top: -8px; }
+  /* every sighting shares one spot, sized for the longest note, so the page never jumps as you move between them */
+  .open { display: grid; padding: 16px 20px; border-radius: var(--radius-lg); background: var(--surface-page); }
+  .sighting { grid-area: 1 / 1; visibility: hidden; display: flex; flex-direction: column; gap: 6px; }
+  .sighting.on { visibility: visible; }
   @media (max-width: 1024px) {
     .top { padding-top: 130px; }
     .frame { height: auto; aspect-ratio: 700 / 358; }
