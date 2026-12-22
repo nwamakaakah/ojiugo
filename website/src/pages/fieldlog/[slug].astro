@@ -21,6 +21,7 @@ const guide = [
   { h: 'what it sounds like', t: d.voice },
   { h: 'where and when to see it', t: d.where },
 ].filter((g) => g.t);
+const helping = d.help || d.threats || d.trend;
 // tells search engines this page is about a bird species
 const ld = {
   '@type': 'Article',
@@ -118,6 +119,15 @@ const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
             </div>
           ))}
           <div class="meta-row t-caption"><span>recordings by me</span><img class="dot" src="/icons/dot.svg" alt="" /><span>songs &amp; calls vary by region</span></div>
+        </div>
+      )}
+
+      {helping && (
+        <div class="helping">
+          {d.help && <div class="g"><h2>how to help it</h2><p class="t-body-lg">{d.help}</p></div>}
+          {d.threats && <div class="g"><h2 class="sub">what threatens it</h2><p class="t-body-lg">{d.threats}</p></div>}
+          {d.trend && <div class="g"><h2 class="sub">how it’s doing</h2><p class="t-body-lg">{d.trend}{d.trendLink && <> <a class="src" href={d.trendLink}>See its Red List details</a></>}</p></div>}
+          <p class="t-body-sm"><a class="src" href="/fieldlog#kind">how to watch birds kindly</a></p>
         </div>
       )}
 
@@ -244,6 +254,9 @@ const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
   h2.sub { font-size: 16px; line-height: 24px; color: var(--text-default); }
   .guide { display: flex; flex-direction: column; gap: 24px; }
   .guide .g { display: flex; flex-direction: column; gap: 4px; }
+  .helping { display: flex; flex-direction: column; gap: 24px; }
+  .helping .g { display: flex; flex-direction: column; gap: 4px; }
+  .src { color: var(--text-interactive); text-decoration: underline; text-underline-offset: 3px; }
   .family { color: var(--text-light); }
   .sounds { display: flex; flex-direction: column; gap: 12px; }
   .sound { position: relative; overflow: hidden; display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: var(--radius-lg); background: var(--surface-page); }

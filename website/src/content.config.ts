@@ -53,6 +53,11 @@ const fieldlog = defineCollection({
     identify: z.string().optional(),    // how to recognise it
     voice: z.string().optional(),       // what it sounds like
     where: z.string().optional(),       // where & when to see it in Nigeria
+    // what a reader can do for the bird; any part left blank stays off the page
+    help: z.string().optional(),        // how to help it
+    threats: z.string().optional(),     // what threatens it
+    trend: z.string().optional(),       // how it's doing
+    trendLink: z.string().url().optional(), // its BirdLife page, which holds the Red List assessment
   }).transform((d) => {
     const sightings = [...d.sightings].sort((x, y) => y.date.valueOf() - x.date.valueOf() || (y.time ?? '').localeCompare(x.time ?? ''));   // newest first, later in the day first
     const last = sightings[0];

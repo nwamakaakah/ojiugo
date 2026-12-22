@@ -18,4 +18,8 @@ photos:
 sounds:
   - { label: "call", place: "Abuja", src: /audio/brown-babbler-call.mp3, duration: "1:42" }
 summary: "A yellow-eyed brown bird that moves in packs — photos of the brown babbler, its call, and where it was seen in Nigeria."
+help: "Leave a corner of your compound a little wild, with shrubs and bare or leafy ground. Brown babblers move in family groups and find most of their food on the ground, including ants, beetles and termites, so go easy on insect spray there."
+threats: "Nothing serious is known to threaten it right now. It can live in farmland, parks and gardens, though some are caught and sold as cage birds."
+trend: "It is fairly common and listed as Least Concern, and its numbers are thought to be steady."
+trendLink: "https://datazone.birdlife.org/species/factsheet/brown-babbler-turdoides-plebejus"
 ---

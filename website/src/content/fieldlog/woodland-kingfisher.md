@@ -64,4 +64,8 @@ summary: "A bright blue kingfisher that lives away from water — the woodland k
 identify: "Their colour will give them away very easily: a brilliant blue back, wings and tail, with intentional dark patches on the shoulders. The feathers lighten into the colour of spent ash the further to the front it runs. Their bill is long and pronounced, bright orange-red on top and black below. The female and the male look alike, and I have not yet been able to tell them apart."
 voice: "A long and controlled trill."
 where: "They will sit still for a while on an electric wire, a pole or anything that gives them a good view of the environment before swooping down to catch the observed food. They can be seen throughout the day, mostly around trees in open woodland, and often far from water."
+help: "Leave old trees standing, even the ones with holes in them. It nests in holes that woodpeckers and barbets have left behind, so an old tree can be a home. It also eats mostly insects, so go easy on the insect spray outdoors."
+threats: "Losing trees is the main worry. Tree cover across its range has shrunk by about 8% in roughly ten years. Some are also caught and sold as cage birds, and kingfishers of its kind have been found on sale in traditional medicine markets in Abeokuta."
+trend: "It is still common and listed as Least Concern, but its numbers are thought to be slowly falling as trees are lost."
+trendLink: "https://datazone.birdlife.org/species/factsheet/woodland-kingfisher-halcyon-senegalensis"
 ---

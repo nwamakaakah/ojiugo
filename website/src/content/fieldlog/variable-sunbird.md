@@ -41,4 +41,8 @@ sounds: []
 summary: "A tiny, jewel-bright sunbird of gardens and flowering shrubs — how to recognise the variable sunbird, and where to see it in Nigeria."
 identify: "The easiest to spot is an adult male because its feathers are a bright, neon-like blue-green. Around its neck, they blend into a warm purple, and its belly is yellow. The female easily blends into plants and other small birds because its feathers are a dull grey-brown, with a yellowish underside. However, its bill is a distinct feature to take note of. Its size and curvature are adapted to their primarily nectar diet, though they also eat small insects and spiders. The juveniles usually look like the adult female, but the males can be told apart by patches of colour as their plumage transforms."
 where: "They are found in tropical Africa, in gardens or farmland with lots of flowers and flowering plants. They are most active in the morning, when they come out to feed, and again in the late afternoon. Sometimes, they come out to play during sunsets."
+help: "Plant something that flowers, like the hibiscus I found one feeding in, and let it bloom. Go easy on insect spray around it, because sunbirds eat small insects and spiders too."
+threats: "Nothing serious is known to threaten it right now. It does well in gardens and farmland, though some are caught and sold as cage birds, so please don't buy one."
+trend: "It is common and listed as Least Concern, and its numbers are thought to be steady."
+trendLink: "https://datazone.birdlife.org/species/factsheet/variable-sunbird-cinnyris-venustus"
 ---

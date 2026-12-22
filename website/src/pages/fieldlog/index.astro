@@ -65,6 +65,19 @@ const states = [...new Set(entries.flatMap(statesOf))].sort();
     </div>
   </section>
 
+  <section class="section kind" id="kind">
+    <div class="inner kind-inner">
+      <div>
+        <h2>watch them kindly</h2>
+        <p class="t-body-lg">Keep your distance, especially near a nest, and step back if a bird seems bothered by you. Don’t play its call over and over to draw it out. If you find a nest, keep the place to yourself.</p>
+      </div>
+      <div>
+        <h2>make your sightings count</h2>
+        <p class="t-body-lg">Put the birds you see on <a href="https://ebird.org">eBird</a> and the ones you record on <a href="https://xeno-canto.org">xeno-canto</a>. Researchers use both to learn where birds live and how they are doing, and a common bird counts as much as a rare one.</p>
+      </div>
+    </div>
+  </section>
+
   <CtaBand />
 </Base>
 
@@ -149,6 +162,12 @@ const states = [...new Set(entries.flatMap(statesOf))].sort();
   h2 { font-weight: 600; font-size: 16px; line-height: 26px; }
   .card-btn { height: 40px; width: 100%; padding: 16px; }
   .empty { text-align: center; }
+  .kind { padding-bottom: 100px; scroll-margin-top: 120px; }
+  .kind-inner { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 64px; }
+  .kind-inner > div { display: flex; flex-direction: column; gap: 8px; }
+  .kind h2 { font-size: 24px; line-height: 32px; }
+  .kind a { color: var(--text-interactive); text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 1024px) { .kind { padding-bottom: 64px; } .kind-inner { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 960px) { .items { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 1024px) {
     .intro { padding-top: 150px; }
