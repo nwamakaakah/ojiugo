@@ -61,7 +61,7 @@ photos:
   - { src: /images/fieldlog/woodland-kingfisher-3.jpg, alt: "two woodland kingfishers on a cable and a wall beside a house", focus: "55% 62%" }
 sounds: []
 summary: "A bright blue kingfisher that lives away from water — the woodland kingfisher (nkenu in Igbo), and where to see it in Nigeria."
-identify: "Their colour will give them away very easily: a brilliant blue plumage with intentional dark patches just underneath the wings, the feathers lighten into the colour of spent ash the further to the front it runs. Their bill is long and pronounced, with a bright orange for the top and darker below. The female and the male do not have very visible differences except with size and I have not yet been able to make that distinction."
-voice: "A long and controlled shrill."
-where: "They will sit still for a while on an electric wire, a pole or anything that gives them good view of the environment before swooping down to catch the observed food. They can be seen throughout the day, mostly in swampy areas."
+identify: "Their colour will give them away very easily: a brilliant blue back, wings and tail, with intentional dark patches on the shoulders. The feathers lighten into the colour of spent ash the further to the front it runs. Their bill is long and pronounced, bright orange-red on top and black below. The female and the male look alike, and I have not yet been able to tell them apart."
+voice: "A long and controlled trill."
+where: "They will sit still for a while on an electric wire, a pole or anything that gives them a good view of the environment before swooping down to catch the observed food. They can be seen throughout the day, mostly around trees in open woodland, and often far from water."
 ---
