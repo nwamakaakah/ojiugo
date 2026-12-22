@@ -144,7 +144,7 @@ const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
                 <div class="month">
                   {seen.filter((s) => s.date.getUTCFullYear() === y && s.date.getUTCMonth() === k).map((s) => (
                     <>
-                      <button type="button" class:list={['mark', { noted: s.note }]} data-mark data-quiet aria-expanded="false" aria-controls={`sighting-${s.i}`}
+                      <button type="button" class:list={['mark', { noted: s.note }]} data-mark aria-expanded="false" aria-controls={`sighting-${s.i}`}
                         aria-label={[longDate(s.date), s.time, s.placeDetail || s.place, s.note && 'with a note'].filter(Boolean).join(', ')}><span></span></button>
                       <div class="bubble" id={`sighting-${s.i}`} hidden>
                         <p><span class="t-label">{longDate(s.date)}</span><span class="t-body-sm"> · {[s.placeDetail || s.place, s.state].filter(Boolean).join(', ')}{s.time && ` · ${s.time}`}</span></p>

@@ -112,21 +112,19 @@ if (reduce) {
     // the wing-flap: letters lift and tilt one way, swing to the other, then bounce back to rest.
     // Same moves as before, but every step glides (sine in/out) and the bounce is softer, so nothing snaps.
     let busy = false;
-    const flap = (sing = true) => {
+    const flap = () => {
       if (busy) return; busy = true;
-      if (sing) chirp();
       gsap.timeline({ onComplete: () => { busy = false; } })
         .to(chars, { y: -6, rotation: (i) => (i % 2 ? 9 : -9), duration: 0.24, ease: 'sine.out', stagger: 0.03 })
         .to(chars, { y: -2, rotation: (i) => (i % 2 ? -6 : 6), duration: 0.26, ease: 'sine.inOut', stagger: 0.03 }, '-=0.1')
         .to(chars, { y: 0, rotation: 0, duration: 0.7, ease: 'back.out(1.6)', stagger: 0.03 }, '-=0.1');
     };
     el.addEventListener('mouseenter', () => flap()); el.addEventListener('click', () => flap());
-    // …and on its own every few seconds while it's on screen (it can only chirp once the visitor has clicked or tapped somewhere — browsers keep pages silent until then)
+    // …and on its own every few seconds while it's on screen. Always silent: the chirp belongs to the key buttons only.
     let seen = false;
     new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(el);
-    // on its own it flaps quietly — sound only when someone hovers or taps (no surprise noise for birders listening out)
-    const again = () => setTimeout(() => { if (seen && !document.hidden) flap(false); again(); }, rand(3800, 6200));
-    setTimeout(() => { if (seen) flap(false); again(); }, 1400);
+    const again = () => setTimeout(() => { if (seen && !document.hidden) flap(); again(); }, rand(3800, 6200));
+    setTimeout(() => { if (seen) flap(); again(); }, 1400);
   });
 
   /* ---------- below the first screen: just parallax ---------- */
@@ -148,7 +146,7 @@ if (reduce) {
     ScrollTrigger.refresh();
   });
 
-  /* ---------- buttons burst into feathers (and chirp) when pressed ---------- */
+  /* ---------- key buttons burst into feathers (and chirp) when pressed ---------- */
   const FEATHER = '<svg viewBox="0 0 24 24"><path class="vane" d="M19 3C11 4 6 9 5 17l2 1c6-1 11-6 12-15Z"/><path class="rachis" d="M4 21 16 7"/></svg>';
   const TONES = ['#8a5a3c', '#6f7a4c', '#c79b5b', '#a8714a', '#5c6640'];
   const burst = (x: number, y: number) => {
@@ -163,15 +161,17 @@ if (reduce) {
         .to(f, { y: `+=${rand(90, 170)}`, x: `+=${rand(-40, 40)}`, rotate: `+=${rand(-120, 120)}`, opacity: 0, duration: rand(0.9, 1.4), ease: 'sine.in' });
     }
   };
-  const PRESSABLE = '.btn, .card-link, .get, .badge, .cta-btn, .add, button, .pill, .site-header a, .menu-links a, footer a';
+  // Only "open the app" / web app buttons and buttons that lead to a new page.
+  // Menus, footer links, logo, back, forms, the rest of a card, arrows, play buttons and sighting dots stay quiet.
+  const PRESSABLE = 'a.btn[href], a.get[href], a.badge[href], a[href] .btn';
   document.addEventListener('click', (e) => {
     const el = (e.target as Element).closest<HTMLElement>(PRESSABLE); if (!el) return;
     const r = el.getBoundingClientRect();
     burst(e.clientX || r.left + r.width / 2, e.clientY || r.top + r.height / 2);
-    if (!el.matches('[data-play], [data-quiet]')) chirp();   // never over a real bird recording, or on things you tap many times in a row
+    chirp();
     // let the feathers fly for a beat before an in-site link changes the page
-    const a = el.closest('a');
-    if (a && a.origin === location.origin && !a.target && !a.hasAttribute('download') && !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) && !a.getAttribute('href')?.startsWith('#')) {
+    const a = el.closest('a')!;
+    if (a.origin === location.origin && !a.target && !a.hasAttribute('download') && !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) && !a.getAttribute('href')?.startsWith('#')) {
       e.preventDefault(); setTimeout(() => { location.href = a.href; }, 420);
     }
   });
