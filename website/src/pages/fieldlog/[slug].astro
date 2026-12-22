@@ -71,8 +71,8 @@ const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
         <ul class="local">
           {d.localNames.map((n) => (
             <li>
-              <span class="t-overline">{n.lang}</span>
-              <span class="t-label lname" lang={n.lang === 'igbo' ? 'ig' : n.lang === 'yoruba' ? 'yo' : n.lang === 'hausa' ? 'ha' : undefined}>{n.name}</span>
+              <span class="lang">in {n.lang}, it’s</span>
+              <span class="lname" lang={n.lang === 'igbo' ? 'ig' : n.lang === 'yoruba' ? 'yo' : n.lang === 'hausa' ? 'ha' : undefined}>{n.name}<svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5C20 1 34 7 52 4S84 2 99 5" /></svg></span>
               {(n.meaning || n.where) && <span class="t-body-sm lmeta">{[n.meaning && `“${n.meaning}”`, n.where && `said in ${n.where}`].filter(Boolean).join(' · ')}</span>}
             </li>
           ))}
@@ -258,9 +258,13 @@ const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
   .track { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--bg-desk); opacity: 0; transition: opacity .2s ease; }
   .active .track { opacity: 1; }
   .fill { display: block; width: 0; height: 100%; border-radius: 2px; background: var(--action-primary); }
-  .local { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-  .local li { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; padding: 8px 14px; border-radius: 9999px; background: var(--surface-page); }
-  .lname { font-size: 17px; }
+  /* local names, handwritten like the notebook: "in igbo, it's Nkenu" */
+  .local { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .local li { display: flex; align-items: baseline; gap: 4px 10px; flex-wrap: wrap; }
+  .lang { font-family: var(--font-hand); font-weight: 700; font-size: 24px; line-height: 30px; color: var(--text-interactive); }
+  .lname { position: relative; padding-bottom: 7px; font-weight: 600; font-size: 26px; line-height: 34px; overflow-wrap: anywhere; }   /* Mali, because Caveat has no ọ, ị or ụ */
+  .lname svg { position: absolute; left: -2px; bottom: 0; width: calc(100% + 4px); height: 8px; overflow: visible; }
+  .lname path { fill: none; stroke: #8a5f3c; stroke-width: 2.5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
   .lmeta { color: var(--text-light); }
   .seen { display: flex; flex-direction: column; gap: 16px; }
   .count { color: var(--text-light); margin-top: -8px; }
