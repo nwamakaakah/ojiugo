@@ -92,11 +92,10 @@ const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
 
       {guide.length > 0 && (
         <div class="guide">
-          <h2>about this bird</h2>
           {d.family && <p class="t-body-sm family">family: {d.family}</p>}
           {guide.map((g) => (
             <div class="g">
-              <h3>{g.h}</h3>
+              <h2 class="sub">{g.h}</h2>
               <p class="t-body-lg">{g.t}</p>
             </div>
           ))}
@@ -242,10 +241,10 @@ const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
   .content { display: flex; flex-direction: column; gap: 56px; }
   .note { display: flex; flex-direction: column; gap: 16px; }
   h2 { font-weight: 600; font-size: 24px; line-height: 32px; }
-  h3 { font-weight: 600; font-size: 16px; line-height: 24px; color: var(--text-default); }
+  h2.sub { font-size: 16px; line-height: 24px; color: var(--text-default); }
   .guide { display: flex; flex-direction: column; gap: 24px; }
   .guide .g { display: flex; flex-direction: column; gap: 4px; }
-  .family { color: var(--text-light); margin-top: -12px; }
+  .family { color: var(--text-light); }
   .sounds { display: flex; flex-direction: column; gap: 12px; }
   .sound { position: relative; overflow: hidden; display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: var(--radius-lg); background: var(--surface-page); }
   .play { width: 32px; height: 32px; padding: 0; border: 0; background: none; cursor: pointer; flex: none; }
