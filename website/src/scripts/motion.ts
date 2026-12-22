@@ -164,7 +164,7 @@ if (reduce) {
         .to(f, { y: `+=${rand(90, 170)}`, x: `+=${rand(-40, 40)}`, rotate: `+=${rand(-120, 120)}`, opacity: 0, duration: rand(0.9, 1.4), ease: 'sine.in' });
     }
   };
-  const PRESSABLE = '.btn, .get, .badge, .cta-btn, .add, button, .pill, .site-header a, .menu-links a, footer a';
+  const PRESSABLE = '.btn, .card-link, .get, .badge, .cta-btn, .add, button, .pill, .site-header a, .menu-links a, footer a';
   document.addEventListener('click', (e) => {
     const el = (e.target as Element).closest<HTMLElement>(PRESSABLE); if (!el) return;
     const r = el.getBoundingClientRect();
