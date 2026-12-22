@@ -11,7 +11,7 @@ const placeName = (st: string) => ({ fct: 'abuja', 'federal capital territory': 
 const statesOf = (e: (typeof entries)[number]) => [...new Set(e.data.sightings.map((x) => placeName(x.state)))];
 const states = [...new Set(entries.flatMap(statesOf))].sort();
 ---
-<Base title="my fieldlog" seoTitle="Birds of Anambra & Nigeria — a birder’s field log · ọjịugo" description="common birds of Anambra and Nigeria, seen and recorded — photos, songs and calls, how to recognise each one and where to find it." crumbs={[{ name: 'fieldlog', path: '/fieldlog' }]}>
+<Base title="my fieldlog" seoTitle="My fieldlog — birds I’ve met, with photos, songs & calls · ọjịugo" description="Birds I’ve met in the wild: photos, songs and calls, how to recognise each one, and where I saw it." crumbs={[{ name: 'fieldlog', path: '/fieldlog' }]}>
   <section class="section intro">
     <div class="intro-text">
       <p class="t-overline">My nigeria field log</p>
