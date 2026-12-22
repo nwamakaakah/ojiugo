@@ -92,11 +92,11 @@ const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
 
       {guide.length > 0 && (
         <div class="guide">
-          <h2>about the {d.name.toLowerCase()}</h2>
+          <h2>about this bird</h2>
           {d.family && <p class="t-body-sm family">family: {d.family}</p>}
           {guide.map((g) => (
             <div class="g">
-              <h3 class="t-overline">{g.h}</h3>
+              <h3>{g.h}</h3>
               <p class="t-body-lg">{g.t}</p>
             </div>
           ))}
@@ -105,7 +105,7 @@ const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
 
       {sounds.length > 0 && (
         <div class="sounds">
-          <p class="t-overline">SONGS &amp; CALLS</p>
+          <h2>songs &amp; calls</h2>
           {sounds.map((s) => (
             <div class="sound">
               <button class="play" type="button" data-play disabled={!s.playable} aria-label={s.playable ? `play ${s.label}` : `${s.label} — recording coming soon`}>
@@ -235,14 +235,16 @@ const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
   .dots { display: flex; gap: 2px; align-items: center; }
   .dotx { width: 6px; height: 6px; border-radius: 9999px; background: var(--action-primary); opacity: .4; transition: width .2s ease; }
   .dotx.on { width: 26px; opacity: 1; }
-  .names { display: flex; flex-direction: column; gap: 8px; }
-  h1 { font-weight: 600; font-size: 32px; line-height: 40px; }
+  .names { display: flex; flex-direction: column; gap: 4px; }
+  /* reading order: bird name, then its other names, section headings, subheadings, text */
+  h1 { font-weight: 600; font-size: clamp(34px, 5vw, 44px); line-height: 1.2; }
   .body { padding-top: 32px; padding-bottom: 100px; }
-  .content { display: flex; flex-direction: column; gap: 48px; }
+  .content { display: flex; flex-direction: column; gap: 56px; }
   .note { display: flex; flex-direction: column; gap: 16px; }
-  h2 { font-weight: 600; font-size: 22px; line-height: 30px; }
-  .guide { display: flex; flex-direction: column; gap: 20px; }
-  .guide .g { display: flex; flex-direction: column; gap: 8px; }
+  h2 { font-weight: 600; font-size: 24px; line-height: 32px; }
+  h3 { font-weight: 600; font-size: 16px; line-height: 24px; color: var(--text-default); }
+  .guide { display: flex; flex-direction: column; gap: 24px; }
+  .guide .g { display: flex; flex-direction: column; gap: 4px; }
   .family { color: var(--text-light); margin-top: -12px; }
   .sounds { display: flex; flex-direction: column; gap: 12px; }
   .sound { position: relative; overflow: hidden; display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: var(--radius-lg); background: var(--surface-page); }
@@ -259,12 +261,12 @@ const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
   .active .track { opacity: 1; }
   .fill { display: block; width: 0; height: 100%; border-radius: 2px; background: var(--action-primary); }
   /* local names, handwritten like the notebook: "in igbo, it's Nkenu" */
-  .local { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-  .local li { display: flex; align-items: baseline; gap: 4px 10px; flex-wrap: wrap; }
-  .lang { font-family: var(--font-hand); font-weight: 700; font-size: 24px; line-height: 30px; color: var(--text-interactive); }
-  .lname { position: relative; padding-bottom: 7px; font-weight: 600; font-size: 26px; line-height: 34px; overflow-wrap: anywhere; }   /* Mali, because Caveat has no ọ, ị or ụ */
-  .lname svg { position: absolute; left: -2px; bottom: 0; width: calc(100% + 4px); height: 8px; overflow: visible; }
-  .lname path { fill: none; stroke: #8a5f3c; stroke-width: 2.5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .local { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .local li { display: flex; align-items: baseline; gap: 4px 8px; flex-wrap: wrap; }
+  .lang { font-family: var(--font-hand); font-weight: 700; font-size: 20px; line-height: 26px; color: var(--text-interactive); }
+  .lname { position: relative; padding-bottom: 4px; font-weight: 500; font-size: 17px; line-height: 26px; color: var(--text-subtle); overflow-wrap: anywhere; }   /* Mali, because Caveat has no ọ, ị or ụ */
+  .lname svg { position: absolute; left: -2px; bottom: 0; width: calc(100% + 4px); height: 6px; overflow: visible; }
+  .lname path { fill: none; stroke: #8a5f3c; stroke-width: 2; stroke-linecap: round; vector-effect: non-scaling-stroke; }
   .lmeta { color: var(--text-light); }
   .seen { display: flex; flex-direction: column; gap: 16px; }
   .count { color: var(--text-light); margin-top: -8px; }
