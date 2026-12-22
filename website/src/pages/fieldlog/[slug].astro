@@ -35,7 +35,6 @@ const ld = {
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 const seen = d.sightings.map((s, i) => ({ ...s, i }));
 const years = [...new Set(seen.map((s) => s.date.getUTCFullYear()))];
-const start = Math.max(0, seen.findIndex((s) => s.note));   // open on the newest sighting that has a note
 const mixed = seen.some((s) => s.note) && seen.some((s) => !s.note);
 const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
 ---
@@ -133,8 +132,14 @@ const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
               {MONTHS.map((m, k) => (
                 <div class="month">
                   {seen.filter((s) => s.date.getUTCFullYear() === y && s.date.getUTCMonth() === k).map((s) => (
-                    <button type="button" class:list={['mark', { noted: s.note }]} data-mark={s.i} data-quiet aria-pressed={s.i === start ? 'true' : 'false'}
-                      aria-label={[longDate(s.date), s.time, s.placeDetail ?? s.place, s.note && 'with a note'].filter(Boolean).join(', ')}><span></span></button>
+                    <>
+                      <button type="button" class:list={['mark', { noted: s.note }]} data-mark data-quiet aria-expanded="false" aria-controls={`sighting-${s.i}`}
+                        aria-label={[longDate(s.date), s.time, s.placeDetail || s.place, s.note && 'with a note'].filter(Boolean).join(', ')}><span></span></button>
+                      <div class="bubble" id={`sighting-${s.i}`} hidden>
+                        <p><span class="t-label">{longDate(s.date)}</span><span class="t-body-sm"> · {[s.placeDetail || s.place, s.state].filter(Boolean).join(', ')}{s.time && ` · ${s.time}`}</span></p>
+                        {s.note && <p class="t-body-md">{s.note}</p>}
+                      </div>
+                    </>
                   ))}
                 </div>
               ))}
@@ -142,22 +147,7 @@ const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
             <div class="labels t-caption" aria-hidden="true">{MONTHS.map((m) => <span>{m}</span>)}</div>
           </div>
         ))}
-        {mixed && <p class="t-caption key">darker dots have a note</p>}
-        <div class="open" aria-live="polite">
-          {seen.map((s) => (
-            <div class:list={['sighting', { on: s.i === start }]} data-sighting>
-              <p><span class="t-label">{longDate(s.date)}</span><span class="t-body-sm"> · {[s.placeDetail ?? s.place, s.state].filter(Boolean).join(', ')}{s.time && ` · ${s.time}`}</span></p>
-              {s.note && <p class="t-body-md">{s.note}</p>}
-            </div>
-          ))}
-        </div>
-        {seen.length > 1 && (
-          <div class="arrows">
-            <button class="pill arrow-pill" type="button" data-earlier data-quiet aria-label="earlier sighting"><span class="flip"><img src="/icons/back.svg" alt="" /></span></button>
-            <p class="t-body-sm caption" data-which>{seen.length - start} of {seen.length}</p>
-            <button class="pill arrow-pill" type="button" data-later data-quiet aria-label="later sighting"><span><img src="/icons/back.svg" alt="" /></span></button>
-          </div>
-        )}
+        <p class="t-caption key">tap a dot to open it{mixed && ' · darker dots have a note'}</p>
       </div>
     </div>
   </section>
@@ -176,20 +166,27 @@ const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
   };
   document.querySelector('[data-prev]')?.addEventListener('click', () => go(i - 1));
   document.querySelector('[data-next]')?.addEventListener('click', () => go(i + 1));
-  // tap a dot to read that sighting, or step through them with the arrows (they go round at the ends)
-  const marks = [...document.querySelectorAll<HTMLElement>('[data-mark]')];
-  const notes = [...document.querySelectorAll<HTMLElement>('[data-sighting]')];   // newest first
-  const which = document.querySelector<HTMLElement>('[data-which]');
-  let at = Math.max(0, notes.findIndex((n) => n.classList.contains('on')));
-  const show = (n: number) => {
-    at = (n + notes.length) % notes.length;
-    notes.forEach((el, k) => el.classList.toggle('on', k === at));
-    marks.forEach((m) => m.setAttribute('aria-pressed', String(Number(m.dataset.mark) === at)));
-    if (which) which.textContent = `${notes.length - at} of ${notes.length}`;
+  // tap a dot and its sighting opens in a bubble; tap it again, tap elsewhere or press Esc to close it
+  const marks = [...document.querySelectorAll<HTMLButtonElement>('[data-mark]')];
+  const bubbleOf = (m: HTMLElement) => document.getElementById(m.getAttribute('aria-controls')!)!;
+  const close = () => marks.forEach((m) => { m.setAttribute('aria-expanded', 'false'); bubbleOf(m).hidden = true; });
+  const open = (m: HTMLButtonElement) => {
+    close();
+    const b = bubbleOf(m); const year = m.closest<HTMLElement>('.year')!;
+    b.hidden = false; m.setAttribute('aria-expanded', 'true');
+    const box = year.getBoundingClientRect(); const dot = m.getBoundingClientRect();
+    const x = dot.left + dot.width / 2 - box.left;
+    const left = Math.max(0, Math.min(x - b.offsetWidth / 2, box.width - b.offsetWidth));   // keep it inside the page
+    const up = dot.bottom + b.offsetHeight + 16 > innerHeight && dot.top - b.offsetHeight - 16 > 0;   // no room below: open above
+    b.classList.toggle('up', up);
+    b.style.left = `${left}px`; b.style.setProperty('--tip', `${x - left}px`);
+    b.style.top = `${up ? dot.top - box.top - b.offsetHeight - 8 : dot.bottom - box.top + 8}px`;
   };
-  marks.forEach((m) => m.addEventListener('click', () => show(Number(m.dataset.mark))));
-  document.querySelector('[data-earlier]')?.addEventListener('click', () => show(at + 1));
-  document.querySelector('[data-later]')?.addEventListener('click', () => show(at - 1));
+  marks.forEach((m) => m.addEventListener('click', () => (m.getAttribute('aria-expanded') === 'true' ? close() : open(m))));
+  document.addEventListener('click', (e) => { if (!(e.target as Element).closest('[data-mark], .bubble')) close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  let wide = innerWidth;
+  addEventListener('resize', () => { if (innerWidth !== wide) { wide = innerWidth; close(); } });
   // tap to play, tap again to pause; the card shows a pause button, the time and a progress line (same as the app)
   const clock = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
   document.querySelectorAll<HTMLElement>('.sound').forEach((row) => {
@@ -266,7 +263,7 @@ const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
   .lmeta { color: var(--text-light); }
   .seen { display: flex; flex-direction: column; gap: 16px; }
   .count { color: var(--text-light); margin-top: -8px; }
-  .year { display: flex; flex-direction: column; gap: 6px; }
+  .year { position: relative; display: flex; flex-direction: column; gap: 6px; }
   .months, .labels { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
   .months { border-bottom: 1px solid var(--border-default); padding-bottom: 6px; }
   .month { display: flex; flex-direction: column; justify-content: flex-end; min-height: 24px; }
@@ -275,13 +272,16 @@ const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
   .mark span { width: 14px; height: 14px; border-radius: 50%; background: color-mix(in srgb, var(--action-primary) 45%, var(--bg-app)); transition: transform .2s ease; }
   .mark.noted span { background: var(--action-primary); }
   .mark:hover span { transform: scale(1.15); }
-  .mark[aria-pressed='true'] span { width: 12px; height: 12px; outline: 2px solid var(--action-primary); outline-offset: 2px; }
+  .mark[aria-expanded='true'] span { width: 12px; height: 12px; outline: 2px solid var(--action-primary); outline-offset: 2px; }
   .mark:focus-visible { outline: 2px solid var(--action-primary); outline-offset: -1px; border-radius: 6px; }
   .key { color: var(--text-light); margin-top: -8px; }
-  /* every sighting shares one spot, sized for the longest note, so the page never jumps as you move between them */
-  .open { display: grid; padding: 16px 20px; border-radius: var(--radius-lg); background: var(--surface-page); }
-  .sighting { grid-area: 1 / 1; visibility: hidden; display: flex; flex-direction: column; gap: 6px; }
-  .sighting.on { visibility: visible; }
+  .bubble { position: absolute; z-index: 5; width: max-content; max-width: min(300px, 100%); padding: 12px 16px; display: flex; flex-direction: column; gap: 4px; border-radius: var(--radius-lg); background: var(--surface-page); box-shadow: 0 6px 24px rgba(68, 73, 54, .22); transform-origin: var(--tip) 0; animation: pop .18s ease-out; }
+  .bubble[hidden] { display: none; }
+  .bubble::after { content: ''; position: absolute; left: clamp(10px, calc(var(--tip) - 7px), calc(100% - 24px)); top: -6px; width: 14px; height: 14px; border-radius: 3px; background: inherit; transform: rotate(45deg); }
+  .bubble.up { transform-origin: var(--tip) 100%; }
+  .bubble.up::after { top: auto; bottom: -6px; }
+  @keyframes pop { from { opacity: 0; transform: scale(.94); } }
+  @media (prefers-reduced-motion: reduce) { .bubble { animation: none; } }
   @media (max-width: 1024px) {
     .top { padding-top: 130px; }
     .frame { height: auto; aspect-ratio: 700 / 358; }
