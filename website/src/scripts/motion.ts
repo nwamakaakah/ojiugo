@@ -6,7 +6,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const fine = matchMedia('(pointer: fine)').matches;          // mouse / trackpad, not touch
 const $ = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) => [...root.querySelectorAll<T>(s)];
 const rand = gsap.utils.random;
 
@@ -176,28 +175,6 @@ if (reduce) {
       e.preventDefault(); setTimeout(() => { location.href = a.href; }, 420);
     }
   });
-
-  /* ---------- the eye cursor (mouse only) ---------- */
-  if (fine) {
-    const eye = document.createElement('div'); eye.className = 'oj-cursor'; eye.setAttribute('aria-hidden', 'true');
-    eye.innerHTML = '<span class="pupil"></span>';
-    document.body.append(eye);
-    const xTo = gsap.quickTo(eye, 'x', { duration: 0.35, ease: 'power3' }), yTo = gsap.quickTo(eye, 'y', { duration: 0.35, ease: 'power3' });
-    const pupil = eye.querySelector<HTMLElement>('.pupil')!;
-    let px = 0, py = 0;
-    addEventListener('mousemove', (e) => {
-      xTo(e.clientX); yTo(e.clientY);
-      gsap.to(pupil, { x: gsap.utils.clamp(-4, 4, (e.clientX - px) * 0.4), y: gsap.utils.clamp(-4, 4, (e.clientY - py) * 0.4), duration: 0.3 });
-      px = e.clientX; py = e.clientY;
-    });
-    document.addEventListener('mouseover', (e) => eye.classList.toggle('big', !!(e.target as Element).closest('a, button, select, input, .card, .birds')));
-    document.addEventListener('mousedown', () => gsap.to(eye, { scaleY: 0.1, duration: 0.08, yoyo: true, repeat: 1 }));   // blink
-    document.addEventListener('mouseleave', () => gsap.to(eye, { opacity: 0, duration: 0.2 }));
-    document.addEventListener('mouseenter', () => gsap.to(eye, { opacity: 1, duration: 0.2 }));
-    // it blinks on its own now and then
-    const blink = () => { gsap.to(eye, { scaleY: 0.1, duration: 0.07, yoyo: true, repeat: 1 }); gsap.delayedCall(rand(3, 7), blink); };
-    gsap.delayedCall(3, blink);
-  }
 
   // safety net: anything whose trigger sits below the last scroll position still shows once you hit the bottom
   lenis.on('scroll', ({ progress }: { progress: number }) => {
