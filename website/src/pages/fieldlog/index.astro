@@ -45,7 +45,7 @@ const states = [...new Set(entries.flatMap(statesOf))].sort();
       <ul class="items">
         {entries.map((e) => (
           <li class="card" data-entry data-state={statesOf(e).join('|')} data-text={[e.data.name, e.data.scientific, ...e.data.localNames.map((n) => n.name), ...e.data.sightings.flatMap((x) => [x.place, x.placeDetail ?? '', x.state])].join(' ').toLowerCase()}>
-            <CropImage class="card-img" src={e.data.photos[0]?.src} alt={e.data.name} />
+            <CropImage class="card-img" src={e.data.photos[0]?.src} alt={e.data.name} focus={e.data.photos[0]?.focus} />
             <div class="card-text">
               <div class="names">
                 <h2>{e.data.name}</h2>

@@ -3,8 +3,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 type Crop = [number, number, number] | undefined;
-interface Props { src?: string; alt?: string; crop?: Crop; cropMobile?: Crop; class?: string; eager?: boolean; }
-const { src, alt = '', crop, cropMobile, class: cls, eager = false } = Astro.props;
+interface Props { src?: string; alt?: string; crop?: Crop; cropMobile?: Crop; class?: string; eager?: boolean; focus?: string; }
+const { src, alt = '', crop, cropMobile, class: cls, eager = false, focus } = Astro.props;
 const exists = !!src && fs.existsSync(path.join(process.cwd(), 'public', src));
 const c = crop ?? [0, 0, 0];
 const m = cropMobile ?? c;
@@ -14,7 +14,7 @@ const style = crop
 ---
 <div class:list={['crop', cls, { fit: !crop }]} style={style}>
   {exists
-    ? <img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    ? <img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" style={!crop && focus ? `object-position: ${focus}` : undefined} />
     : <div class="crop-ph" role={alt ? 'img' : undefined} aria-label={alt || undefined}><span class="pen"><img src="/icons/pen.svg" alt="" /></span></div>}
 </div>
 
