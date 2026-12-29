@@ -4,11 +4,12 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import CropImage from '../../components/CropImage.astro';
+import WholePhoto from '../../components/WholePhoto.astro';
 import { shortDate } from '../../utils';
 
 import fs from 'node:fs';
 // the list uses a lighter copy of the first photo when there is one
-const cardPhoto = (src?: string) => { const c = src?.replace(/\.jpg$/, '-card.jpg'); return c && fs.existsSync(`public${c}`) ? c : src; };
+const cardPhoto = (src?: string) => { const c = src?.replace(/\.jpg$/, '-card.jpg'); return [c, src].find((f) => f && fs.existsSync(`public${f}`)); };
 const entries = (await getCollection('fieldlog')).sort((a, b) => b.data.seen.valueOf() - a.data.seen.valueOf());
 // one name per place: "fct" and "abuja" are the same filter
 const placeName = (st: string) => ({ fct: 'abuja', 'federal capital territory': 'abuja' } as Record<string, string>)[st.trim().toLowerCase()] ?? st.trim().toLowerCase();
@@ -50,7 +51,9 @@ const states = [...new Set(entries.flatMap(statesOf))].sort();
         {entries.map((e) => (
           <li class="card" data-entry data-state={statesOf(e).join('|')} data-text={[e.data.name, e.data.scientific, ...e.data.localNames.map((n) => n.name), ...e.data.sightings.flatMap((x) => [x.place, x.placeDetail ?? '', x.state])].join(' ').toLowerCase()}>
             <a class="card-link" href={`/fieldlog/${e.id}`} aria-label={`${e.data.name} — read all about it`}>
-            <CropImage class="card-img" src={cardPhoto(e.data.photos[0]?.src)} alt={e.data.name} focus={e.data.photos[0]?.focus} />
+            {cardPhoto(e.data.photos[0]?.src)
+              ? <WholePhoto class="card-img" src={cardPhoto(e.data.photos[0]?.src)!} alt={e.data.name} />
+              : <CropImage class="card-img" alt={e.data.name} />}
             <div class="card-text">
               <div class="names">
                 <h2>{e.data.name}</h2>
