@@ -47,6 +47,10 @@ sightings:
     time: "12:34"
     place: "Awka"
     state: "Anambra"
+  - date: 2026-10-23
+    place: "Amawbia"
+    placeDetail: "Umueze, Amawbia"
+    state: "Anambra"
 photos:
   - { src: /images/fieldlog/variable-sunbird-1.jpg, label: "Adult male", alt: "an adult male variable sunbird, glossy green head and yellow belly, perched on barbed wire in front of a grey roof", focus: "45% 52%" }
   - { src: /images/fieldlog/variable-sunbird-2.jpg, label: "Juvenile male", alt: "a young male variable sunbird perched on a bare branch against a blue sky", focus: "62% 48%" }
