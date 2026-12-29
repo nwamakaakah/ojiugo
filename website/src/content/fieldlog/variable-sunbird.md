@@ -55,7 +55,8 @@ photos:
   - { src: /images/fieldlog/variable-sunbird-1.jpg, label: "Adult male", alt: "an adult male variable sunbird, glossy green head and yellow belly, perched on barbed wire in front of a grey roof", focus: "50% 54%" }
   - { src: /images/fieldlog/variable-sunbird-2.jpg, label: "Juvenile male", alt: "a young male variable sunbird perched on a bare branch against a blue sky", focus: "50% 50%" }
   - { src: /images/fieldlog/variable-sunbird-3.jpg, label: "Female", alt: "a female variable sunbird, dull olive, among red hibiscus flowers", focus: "50% 62%" }
-sounds: []
+sounds:
+  - { label: "call", place: "Lekki", src: /audio/variable-sunbird-call.mp3, duration: "0:11" }
 summary: "A tiny, jewel-bright sunbird of gardens and flowering shrubs — how to recognise the variable sunbird, and where to see it in Nigeria."
 identify: "The easiest to spot is an adult male because its feathers are a bright, neon-like blue-green. Around its neck, they blend into a warm purple, and its belly is yellow. The female easily blends into plants and other small birds because its feathers are a dull grey-brown, with a yellowish underside. However, its bill is a distinct feature to take note of. Its size and curvature are adapted to their primarily nectar diet, though they also eat small insects and spiders. The juveniles usually look like the adult female, but the males can be told apart by patches of colour as their plumage transforms."
 where: "They are found in tropical Africa, in gardens or farmland with lots of flowers and flowering plants. They are most active in the morning, when they come out to feed, and again in the late afternoon. Sometimes, they come out to play during sunsets."

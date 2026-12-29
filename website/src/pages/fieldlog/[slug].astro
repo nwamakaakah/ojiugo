@@ -235,7 +235,7 @@ const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
   .top { padding-top: 200px; display: flex; flex-direction: column; gap: 24px; }
   .hero { display: flex; flex-direction: column; align-items: center; gap: 16px; }
   /* one frame size for every photo and for the placeholder */
-  .frame { width: 100%; height: 358px; border-radius: var(--radius-media); overflow: hidden; }
+  .frame { width: 100%; height: 460px; border-radius: var(--radius-media); overflow: hidden; }
   .slide { margin: 0; width: 100%; height: 100%; }
   .slide :global(.fill) { width: 100%; height: 100%; }
   .ph { width: 100%; height: 100%; display: grid; place-items: center; background: var(--soft-wonder-fill); }
@@ -310,7 +310,7 @@ const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
   @media (prefers-reduced-motion: reduce) { .bubble { animation: none; } }
   @media (max-width: 1024px) {
     .top { padding-top: 130px; }
-    .frame { height: clamp(280px, 51vw, 358px); }   /* 280 on phones; taller on tablets so the bird stays in view */
+    .frame { height: clamp(280px, 62vw, 460px); }   /* 280 on phones; taller on tablets so the bird stays in view */
   }
   /* phones: a smaller name, so long ones fit on one line, and headings that don't compete with it (Nwamaka's choice, 2026-12-29) */
   @media (max-width: 600px) {
