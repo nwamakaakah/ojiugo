@@ -4,12 +4,16 @@ scientific: "Ptilostomus afer"
 localNames: []
 sightings:
   - date: 2026-10-14
+    time: "12:07"
     place: "Awka"
     placeDetail: "Amaenyi, Awka"
     state: "Anambra"
   - date: 2026-10-30
+    time: "17:41"
     place: "Awka"
     placeDetail: "Amaenyi, Awka"
     state: "Anambra"
-photos: []
+photos:
+  - { src: /images/fieldlog/piapiac-full-1.jpg, alt: "two piapiacs, black with long tails, on a patch of dry and green grass", focus: "50% 71%" }
+  - { src: /images/fieldlog/piapiac-full-2.jpg, alt: "four piapiacs foraging on dry, grassy ground", focus: "50% 85%", focusPhone: "50% 100%" }
 ---
