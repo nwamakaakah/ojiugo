@@ -42,4 +42,5 @@ sightings:
     note: "There is a colony here"
 photos:
   - { src: /images/fieldlog/village-weaver-full-1.jpg, alt: "two village weavers on stony ground, a yellow-green one facing a black-headed male with yellow and black wings", focus: "50% 62%", focusPhone: "50% 70%", focusCard: "50% 64%" }
+  - { src: /images/fieldlog/village-weaver-full-2.jpg, alt: "a black-headed yellow village weaver perched among woven nests hanging in a leafy tree", focus: "50% 31%" }
 ---
