@@ -1,25 +1,14 @@
 ---
-// A bird photo shown whole, never cropped, in a frame of a fixed size. Spare space around it is filled with a
-// soft, blurred copy of the same picture, like WholePhoto in the app (app/src/components/Photo.tsx).
-import fs from 'node:fs';
-import path from 'node:path';
-import sharp from 'sharp';
+// A bird photo shown whole, never cropped, in a frame of a fixed size. Spare space around it is the same
+// plain purple as the frame of a bird that has no photo yet.
 interface Props { src: string; alt?: string; class?: string; eager?: boolean; }
 const { src, alt = '', class: cls, eager = false } = Astro.props;
-const file = fs.readFileSync(path.join(process.cwd(), 'public', src));
-const { width, height } = await sharp(file).metadata();
-// the backdrop is a tiny copy inside the page itself, so it costs almost nothing
-const tiny = await sharp(file).resize(48, 48, { fit: 'inside' }).jpeg({ quality: 60 }).toBuffer();
 ---
 <div class:list={['whole', cls]}>
-  <img class="back" src={`data:image/jpeg;base64,${tiny.toString('base64')}`} alt="" aria-hidden="true" />
-  <img class="photo" src={src} alt={alt} width={width} height={height} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  <img class="photo" src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
 </div>
 
 <style>
-  .whole { position: relative; overflow: hidden; background: #d9d3c4; }
-  .whole > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
-  .back { object-fit: cover; filter: blur(22px); transform: scale(1.2); }
-  .whole::after { content: ''; position: absolute; inset: 0; background: rgba(34, 29, 23, .1); }
-  .photo { z-index: 1; object-fit: contain; }
+  .whole { background: var(--soft-wonder-fill); }
+  .photo { display: block; width: 100%; height: 100%; object-fit: contain; }
 </style>
