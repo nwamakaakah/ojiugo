@@ -25,4 +25,5 @@ sightings:
 photos:
   - { src: /images/fieldlog/african-pied-wagtail-full-1.jpg, alt: "an African pied wagtail in profile at a window, its black and white plumage showing", focus: "50% 93%", focusCard: "50% 96%" }
   - { src: /images/fieldlog/african-pied-wagtail-full-2.jpg, alt: "an African pied wagtail facing the window, with its white throat and eyebrows showing", focus: "50% 100%" }
+  - { src: /images/fieldlog/african-pied-wagtail-full-3.jpg, alt: "an African pied wagtail standing on a ledge outside the window, its tail raised", focus: "50% 90%" }
 ---
