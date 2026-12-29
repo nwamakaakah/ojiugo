@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { getCollection, render } from 'astro:content';
+import '@fontsource/mali/400-italic.css'; // the scientific name
 import Base from '../../layouts/Base.astro';
 import CropImage from '../../components/CropImage.astro';
 import { longDate } from '../../utils';
@@ -74,7 +75,7 @@ const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
     </div>
     <div class="read names">
       <h1>{d.name}</h1>
-      <p class="t-body-lg">{d.scientific}</p>
+      <p class="sci">{d.scientific}</p>
       {d.localNames.length > 0 && (
         <ul class="local">
           {d.localNames.map((n) => (
@@ -249,15 +250,18 @@ const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
   .dots { display: flex; gap: 2px; align-items: center; }
   .dotx { width: 6px; height: 6px; border-radius: 9999px; background: var(--action-primary); opacity: .4; transition: width .2s ease; }
   .dotx.on { width: 26px; opacity: 1; }
-  .names { display: flex; flex-direction: column; gap: 4px; }
+  .names { display: flex; flex-direction: column; gap: 6px; }
+  .sci { font-style: italic; font-size: 15px; line-height: 22px; color: var(--text-light); }
   /* reading order: bird name, then its other names, section headings, subheadings, text */
   h1 { font-weight: 600; font-size: clamp(34px, 5vw, 44px); line-height: 1.2; }
   .body { padding-top: 32px; padding-bottom: 100px; }
-  .content { display: flex; flex-direction: column; gap: 56px; }
+  .content { display: flex; flex-direction: column; gap: 52px; }
   .note { display: flex; flex-direction: column; gap: 16px; }
-  h2 { font-weight: 600; font-size: 24px; line-height: 32px; }
-  h2.sub { font-size: 16px; line-height: 24px; color: var(--text-default); }
-  .guide { display: flex; flex-direction: column; gap: 24px; }
+  /* section headings are handwritten and green (Nwamaka's choice, 2026-12-29); all guide parts share one smaller size */
+  h2 { font-family: var(--font-hand); font-weight: 700; font-size: 36px; line-height: 38px; color: var(--text-interactive); }
+  h2.sub { font-size: 26px; line-height: 30px; }
+  .guide { display: flex; flex-direction: column; gap: 28px; }
+  .guide .g p { font-size: 15px; line-height: 25px; }
   .guide .g { display: flex; flex-direction: column; gap: 4px; }
   .src { color: var(--text-interactive); text-decoration: underline; text-underline-offset: 3px; }
   .family { color: var(--text-light); }
@@ -276,7 +280,7 @@ const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
   .active .track { opacity: 1; }
   .fill { display: block; width: 0; height: 100%; border-radius: 2px; background: var(--action-primary); }
   /* local names, handwritten like the notebook: "in igbo, it's Nkenu" */
-  .local { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .local { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
   .local li { display: flex; align-items: baseline; gap: 4px 8px; flex-wrap: wrap; }
   .lang { font-family: var(--font-hand); font-weight: 700; font-size: 20px; line-height: 26px; color: var(--text-interactive); }
   .lname { position: relative; padding-bottom: 4px; font-weight: 500; font-size: 17px; line-height: 26px; color: var(--text-subtle); overflow-wrap: anywhere; }   /* Mali, because Caveat has no ọ, ị or ụ */
@@ -307,5 +311,11 @@ const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
   @media (max-width: 1024px) {
     .top { padding-top: 130px; }
     .frame { height: clamp(280px, 51vw, 358px); }   /* 280 on phones; taller on tablets so the bird stays in view */
+  }
+  /* phones: a smaller name, so long ones fit on one line, and headings that don't compete with it (Nwamaka's choice, 2026-12-29) */
+  @media (max-width: 600px) {
+    h1 { font-size: 26px; line-height: 1.25; }
+    h2 { font-size: 30px; line-height: 34px; }
+    h2.sub { font-size: 24px; line-height: 28px; }
   }
 </style>
