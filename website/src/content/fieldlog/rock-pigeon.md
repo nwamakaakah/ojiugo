@@ -16,5 +16,5 @@ sightings:
     state: "Lagos"
 photos:
   - { src: /images/fieldlog/rock-pigeon-full-1.jpg, alt: "a black and white pigeon with bright red feet standing on bare ground beside paving stones", focus: "50% 68%", focusCard: "50% 70%" }
-  - { src: /images/fieldlog/rock-pigeon-full-2.jpg, alt: "an all-white pigeon with a pink bill and red feet, walking on mossy paving stones", focus: "50% 37%" }
+  - { src: /images/fieldlog/rock-pigeon-full-3.jpg, alt: "an all-white pigeon with a pink bill and red feet, walking on mossy paving stones", focus: "50% 44%" }
 ---
