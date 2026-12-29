@@ -59,7 +59,7 @@ const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
         {slides.map((s, i) => (
           <figure class="slide" data-slide data-label={s.label ?? ''} hidden={i !== 0}>
             {s.src
-              ? <CropImage class="fill" src={s.src} alt={s.alt ?? d.name} focus={s.focus} eager={i === 0} />
+              ? <CropImage class="fill" src={s.src} alt={s.alt ?? d.name} focus={s.focus} focusPhone={s.focusPhone} eager={i === 0} />
               : <div class="ph"><span class="pen"><img src="/icons/pen.svg" alt="" /></span></div>}
           </figure>
         ))}

@@ -31,10 +31,15 @@ sightings:
     place: "Lekki"
     state: "Lagos"
     note: "Observed on their tree colony. I saw a couple of juveniles flying out of the nest, foraging on the ground and perched on electric wires"
+  - date: 2026-07-10
+    time: "18:34"
+    place: "Lekki"
+    state: "Lagos"
   - date: 2026-07-26
     time: "13:35"
     place: "Millenium & Lobito Creek Parks"
     state: "Abuja"
     note: "There is a colony here"
-photos: []
+photos:
+  - { src: /images/fieldlog/village-weaver-full-1.jpg, alt: "two village weavers on stony ground, a yellow-green one facing a black-headed male with yellow and black wings", focus: "50% 62%", focusPhone: "50% 70%", focusCard: "50% 64%" }
 ---
