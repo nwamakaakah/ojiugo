@@ -41,9 +41,11 @@ const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', '
 const seen = d.sightings.map((s, i) => ({ ...s, i }));
 const years = [...new Set(seen.map((s) => s.date.getUTCFullYear()))];
 const mixed = seen.some((s) => s.note) && seen.some((s) => !s.note);
+// a sighting outside Nigeria has the country where the state would be
+const abroad = d.sightings.some((s) => /republic/i.test(s.state));
 const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
 ---
-<Base title={d.name} seoTitle={guide.length || d.sounds.length ? `${d.name} — call, ID & where to see it in Nigeria · ọjịugo` : `${d.name} — where I’ve seen it in Nigeria · ọjịugo`}
+<Base title={d.name} seoTitle={guide.length || d.sounds.length ? `${d.name} — call, ID & where to see it in Nigeria · ọjịugo` : `${d.name} — where I’ve seen it${abroad ? '' : ' in Nigeria'} · ọjịugo`}
   description={d.summary ?? `${d.name} (${d.scientific}) — seen at ${d.place}, ${d.state}. a page from my ọjịugo field log.`}
   image={d.photos[0]?.src} imageAlt={d.photos[0]?.alt ?? d.name}
   crumbs={[{ name: 'fieldlog', path: '/fieldlog' }, { name: d.name, path: `/fieldlog/${entry.id}` }]}

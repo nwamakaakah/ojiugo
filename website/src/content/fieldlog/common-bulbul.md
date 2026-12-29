@@ -3,6 +3,10 @@ name: "Common Bulbul"
 scientific: "Pycnonotus barbatus"
 localNames: []
 sightings:
+  - date: 2026-05-07
+    place: "Lekki"
+    state: "Lagos"
+    note: "2 common bulbuls"
   - date: 2026-05-12
     time: "07:30"
     place: "Lekki"
