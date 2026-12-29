@@ -3,6 +3,9 @@ name: "Speckled Pigeon"
 scientific: "Columba guinea"
 localNames: []
 sightings:
+  - date: 2026-05-12
+    place: "Lekki"
+    state: "Lagos"
   - date: 2026-05-14
     place: "Lekki"
     state: "Lagos"
