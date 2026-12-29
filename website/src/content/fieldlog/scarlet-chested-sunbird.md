@@ -17,5 +17,8 @@ sightings:
     time: "12:34"
     place: "Awka"
     state: "Anambra"
-photos: []
+photos:
+  - { src: /images/fieldlog/scarlet-chested-sunbird-full-1.jpg, alt: "a male scarlet-chested sunbird with a red breast and a curved bill, perched on an electric wire", focus: "50% 41%" }
+  - { src: /images/fieldlog/scarlet-chested-sunbird-full-2.jpg, alt: "the sunbird on the wire, looking left", focus: "50% 64%" }
+  - { src: /images/fieldlog/scarlet-chested-sunbird-full-3.jpg, alt: "the sunbird seen from further away, on a wire between trees", focus: "50% 55%" }
 ---

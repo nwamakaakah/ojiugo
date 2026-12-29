@@ -24,5 +24,7 @@ sightings:
     time: "06:31"
     place: "Lugbe"
     state: "Abuja"
-photos: []
+photos:
+  - { src: /images/fieldlog/red-billed-firefinch-full-1.jpg, alt: "a red-billed firefinch, deep red with brown wings, on top of a cream wall", focus: "50% 38%" }
+  - { src: /images/fieldlog/red-billed-firefinch-full-2.jpg, alt: "the firefinch on the same wall, looking right", focus: "50% 43%" }
 ---

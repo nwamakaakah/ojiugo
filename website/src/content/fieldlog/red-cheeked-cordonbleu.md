@@ -34,5 +34,7 @@ sightings:
     place: "Lugbe"
     state: "Abuja"
     note: "Some flew low, some perched on electric wires or barbed fences. Some perched on the ground. I observed one of them carrying a nesting material while singing."
-photos: []
+photos:
+  - { src: /images/fieldlog/red-cheeked-cordonbleu-full-1.jpg, alt: "a male red-cheeked cordonbleu, pale blue with a red cheek patch, perched on razor wire by an iron gate", focus: "50% 7%" }
+  - { src: /images/fieldlog/red-cheeked-cordonbleu-full-2.jpg, alt: "the cordonbleu on the same wire, its blue breast and red cheek showing", focus: "50% 40%" }
 ---

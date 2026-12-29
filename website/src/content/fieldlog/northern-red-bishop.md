@@ -32,5 +32,7 @@ sightings:
     place: "Enugu"
     state: "Enugu"
     note: "2 males, 1 female"
-photos: []
+photos:
+  - { src: /images/fieldlog/northern-red-bishop-full-1.jpg, alt: "an adult male northern red bishop, bright orange-red and black, at the top of a feathery-leaved tree", focus: "50% 39%" }
+  - { src: /images/fieldlog/northern-red-bishop-full-2.jpg, alt: "the red bishop on the same treetop against a cloudy sky", focus: "50% 56%" }
 ---
