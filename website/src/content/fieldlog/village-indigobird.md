@@ -17,5 +17,8 @@ sightings:
     placeDetail: "Aroma, Awka"
     state: "Anambra"
     note: "one male and female"
-photos: []
+photos:
+  - { src: /images/fieldlog/village-indigobird-full-1.jpg, alt: "a male village indigobird, all black with a pale bill and orange-red legs, perched on an electric wire against a blue sky", focus: "50% 49%" }
+  - { src: /images/fieldlog/village-indigobird-full-2.jpg, alt: "the indigobird on the wire, seen from below", focus: "50% 44%" }
+  - { src: /images/fieldlog/village-indigobird-full-3.jpg, alt: "the indigobird leaning across the wire, its pale bill showing", focus: "50% 60%" }
 ---
