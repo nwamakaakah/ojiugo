@@ -8,6 +8,12 @@ sightings:
     time: "07:30"
     place: "Lekki"
     state: "Lagos"
+    note: "Observed both perched on a light pole. One flew away before I got the chance to capture them"
+  - date: 2026-06-06
+    time: "17:49"
+    place: "Ikoyi"
+    state: "Lagos"
+    note: "I observed this bird perched on an electric wire. I IDed it through Merlin using an image I took of it on the day of sighting. No territorial behaviour observed."
   - date: 2026-06-22
     time: "06:36"
     place: "Lekki"
@@ -35,6 +41,14 @@ sightings:
     time: "08:16"
     place: "Amawbia"
     state: "Anambra"
+  - date: 2026-09-05
+    time: "14:49"
+    place: "Enugu"
+    state: "Enugu"
+  - date: 2026-09-06
+    time: "09:22"
+    place: "Enugu"
+    state: "Enugu"
   - date: 2026-09-08
     time: "18:15"
     place: "Amawbia"

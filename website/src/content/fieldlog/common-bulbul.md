@@ -3,10 +3,30 @@ name: "Common Bulbul"
 scientific: "Pycnonotus barbatus"
 localNames: []
 sightings:
+  - date: 2026-05-12
+    time: "07:30"
+    place: "Lekki"
+    state: "Lagos"
+    note: "Observed both perched on a fence"
   - date: 2026-06-17
     place: "Lekki"
     state: "Lagos"
-    note: "Being a common bird, I had seen it a lot of times but this is the first time I took note. It was perched on a roof, calling for the evening. Its call and song are really distinct and loud."
+    note: "Being a common bird, I had seen it a lot of times but this is the first time I really took note. It was perched on a roof, calling for the evening. Its call and song are really distinct and loud."
+  - date: 2026-06-22
+    time: "06:31"
+    place: "Lekki"
+    state: "Lagos"
+  - date: 2026-07-23
+    time: "06:31"
+    place: "Lugbe"
+    state: "Abuja"
+  - date: 2026-09-06
+    time: "09:22"
+    place: "Enugu"
+    state: "Enugu"
+  - date: 2026-12-29
+    place: "Amawbia"
+    state: "Anambra"
 photos:
   - { src: /images/fieldlog/common-bulbul-1.jpg, alt: "a common bulbul with a dark head and pale belly, perched on a wire fence against a pale blue sky", focus: "27% 82%" }
   - { src: /images/fieldlog/common-bulbul-2.jpg, alt: "a common bulbul perched on a wire fence with a grey cloud behind it", focus: "56% 74%" }

@@ -11,6 +11,11 @@ sightings:
   - date: 2026-07-18
     place: "Lugbe"
     state: "Abuja"
+  - date: 2026-07-23
+    time: "06:31"
+    place: "Lugbe"
+    state: "Abuja"
+    note: "They were foraging through a small farm land."
 photos:
   - { src: /images/fieldlog/brown-babbler-1.jpg, alt: "a brown babbler with a bright yellow eye, looking up from a white wall in front of razor wire", focus: "62% 40%" }
   - { src: /images/fieldlog/brown-babbler-2.jpg, alt: "a brown babbler in profile on a white wall, its yellow eye and scaly breast showing", focus: "50% 51%" }

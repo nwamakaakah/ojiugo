@@ -13,6 +13,11 @@ sightings:
     place: "Lekki"
     state: "Lagos"
     note: "On my morning run, I saw the female foraging through a hibiscus tree, it was alone"
+  - date: 2026-07-01
+    time: "18:29"
+    place: "Lekki"
+    state: "Lagos"
+    note: "Adult male and female"
   - date: 2026-07-06
     time: "09:42"
     place: "Lekki"
@@ -25,6 +30,11 @@ sightings:
     placeDetail: "Lugbe"
     state: "Abuja"
     note: "Perched on a barbed-wire fence, scanning the bushes below for what I guessed was a last meal before settling in for the night. Every so often it called out. These sunbirds usually forage in pairs, so a female, or another male, was probably somewhere close."
+  - date: 2026-07-23
+    time: "06:31"
+    place: "Lugbe"
+    state: "Abuja"
+    note: "One, presumably adult female and one juvenile male, perching from one flowering plant to another. They were not foraging together"
   - date: 2026-08-11
     time: "12:15"
     place: "Amawbia"
@@ -32,6 +42,10 @@ sightings:
   - date: 2026-08-20
     time: "09:22"
     place: "Amawbia"
+    state: "Anambra"
+  - date: 2026-09-24
+    time: "12:34"
+    place: "Awka"
     state: "Anambra"
 photos:
   - { src: /images/fieldlog/variable-sunbird-1.jpg, label: "Adult male", alt: "an adult male variable sunbird, glossy green head and yellow belly, perched on barbed wire in front of a grey roof", focus: "45% 52%" }
