@@ -34,7 +34,7 @@ sightings:
     state: "Lagos"
     note: "Opposite the village weaver colony, I believe is a barn swallow settlement. They can be seen flying sporadically over the grass. That is the most I have seen at once"
 photos:
-  - { src: /images/fieldlog/ethiopian-swallow-full-1.jpg, alt: "three swallows perched on an electric wire against a grey sky, the middle one with an orange-buff face and pale breast", focus: "50% 90%" }
-  - { src: /images/fieldlog/ethiopian-swallow-full-2.jpg, alt: "a swallow with a pale throat and dark blue back perched on a cable in front of a green wall", focus: "50% 90%" }
-  - { src: /images/fieldlog/ethiopian-swallow-full-3.jpg, alt: "two swallows with long tail streamers perched on a wire fence against a cloudy sky", focus: "50% 90%" }
+  - { src: /images/fieldlog/ethiopian-swallow-full-1.jpg, alt: "three swallows perched on an electric wire against a grey sky, the middle one with an orange-buff face and pale breast", focus: "50% 100%" }
+  - { src: /images/fieldlog/ethiopian-swallow-full-2.jpg, alt: "a swallow with a pale throat and dark blue back perched on a cable in front of a green wall", focus: "50% 50%" }
+  - { src: /images/fieldlog/ethiopian-swallow-full-3.jpg, alt: "two swallows with long tail streamers perched on a wire fence against a cloudy sky", focus: "50% 86%" }
 ---

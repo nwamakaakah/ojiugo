@@ -4,7 +4,6 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import CropImage from '../../components/CropImage.astro';
-import WholePhoto from '../../components/WholePhoto.astro';
 import { shortDate } from '../../utils';
 
 import fs from 'node:fs';
@@ -52,7 +51,7 @@ const states = [...new Set(entries.flatMap(statesOf))].sort();
           <li class="card" data-entry data-state={statesOf(e).join('|')} data-text={[e.data.name, e.data.scientific, ...e.data.localNames.map((n) => n.name), ...e.data.sightings.flatMap((x) => [x.place, x.placeDetail ?? '', x.state])].join(' ').toLowerCase()}>
             <a class="card-link" href={`/fieldlog/${e.id}`} aria-label={`${e.data.name} — read all about it`}>
             {cardPhoto(e.data.photos[0]?.src)
-              ? <WholePhoto class="card-img" src={cardPhoto(e.data.photos[0]?.src)!} alt={e.data.name} />
+              ? <CropImage class="card-img" src={cardPhoto(e.data.photos[0]?.src)!} alt={e.data.name} focus={e.data.photos[0]?.focusCard ?? e.data.photos[0]?.focus} />
               : <CropImage class="card-img" alt={e.data.name} />}
             <div class="card-text">
               <div class="names">
@@ -159,6 +158,7 @@ const states = [...new Set(entries.flatMap(statesOf))].sort();
   .card-link:focus-visible { outline: 2px solid var(--action-primary); outline-offset: -4px; border-radius: var(--radius-xl); }
   .card-link:hover .card-btn { background: var(--action-primary-hover); }
   .card :global(.card-img) { height: 192px; }
+  .card :global(.card-img:not(:has(.crop-ph))) { height: auto; min-height: 192px; aspect-ratio: 358 / 192; }   /* 192 on phones and computers; taller on wide tablet cards */
   .card-text { display: flex; flex-direction: column; gap: 24px; padding: 24px; }
   .names { display: flex; flex-direction: column; gap: 4px; }
   h2 { font-weight: 600; font-size: 16px; line-height: 26px; }

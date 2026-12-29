@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import WholePhoto from '../../components/WholePhoto.astro';
+import CropImage from '../../components/CropImage.astro';
 import { longDate } from '../../utils';
 
 export async function getStaticPaths() {
@@ -58,7 +58,7 @@ const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
         {slides.map((s, i) => (
           <figure class="slide" data-slide data-label={s.label ?? ''} hidden={i !== 0}>
             {s.src
-              ? <WholePhoto class="fill" src={s.src} alt={s.alt ?? d.name} eager={i === 0} />
+              ? <CropImage class="fill" src={s.src} alt={s.alt ?? d.name} focus={s.focus} eager={i === 0} />
               : <div class="ph"><span class="pen"><img src="/icons/pen.svg" alt="" /></span></div>}
           </figure>
         ))}
@@ -306,6 +306,6 @@ const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
   @media (prefers-reduced-motion: reduce) { .bubble { animation: none; } }
   @media (max-width: 1024px) {
     .top { padding-top: 130px; }
-    .frame { height: 280px; }
+    .frame { height: clamp(280px, 51vw, 358px); }   /* 280 on phones; taller on tablets so the bird stays in view */
   }
 </style>

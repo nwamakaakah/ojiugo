@@ -17,9 +17,9 @@ sightings:
     state: "Abuja"
     note: "They were foraging through a small farm land."
 photos:
-  - { src: /images/fieldlog/brown-babbler-1.jpg, alt: "a brown babbler with a bright yellow eye, looking up from a white wall in front of razor wire", focus: "62% 40%" }
+  - { src: /images/fieldlog/brown-babbler-1.jpg, alt: "a brown babbler with a bright yellow eye, looking up from a white wall in front of razor wire", focus: "50% 40%" }
   - { src: /images/fieldlog/brown-babbler-2.jpg, alt: "a brown babbler in profile on a white wall, its yellow eye and scaly breast showing", focus: "50% 51%" }
-  - { src: /images/fieldlog/brown-babbler-3.jpg, alt: "a brown babbler standing on a weathered wall in front of a grey tiled roof", focus: "50% 82%" }
+  - { src: /images/fieldlog/brown-babbler-3.jpg, alt: "a brown babbler standing on a weathered wall in front of a grey tiled roof", focus: "50% 83%" }
 sounds:
   - { label: "call", place: "Abuja", src: /audio/brown-babbler-call.mp3, duration: "0:43" }
 summary: "A yellow-eyed brown bird that moves in packs — photos of the brown babbler, its call, and where it was seen in Nigeria."

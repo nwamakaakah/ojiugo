@@ -32,8 +32,8 @@ sightings:
     place: "Amawbia"
     state: "Anambra"
 photos:
-  - { src: /images/fieldlog/common-bulbul-1.jpg, alt: "a common bulbul with a dark head and pale belly, perched on a wire fence against a pale blue sky", focus: "27% 82%" }
-  - { src: /images/fieldlog/common-bulbul-2.jpg, alt: "a common bulbul perched on a wire fence with a grey cloud behind it", focus: "56% 74%" }
+  - { src: /images/fieldlog/common-bulbul-1.jpg, alt: "a common bulbul with a dark head and pale belly, perched on a wire fence against a pale blue sky", focus: "50% 100%" }
+  - { src: /images/fieldlog/common-bulbul-2.jpg, alt: "a common bulbul perched on a wire fence with a grey cloud behind it", focus: "50% 90%" }
 sounds:
   - { label: "song", place: "Awka", src: /audio/common-bulbul-song.mp3, duration: "0:18" }
   - { label: "call", place: "Awka", src: /audio/common-bulbul-call.mp3, duration: "0:35" }
