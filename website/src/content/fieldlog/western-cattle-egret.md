@@ -13,5 +13,5 @@ sightings:
     state: "Lagos"
     note: "Not certain about their number. They were perched on trees"
 photos:
-  - { src: /images/fieldlog/western-cattle-egret-1.jpg, alt: "three cattle egrets perched on a double street light under a cloudy sky", focus: "50% 50%" }
+  - { src: /images/fieldlog/western-cattle-egret-full-1.jpg, alt: "three cattle egrets perched on a double street light under a cloudy sky", focus: "50% 77%" }
 ---

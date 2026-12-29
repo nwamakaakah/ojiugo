@@ -10,5 +10,5 @@ sightings:
     place: "Lekki"
     state: "Lagos"
 photos:
-  - { src: /images/fieldlog/rock-pigeon-1.jpg, alt: "a black and white pigeon with bright red feet standing on bare ground beside paving stones", focus: "50% 50%" }
+  - { src: /images/fieldlog/rock-pigeon-full-1.jpg, alt: "a black and white pigeon with bright red feet standing on bare ground beside paving stones", focus: "50% 68%" }
 ---
