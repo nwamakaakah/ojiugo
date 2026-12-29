@@ -7,7 +7,10 @@ sightings:
     time: "10:53"
     place: "Lugbe"
     state: "Abuja"
-photos: []
+photos:
+  - { src: /images/fieldlog/yellow-billed-shrike-full-1.jpg, alt: "a yellow-billed shrike with a long tail, perched on a metal spike above a dark tiled roof", focus: "50% 48%" }
+  - { src: /images/fieldlog/yellow-billed-shrike-full-2.jpg, alt: "the shrike in flight over the roof, wings open and showing orange-brown patches", focus: "50% 71%" }
+  - { src: /images/fieldlog/yellow-billed-shrike-full-3.jpg, alt: "the shrike perched on the same spike, its long tail hanging down", focus: "50% 56%" }
 summary: "A streaky brown, long-tailed bird that lives in groups — how to recognise the yellow-billed shrike, and where it was seen in Nigeria."
 identify: "A streaky brown bird with a long tail and a bright yellow bill. It lives in groups that often line up along wires. It lives in places with trees."
 voice: "Noisy, with harsh \"swee-swee\" and \"dreee-too\" calls."
