@@ -1,0 +1,36 @@
+---
+name: "Northern Red Bishop"
+scientific: "Euplectes franciscanus"
+localNames: []
+sightings:
+  - date: 2026-07-15
+    time: "11:26"
+    place: "Lugbe"
+    state: "Abuja"
+    note: "Adult male"
+  - date: 2026-07-17
+    time: "12:35"
+    place: "Lugbe"
+    state: "Abuja"
+    note: "One adult male perched on a maize stalk"
+  - date: 2026-07-18
+    time: "15:16"
+    place: "Lugbe"
+    state: "Abuja"
+    note: "Adult male"
+  - date: 2026-07-23
+    time: "06:31"
+    place: "Lugbe"
+    state: "Abuja"
+    note: "One adult male and one adult female. They were not together. I am not certain of this, but the female seemed to have some young around her. I didn't get a photo or a good look to say for sure"
+  - date: 2026-09-06
+    time: "07:57"
+    place: "Enugu"
+    state: "Enugu"
+  - date: 2026-09-06
+    time: "09:22"
+    place: "Enugu"
+    state: "Enugu"
+    note: "2 males, 1 female"
+photos: []
+---

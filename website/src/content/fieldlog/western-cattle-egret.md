@@ -1,0 +1,12 @@
+---
+name: "Western Cattle-Egret"
+scientific: "Ardea ibis"
+localNames: []
+sightings:
+  - date: 2026-07-12
+    time: "14:01"
+    place: "Ikoyi"
+    state: "Lagos"
+    note: "Not certain about their number. They were perched on trees"
+photos: []
+---

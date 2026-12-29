@@ -1,0 +1,40 @@
+---
+name: "Village Weaver"
+scientific: "Ploceus cucullatus"
+localNames: []
+sightings:
+  - date: 2024-04-12
+    time: "09:06"
+    place: "Awka"
+    state: "Anambra"
+    note: "I observed them on their tree colony."
+  - date: 2026-06-12
+    time: "16:19"
+    place: "Lekki"
+    state: "Lagos"
+    note: "Observed on their tree colony"
+  - date: 2026-07-01
+    time: "17:55"
+    place: "Lekki"
+    state: "Lagos"
+  - date: 2026-07-04
+    time: "18:47"
+    place: "Lekki"
+    state: "Lagos"
+    note: "Mostly juveniles"
+  - date: 2026-07-07
+    time: "17:11"
+    place: "Lekki"
+    state: "Lagos"
+  - date: 2026-07-09
+    time: "18:50"
+    place: "Lekki"
+    state: "Lagos"
+    note: "Observed on their tree colony. I saw a couple of juveniles flying out of the nest, foraging on the ground and perched on electric wires"
+  - date: 2026-07-26
+    time: "13:35"
+    place: "Millenium & Lobito Creek Parks"
+    state: "Abuja"
+    note: "There is a colony here"
+photos: []
+---

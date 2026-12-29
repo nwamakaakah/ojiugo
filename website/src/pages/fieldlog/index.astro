@@ -172,6 +172,8 @@ const states = [...new Set(entries.flatMap(statesOf))].sort();
     .list { padding-top: 64px; padding-bottom: 64px; }
     .list-inner { gap: 32px; }
     .items { grid-template-columns: 1fr; }
+    .card :global(.card-img:has(.crop-ph)) { height: 104px; }   /* no photo yet: a shorter card, so the list stays quick to scroll */
+    .card :global(.crop-ph .pen) { padding: 12px; }
     .inputs { flex-direction: column; }
     .search { flex: none; }
     .place-list { width: 100%; }

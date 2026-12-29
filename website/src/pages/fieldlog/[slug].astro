@@ -43,7 +43,7 @@ const years = [...new Set(seen.map((s) => s.date.getUTCFullYear()))];
 const mixed = seen.some((s) => s.note) && seen.some((s) => !s.note);
 const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
 ---
-<Base title={d.name} seoTitle={`${d.name} — call, ID & where to see it in Nigeria · ọjịugo`}
+<Base title={d.name} seoTitle={guide.length || d.sounds.length ? `${d.name} — call, ID & where to see it in Nigeria · ọjịugo` : `${d.name} — where I’ve seen it in Nigeria · ọjịugo`}
   description={d.summary ?? `${d.name} (${d.scientific}) — seen at ${d.place}, ${d.state}. a page from my ọjịugo field log.`}
   image={d.photos[0]?.src} imageAlt={d.photos[0]?.alt ?? d.name}
   crumbs={[{ name: 'fieldlog', path: '/fieldlog' }, { name: d.name, path: `/fieldlog/${entry.id}` }]}
@@ -60,14 +60,14 @@ const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
           </figure>
         ))}
       </div>
-      <div class="arrows">
+      {slides.length > 1 && <div class="arrows">
         <button class="pill arrow-pill" type="button" data-prev aria-label="previous photo"><span class="flip"><img src="/icons/back.svg" alt="" /></span></button>
         <p class="t-body-sm caption" data-caption aria-live="polite">{slides[0].label}</p>
         <button class="pill arrow-pill" type="button" data-next aria-label="next photo"><span><img src="/icons/back.svg" alt="" /></span></button>
-      </div>
-      <div class="dots" aria-hidden="true">
+      </div>}
+      {slides.length > 1 && <div class="dots" aria-hidden="true">
         {Array.from({ length: dots }).map((_, i) => <span class:list={['dotx', { on: i === 0 }]} data-dot></span>)}
-      </div>
+      </div>}
     </div>
     <div class="read names">
       <h1>{d.name}</h1>
@@ -166,13 +166,13 @@ const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
 <script>
   const slides = [...document.querySelectorAll<HTMLElement>('[data-slide]')];
   const dots = [...document.querySelectorAll<HTMLElement>('[data-dot]')];
-  const cap = document.querySelector<HTMLElement>('[data-caption]')!;
+  const cap = document.querySelector<HTMLElement>('[data-caption]');
   let i = 0;
   const go = (n: number) => {
     i = (n + slides.length) % slides.length;
     slides.forEach((s, k) => (s.hidden = k !== i));
     dots.forEach((d, k) => d.classList.toggle('on', k === i));
-    cap.textContent = slides[i].dataset.label ?? '';
+    if (cap) cap.textContent = slides[i].dataset.label ?? '';
   };
   document.querySelector('[data-prev]')?.addEventListener('click', () => go(i - 1));
   document.querySelector('[data-next]')?.addEventListener('click', () => go(i + 1));

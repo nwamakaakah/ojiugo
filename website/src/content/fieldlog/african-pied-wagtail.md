@@ -1,0 +1,26 @@
+---
+name: "African Pied Wagtail"
+scientific: "Motacilla aguimp"
+localNames: []
+sightings:
+  - date: 2024-12-30
+    time: "10:24"
+    place: "Lekki"
+    state: "Lagos"
+    note: "Visited my window, no territorial behaviour recorded"
+  - date: 2025-04-07
+    time: "13:42"
+    place: "Lekki"
+    state: "Lagos"
+  - date: 2026-05-21
+    time: "13:00"
+    place: "Lekki"
+    state: "Lagos"
+    note: "I have seen a pair of these birds in my neighborhood since 2024. One of them comes to my window 2 or 3 times a day to peck at its reflection. I haven't seen them for two weeks since the heavy rains started. I confirmed the ID by uploading a close-up photo I took into Merlin."
+  - date: 2026-05-22
+    time: "12:44"
+    place: "Lekki"
+    state: "Lagos"
+    note: "It was pecking at its reflection on my window"
+photos: []
+---
