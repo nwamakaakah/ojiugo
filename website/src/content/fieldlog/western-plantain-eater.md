@@ -37,4 +37,8 @@ photos:
 summary: "A big grey bird with a shaggy crest and a loud \"cow-cow-cow\" call — how to recognise the western plantain-eater, and where it was seen in Nigeria."
 identify: "A big grey bird with a shaggy crest, a thick yellow bill, a long tail and a streaked belly. In flight, look for the white bar on its wings. It lives in open woodland."
 voice: "A loud \"cow-cow-cow\"."
+help: "Keep fruit trees, especially figs, and leave some fruit for the birds. It also nests in trees, so look before you trim."
+threats: "Nothing serious is known to threaten it right now, though some are caught and sold as cage birds."
+trend: "It is fairly common in most places it lives and listed as Least Concern. Its numbers are thought to be steady."
+trendLink: "https://datazone.birdlife.org/species/factsheet/western-plantain-eater-crinifer-piscator"
 ---

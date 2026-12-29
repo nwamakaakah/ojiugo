@@ -20,4 +20,8 @@ photos:
 summary: "The familiar town pigeon — how to recognise the rock pigeon, and where it was seen in Nigeria."
 identify: "The familiar town pigeon. The classic look is grey with two black bars on each wing and a green and purple shine on the neck, but town birds come in many colours and patterns."
 voice: "A soft, slightly wavering coo, and a grunt when alarmed."
+help: "It nests on ledges, often on buildings, so if you find a nest, leave it until the young have flown. It eats mostly seeds and grain, so grass left to seed helps too."
+threats: "Town pigeons are doing fine. The truly wild ones, which live on cliffs, are at risk of being lost as they breed with town pigeons."
+trend: "It is listed as Least Concern. Nobody is sure if its numbers are rising or falling worldwide."
+trendLink: "https://datazone.birdlife.org/species/factsheet/rock-dove-columba-livia"
 ---

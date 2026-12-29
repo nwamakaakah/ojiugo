@@ -30,4 +30,8 @@ photos:
 summary: "A long-legged black, white and brown bird with a loud call — how to recognise the spur-winged lapwing, and where it was seen in Nigeria."
 identify: "A long-legged bird with a black cap, a white face, a black chest and a light brown back. The spur is a small claw hidden in each wing. It likes marshes and other places near fresh water."
 voice: "A loud \"did-he-do-it\"."
+help: "Watch your step on open ground near water. It lays its eggs in a shallow scrape on the ground, where they are easy to miss. Keep dogs away from it too."
+threats: "Losing wetlands has hurt it in the past. In some places it is hunted for food, and some are caught and sold as cage birds."
+trend: "It is doing well. It is listed as Least Concern, and its numbers are thought to be growing."
+trendLink: "https://datazone.birdlife.org/species/factsheet/spur-winged-lapwing-vanellus-spinosus"
 ---

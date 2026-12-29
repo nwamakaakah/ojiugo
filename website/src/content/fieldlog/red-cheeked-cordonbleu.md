@@ -45,4 +45,8 @@ photos:
 summary: "A tiny sky blue and brown finch, with red cheeks on the male — how to recognise the red-cheeked cordonbleu, and where it was seen in Nigeria."
 identify: "A tiny brown bird with sky blue from its face down to its sides. Only the adult male has the red cheeks. Females and young birds are duller, with less blue. It lives in dry grassland, savannah and around homes, but not deep inside forest."
 voice: "A thin, high \"siii siii\", repeated often. Its song has four to six high notes and ends on a longer, lower, buzzy one. Females sing too, but less often."
+help: "Leave a patch of wild grass to grow and seed, because grass seeds are most of its food. It builds a round grass nest in a bush, a tree or a thatched roof, so look before you trim."
+threats: "Nothing serious is known to threaten it right now, though it is a popular cage bird, so please don't buy one."
+trend: "It is common and listed as Least Concern, and its numbers are thought to be steady."
+trendLink: "https://datazone.birdlife.org/species/factsheet/red-cheeked-cordon-bleu-uraeginthus-bengalus"
 ---

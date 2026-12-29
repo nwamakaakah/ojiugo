@@ -31,4 +31,8 @@ photos:
 summary: "A tiny red finch often found near homes — how to recognise the red-billed firefinch, and where it was seen in Nigeria."
 identify: "The male is almost all red with brown wings. The female is brown with a small red patch in front of the eye. Both have a pink bill. The bar-breasted firefinch has a grey-brown crown and white marks across a red breast. It lives in open grassland and farmland, often near homes."
 voice: "A soft \"queet-queet\". Its song rises, \"chick-pea-pea-pea\"."
+help: "Leave a patch of grass to seed near your home. It nests low, in a bush, a wall or a thatched roof, so look before you clear or trim."
+threats: "Nothing serious is known to threaten it right now, though some are caught and sold as cage birds."
+trend: "It is common and listed as Least Concern, and its numbers are thought to be steady."
+trendLink: "https://datazone.birdlife.org/species/factsheet/red-billed-firefinch-lagonosticta-senegala"
 ---

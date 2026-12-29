@@ -19,4 +19,8 @@ photos:
 summary: "A slim, long-tailed black bird from the crow family — how to recognise the piapiac, and where it was seen in Nigeria."
 identify: "A slim, black member of the crow family with a long, brownish tail and purple eyes. Young birds have a pink base to the bill. It often follows cattle, and it loves oil palm fruit. It lives in open farmland, pasture, and small towns and villages."
 voice: "A shrill squeak, and a croaking alarm call."
+help: "Keep palm trees standing. It loves the fruit of the oil palm, and often builds its nest in a palm."
+threats: "Nothing serious is known to threaten it right now."
+trend: "It is common in some places and listed as Least Concern. Its numbers are thought to be steady."
+trendLink: "https://datazone.birdlife.org/species/factsheet/piapiac-ptilostomus-afer"
 ---

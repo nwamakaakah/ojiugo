@@ -39,4 +39,8 @@ photos:
   - { src: /images/fieldlog/ethiopian-swallow-full-3.jpg, alt: "two swallows with long tail streamers perched on a wire fence against a cloudy sky", focus: "50% 86%" }
 summary: "A blue-black swallow with a red-brown forehead and a broken breast band — how to recognise the Ethiopian Swallow, and where it was seen in Nigeria."
 identify: "A glossy blue-black swallow, pale below, with red-brown only on the forehead. The dark band on its breast is broken in the middle. The barn swallow has a red throat and a full band."
+help: "Go easy on insect spray outdoors, because it lives on insects it catches in the air. It also nests on buildings, so if you find a nest, leave it be."
+threats: "Nothing serious is known to threaten it right now."
+trend: "It is doing well. It is common and listed as Least Concern, and its numbers are thought to be growing, probably because buildings give it more places to nest."
+trendLink: "https://datazone.birdlife.org/species/factsheet/ethiopian-swallow-hirundo-aethiopica"
 ---

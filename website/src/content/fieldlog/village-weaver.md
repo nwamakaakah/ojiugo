@@ -48,4 +48,8 @@ sounds:
 summary: "A yellow and black bird that weaves hanging nests — how to recognise the village weaver, and where it was seen in Nigeria."
 identify: "The breeding male is yellow and black, with a black head edged in chestnut and dark red eyes. The female is olive above and pale yellow below. The black-headed weaver has a yellow collar and a plain greenish back. It lives in many open places, including around homes, and hangs its woven nests from branches, often many in one tree."
 voice: "Harsh buzzes and chattering."
+help: "If a tree is full of weaver nests, leave it standing and don't pull the nests down. One tree can hold up to a hundred or more."
+threats: "Nothing serious is known to threaten it right now, though some are caught and sold as cage birds. It also eats grain, so some farmers see it as a pest."
+trend: "It is common and listed as Least Concern, and its numbers are thought to be steady."
+trendLink: "https://datazone.birdlife.org/species/factsheet/village-weaver-ploceus-cucullatus"
 ---

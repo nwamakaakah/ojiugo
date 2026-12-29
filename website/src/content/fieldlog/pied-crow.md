@@ -34,4 +34,8 @@ photos:
 summary: "A black crow with a white vest — how to recognise the pied crow, and where it was seen in Nigeria."
 identify: "A glossy black crow that looks as if it is wearing a white vest. The white runs from its shoulders down to its lower breast. It lives in open country near villages and towns."
 voice: "A harsh \"ar-ar-ar-ar\" or \"karh-karh-karh\"."
+help: "Leave tall trees standing, because that is where it builds its nest. If you find a nest, leave it until the young have flown."
+threats: "Nothing serious is known to threaten it right now."
+trend: "It is common and listed as Least Concern, and its numbers are thought to be steady."
+trendLink: "https://datazone.birdlife.org/species/factsheet/pied-crow-corvus-albus"
 ---

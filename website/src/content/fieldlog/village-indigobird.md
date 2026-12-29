@@ -24,4 +24,8 @@ photos:
 summary: "A glossy blue-black bird that copies the firefinch's song — how to recognise the village indigobird, and where it was seen in Nigeria."
 identify: "The breeding male is glossy blue-black with a white bill and orange-red legs. The female is streaky brown, like a sparrow. Other indigobirds look nearly the same, but this one likes to be near homes and red-billed firefinches, because it lays its eggs in their nests."
 voice: "Fast sputtering and churring from a high perch. It also copies the red-billed firefinch's \"chick-pea-pea-pea\"."
+help: "Leave a patch of grass to seed near your home. It eats seeds, and it depends on the red-billed firefinch to raise its young, so what helps one helps the other."
+threats: "Nothing serious is known to threaten it right now, though some are caught and sold as cage birds."
+trend: "It is common in some places and listed as Least Concern. Its numbers are thought to be steady."
+trendLink: "https://datazone.birdlife.org/species/factsheet/village-indigobird-vidua-chalybeata"
 ---

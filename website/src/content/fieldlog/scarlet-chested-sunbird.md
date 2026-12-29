@@ -23,4 +23,9 @@ photos:
   - { src: /images/fieldlog/scarlet-chested-sunbird-full-4.jpg, alt: "a male scarlet-chested sunbird with a bright green crown and red breast, perched on a cable in front of a floodlight", focus: "50% 65%" }
 summary: "A dark sunbird with a bright red breast — how to recognise the scarlet-chested sunbird, and where it was seen in Nigeria."
 identify: "The male is dark with a bright red breast and a shiny green patch on top of his head. The female is dark brown, with no pale eyebrow. The variable sunbird has a yellow or yellowish belly. It lives in woodland and gardens."
+voice: "A \"choop\" or \"tjoyp\", often mixed with small chips. Its song is a short phrase of four or five notes, repeated for a long time."
+help: "Plant something that flowers, like hibiscus, and let it bloom. It feeds on nectar, insects and spiders, so go easy on insect spray around it."
+threats: "Nothing serious is known to threaten it right now, though some are caught and sold as cage birds."
+trend: "It is common and listed as Least Concern, and its numbers are thought to be steady."
+trendLink: "https://datazone.birdlife.org/species/factsheet/scarlet-chested-sunbird-chalcomitra-senegalensis"
 ---

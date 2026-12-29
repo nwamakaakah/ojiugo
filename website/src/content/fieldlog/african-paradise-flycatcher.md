@@ -16,4 +16,8 @@ sounds:
 summary: "A chestnut bird with a glossy black head, and long tail streamers on the male — how to recognise the African Paradise-Flycatcher, and where it was seen in Nigeria."
 identify: "Look for a glossy black head and a chestnut back and tail. The male's two middle tail feathers can grow more than twice as long as his body. Some males are white where others are chestnut. It lives in open woodland, savannah and plantations."
 voice: "A noisy bird with a harsh, scolding call."
+help: "Keep the trees in your compound, and look for a nest before you trim one. It eats mostly insects, often catching flies in the air, so go easy on insect spray outdoors."
+threats: "Nothing serious is known to threaten it right now, though some are caught and sold as cage birds."
+trend: "It is listed as Least Concern, and its numbers are thought to be steady."
+trendLink: "https://datazone.birdlife.org/species/factsheet/african-paradise-flycatcher-terpsiphone-viridis"
 ---

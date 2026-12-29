@@ -37,4 +37,8 @@ photos:
   - { src: /images/fieldlog/northern-red-bishop-full-2.jpg, alt: "the red bishop on the same treetop against a cloudy sky", focus: "50% 56%" }
 summary: "An orange-red and black bird of tall grass — how to recognise the northern red bishop, and where it was seen in Nigeria."
 identify: "In breeding season the male is bright orange-red with a black forehead, crown and belly, and brown wings. The rest of the year he is streaky brown like the female. The black-winged bishop has a red crown and black wings. It lives in tall grass and farmland near water."
+help: "Leave some tall grass standing, especially near water. It feeds on grass seeds and builds its nest in tall plants."
+threats: "Nothing serious is known to threaten it right now, though some are caught and sold as cage birds."
+trend: "It is common and listed as Least Concern, and its numbers are thought to be steady."
+trendLink: "https://datazone.birdlife.org/species/factsheet/northern-red-bishop-euplectes-franciscanus"
 ---

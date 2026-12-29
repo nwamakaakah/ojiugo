@@ -38,4 +38,8 @@ photos:
 summary: "A pigeon with white-spotted wings and a red patch around the eye — how to recognise the speckled pigeon, and where it was seen in Nigeria."
 identify: "A blue-grey pigeon with reddish-brown wings covered in white spots, and a patch of bare red skin around the eye. A rock pigeon has neither. Young birds are browner and don't have the red patch yet. It lives in open country, often near people and farms."
 voice: "A loud \"doo-doo-doo\"."
+help: "Leave some grass to seed. It eats mostly seeds and grain. In towns it nests on buildings, so if you find a nest, leave it until the young have flown."
+threats: "Nothing serious is known to threaten it right now, though some are caught and sold as cage birds."
+trend: "It is common and listed as Least Concern, and its numbers are thought to be steady."
+trendLink: "https://datazone.birdlife.org/species/factsheet/speckled-pigeon-columba-guinea"
 ---
