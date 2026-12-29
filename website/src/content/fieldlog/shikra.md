@@ -24,5 +24,11 @@ sightings:
     place: "Amawbia"
     placeDetail: "Umueze, Amawbia"
     state: "Anambra"
-photos: []
+  - date: 2026-12-29
+    time: "16:00"
+    place: "Amawbia"
+    placeDetail: "Umueze, Amawbia"
+    state: "Anambra"
+photos:
+  - { src: /images/fieldlog/shikra-full-1.jpg, alt: "a shikra with a grey head, red eye and finely barred reddish-brown chest, perched on a palm frond", focus: "50% 59%" }
 ---
