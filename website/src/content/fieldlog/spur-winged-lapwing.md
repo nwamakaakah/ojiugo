@@ -23,5 +23,8 @@ sightings:
     place: "Lekki"
     state: "Lagos"
     note: "Standing by a canal"
-photos: []
+photos:
+  - { src: /images/fieldlog/spur-winged-lapwing-full-1.jpg, alt: "two spur-winged lapwings standing on the wet concrete edge of a canal, one reflected in a puddle", focus: "50% 68%" }
+  - { src: /images/fieldlog/spur-winged-lapwing-full-2.jpg, alt: "two spur-winged lapwings by the canal, one bending down to the ground", focus: "30% 100%" }
+  - { src: /images/fieldlog/spur-winged-lapwing-full-3.jpg, alt: "two spur-winged lapwings at the edge of the canal, one facing away", focus: "75% 100%" }
 ---

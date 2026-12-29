@@ -16,6 +16,7 @@ sightings:
     place: "Enugu"
     state: "Enugu"
   - date: 2026-10-10
+    time: "14:17"
     place: "Awka"
     state: "Anambra"
     note: "they were many flying in the sky"
@@ -23,5 +24,6 @@ sightings:
     place: "Amawbia"
     placeDetail: "Umueze, Amawbia"
     state: "Anambra"
-photos: []
+photos:
+  - { src: /images/fieldlog/pied-crow-full-1.jpg, alt: "a flock of pied crows flying across a grey sky", focus: "50% 100%" }
 ---
