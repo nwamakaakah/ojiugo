@@ -3,6 +3,10 @@ name: "Western Cattle-Egret"
 scientific: "Ardea ibis"
 localNames: []
 sightings:
+  - date: 2026-05-20
+    time: "06:27"
+    place: "Lekki"
+    state: "Lagos"
   - date: 2026-07-12
     time: "14:01"
     place: "Ikoyi"

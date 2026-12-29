@@ -9,6 +9,13 @@ sightings:
   - date: 2026-05-14
     place: "Lekki"
     state: "Lagos"
+  - date: 2026-05-15
+    place: "Abeokuta"
+    state: "Ogun"
+  - date: 2026-05-16
+    time: "18:03"
+    place: "Lekki"
+    state: "Lagos"
   - date: 2026-05-27
     time: "08:17"
     place: "Lekki"
