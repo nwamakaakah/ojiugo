@@ -42,4 +42,7 @@ photos:
   - { src: /images/fieldlog/red-cheeked-cordonbleu-full-3.jpg, alt: "a male red-cheeked cordonbleu with a brown back, bright blue breast and red cheek patch, standing on a cream wall", focus: "50% 33%" }
   - { src: /images/fieldlog/red-cheeked-cordonbleu-full-1.jpg, alt: "a male red-cheeked cordonbleu, pale blue with a red cheek patch, perched on razor wire by an iron gate", focus: "50% 7%" }
   - { src: /images/fieldlog/red-cheeked-cordonbleu-full-2.jpg, alt: "the cordonbleu on the same wire, its blue breast and red cheek showing", focus: "50% 40%" }
+summary: "A tiny sky blue and brown finch, with red cheeks on the male — how to recognise the red-cheeked cordonbleu, and where it was seen in Nigeria."
+identify: "A tiny brown bird with sky blue from its face down to its sides. Only the adult male has the red cheeks. Females and young birds are duller, with less blue. It lives in dry grassland, savannah and around homes, but not deep inside forest."
+voice: "A thin, high \"siii siii\", repeated often. Its song has four to six high notes and ends on a longer, lower, buzzy one. Females sing too, but less often."
 ---

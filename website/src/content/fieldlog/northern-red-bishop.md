@@ -35,4 +35,6 @@ sightings:
 photos:
   - { src: /images/fieldlog/northern-red-bishop-full-1.jpg, alt: "an adult male northern red bishop, bright orange-red and black, at the top of a feathery-leaved tree", focus: "50% 39%" }
   - { src: /images/fieldlog/northern-red-bishop-full-2.jpg, alt: "the red bishop on the same treetop against a cloudy sky", focus: "50% 56%" }
+summary: "An orange-red and black bird of tall grass — how to recognise the northern red bishop, and where it was seen in Nigeria."
+identify: "In breeding season the male is bright orange-red with a black forehead, crown and belly, and brown wings. The rest of the year he is streaky brown like the female. The black-winged bishop has a red crown and black wings. It lives in tall grass and farmland near water."
 ---

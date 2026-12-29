@@ -20,4 +20,7 @@ sightings:
     place: "Lugbe"
     state: "Abuja"
 photos: []
+summary: "A plain sparrow with a grey head and chestnut wings — how to recognise the northern gray-headed sparrow, and where it was seen in Nigeria."
+identify: "A plain sparrow with a pale grey head, a white moustache stripe and chestnut wings with a small white patch. Males and females look alike. It lives in open woodland and around people."
+voice: "Cheeps and chirps, with a churring alarm call."
 ---

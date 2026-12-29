@@ -13,4 +13,7 @@ photos:
   - { src: /images/fieldlog/african-paradise-flycatcher-full-4.jpg, alt: "the flycatcher leaning forward on the branch, its long tail hanging behind it", focus: "50% 71%" }
 sounds:
   - { label: "call", place: "Millenium & Lobito Creek Parks, Abuja", src: /audio/african-paradise-flycatcher-call.mp3, duration: "0:14" }
+summary: "A chestnut bird with a glossy black head, and long tail streamers on the male — how to recognise the African Paradise-Flycatcher, and where it was seen in Nigeria."
+identify: "Look for a glossy black head and a chestnut back and tail. The male's two middle tail feathers can grow more than twice as long as his body. Some males are white where others are chestnut. It lives in open woodland, savannah and plantations."
+voice: "A noisy bird with a harsh, scolding call."
 ---

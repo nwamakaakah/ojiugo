@@ -37,4 +37,6 @@ photos:
   - { src: /images/fieldlog/ethiopian-swallow-full-1.jpg, alt: "three swallows perched on an electric wire against a grey sky, the middle one with an orange-buff face and pale breast", focus: "50% 100%" }
   - { src: /images/fieldlog/ethiopian-swallow-full-2.jpg, alt: "a swallow with a pale throat and dark blue back perched on a cable in front of a green wall", focus: "50% 50%" }
   - { src: /images/fieldlog/ethiopian-swallow-full-3.jpg, alt: "two swallows with long tail streamers perched on a wire fence against a cloudy sky", focus: "50% 86%" }
+summary: "A blue-black swallow with a red-brown forehead and a broken breast band — how to recognise the Ethiopian Swallow, and where it was seen in Nigeria."
+identify: "A glossy blue-black swallow, pale below, with red-brown only on the forehead. The dark band on its breast is broken in the middle. The barn swallow has a red throat and a full band."
 ---

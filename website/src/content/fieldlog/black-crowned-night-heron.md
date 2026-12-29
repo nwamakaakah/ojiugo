@@ -8,4 +8,7 @@ sightings:
     place: "Enugu"
     state: "Enugu"
 photos: []
+summary: "A hunched, red-eyed heron that feeds mostly at night — how to recognise the black-crowned night heron, and where it was seen in Nigeria."
+identify: "A stocky, hunched heron with a black crown and back, a pale body, red eyes and short yellow legs. Young birds are brown with pale, teardrop-shaped spots. It feeds mostly at night, early morning and evening. Look for it at the edge of fresh or salt water."
+voice: "A short \"quok\" or \"woc\", heard most at its nesting colonies."
 ---

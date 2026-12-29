@@ -16,4 +16,7 @@ sightings:
     place: "Lugbe"
     state: "Abuja"
 photos: []
+summary: "A slim, pinkish-brown dove with a chuckling call — how to recognise the laughing dove, and where it was seen in Nigeria."
+identify: "A slim, long-tailed, pinkish-brown dove with a patch of small rufous and grey checks on its neck. The red-eyed dove has a solid black bar on its neck instead. It lives in dry scrub, farmland and around people, and often feeds on the ground in pairs."
+voice: "A low, rolling chuckle that rises and falls, \"croo-doo-doo-doo-doo\"."
 ---

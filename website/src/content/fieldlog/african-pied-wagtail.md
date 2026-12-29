@@ -26,4 +26,6 @@ photos:
   - { src: /images/fieldlog/african-pied-wagtail-full-1.jpg, alt: "an African pied wagtail in profile at a window, its black and white plumage showing", focus: "50% 100%", focusCard: "50% 96%" }
   - { src: /images/fieldlog/african-pied-wagtail-full-2.jpg, alt: "an African pied wagtail facing the window, with its white throat and eyebrows showing", focus: "50% 100%" }
   - { src: /images/fieldlog/african-pied-wagtail-full-3.jpg, alt: "an African pied wagtail standing on a ledge outside the window, its tail raised", focus: "50% 90%" }
+summary: "A neat black and white bird of riversides, towns and villages — how to recognise the African Pied Wagtail, and where it was seen in Nigeria."
+identify: "A neat black and white bird, black above and white below, with a white eyebrow and a white patch on the wing. Young birds are greyer. It lives near rivers and wet grassland, and in some places in towns and villages too."
 ---

@@ -26,4 +26,6 @@ photos:
   - { src: /images/fieldlog/african-gray-hornbill-full-3.jpg, alt: "the hornbill seen from further away, in the middle of a leafy tree", focus: "50% 69%" }
 sounds:
   - { label: "call", place: "Awka", src: /audio/african-gray-hornbill-call.mp3, duration: "1:25" }
+summary: "A grey hornbill with a piping call — hear it, and find out where it was seen in Nigeria."
+voice: "A piping \"pee-o, pee-o, pee-o\"."
 ---

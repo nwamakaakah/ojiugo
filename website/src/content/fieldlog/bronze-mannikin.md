@@ -29,4 +29,7 @@ sightings:
     place: "Awka"
     state: "Anambra"
 photos: []
+summary: "A tiny brown and white bird with a thick, two-tone bill — how to recognise the bronze mannikin, and where it was seen in Nigeria."
+identify: "A tiny bird with a dark brown head and throat, a white belly, barred sides and a stubby tail. Its thick bill is black on top and blue-grey below. The black-and-white mannikin has a blacker head and an all blue-grey bill. It lives in grassy savannah and at the edges of forests."
+voice: "A \"rreep-rreep\" in flight and a soft twitter when perched. Its song is a string of repeated notes."
 ---

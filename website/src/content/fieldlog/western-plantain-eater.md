@@ -29,4 +29,7 @@ sightings:
     state: "Anambra"
     note: "I heard them"
 photos: []
+summary: "A big grey bird with a shaggy crest and a loud \"cow-cow-cow\" call — how to recognise the western plantain-eater, and where it was seen in Nigeria."
+identify: "A big grey bird with a shaggy crest, a thick yellow bill, a long tail and a streaked belly. In flight, look for the white bar on its wings. It lives in open woodland."
+voice: "A loud \"cow-cow-cow\"."
 ---

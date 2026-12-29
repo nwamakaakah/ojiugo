@@ -21,4 +21,7 @@ photos:
   - { src: /images/fieldlog/village-indigobird-full-1.jpg, alt: "a male village indigobird, all black with a pale bill and orange-red legs, perched on an electric wire against a blue sky", focus: "50% 49%" }
   - { src: /images/fieldlog/village-indigobird-full-2.jpg, alt: "the indigobird on the wire, seen from below", focus: "50% 44%" }
   - { src: /images/fieldlog/village-indigobird-full-3.jpg, alt: "the indigobird leaning across the wire, its pale bill showing", focus: "50% 60%" }
+summary: "A glossy blue-black bird that copies the firefinch's song — how to recognise the village indigobird, and where it was seen in Nigeria."
+identify: "The breeding male is glossy blue-black with a white bill and orange-red legs. The female is streaky brown, like a sparrow. Other indigobirds look nearly the same, but this one likes to be near homes and red-billed firefinches, because it lays its eggs in their nests."
+voice: "Fast sputtering and churring from a high perch. It also copies the red-billed firefinch's \"chick-pea-pea-pea\"."
 ---

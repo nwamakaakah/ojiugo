@@ -17,4 +17,6 @@ sightings:
     place: "Enugu"
     state: "Enugu"
 photos: []
+summary: "A black and white hornbill with a big, pale yellow bill — how to recognise the West African Pied Hornbill, and where it was seen in Nigeria."
+identify: "A black hornbill with a white belly and a big, curved, pale yellow bill with a black tip and a low ridge on top. The African gray hornbill is grey, with a white line down each side of its head."
 ---

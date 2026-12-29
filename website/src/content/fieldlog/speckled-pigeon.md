@@ -35,4 +35,7 @@ photos:
   - { src: /images/fieldlog/speckled-pigeon-full-1.jpg, alt: "a speckled pigeon with red skin around its eye and white-spotted brown wings, walking up a paved slope", focus: "50% 61%" }
   - { src: /images/fieldlog/speckled-pigeon-full-2.jpg, alt: "a speckled pigeon walking on sandy ground, its red eye patch showing", focus: "50% 82%" }
   - { src: /images/fieldlog/speckled-pigeon-full-3.jpg, alt: "a row of speckled pigeons lined up along the edge of a dark tiled roof", focus: "50% 100%" }
+summary: "A pigeon with white-spotted wings and a red patch around the eye — how to recognise the speckled pigeon, and where it was seen in Nigeria."
+identify: "A blue-grey pigeon with reddish-brown wings covered in white spots, and a patch of bare red skin around the eye. A rock pigeon has neither. Young birds are browner and don't have the red patch yet. It lives in open country, often near people and farms."
+voice: "A loud \"doo-doo-doo\"."
 ---

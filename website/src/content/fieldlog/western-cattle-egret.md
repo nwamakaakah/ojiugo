@@ -14,4 +14,7 @@ sightings:
     note: "Not certain about their number. They were perched on trees"
 photos:
   - { src: /images/fieldlog/western-cattle-egret-full-1.jpg, alt: "three cattle egrets perched on a double street light under a cloudy sky", focus: "50% 77%" }
+summary: "A small white heron that follows cattle — how to recognise the western cattle-egret, and where it was seen in Nigeria."
+identify: "A small, stocky white heron with a short neck and a yellow bill. Breeding birds have orange-buff feathers on the head, breast and back. Unlike other egrets, it is usually in dry, grassy fields, often beside cattle."
+voice: "Mostly silent. At its nesting colony it gives a quiet, throaty \"rick-rack\"."
 ---
