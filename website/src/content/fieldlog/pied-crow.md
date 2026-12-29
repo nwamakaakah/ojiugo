@@ -19,5 +19,9 @@ sightings:
     place: "Awka"
     state: "Anambra"
     note: "they were many flying in the sky"
+  - date: 2026-12-29
+    place: "Amawbia"
+    placeDetail: "Umueze, Amawbia"
+    state: "Anambra"
 photos: []
 ---

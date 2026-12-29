@@ -1,7 +1,8 @@
 ---
 name: "Black Kite"
 scientific: "Milvus migrans"
-localNames: []
+localNames:
+  - { lang: "igbo", name: "Nkwọ" }
 sightings:
   - date: 2026-06-17
     place: "Olumo Rock"

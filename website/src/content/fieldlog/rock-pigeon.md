@@ -1,7 +1,8 @@
 ---
 name: "Rock Pigeon"
 scientific: "Columba livia"
-localNames: []
+localNames:
+  - { lang: "igbo", name: "Nduru" }
 sightings:
   - date: 2026-05-02
     place: "Ouidah"

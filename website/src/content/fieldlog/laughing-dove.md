@@ -1,7 +1,8 @@
 ---
 name: "Laughing Dove"
 scientific: "Spilopelia senegalensis"
-localNames: []
+localNames:
+  - { lang: "igbo", name: "Nduru" }
 sightings:
   - date: 2026-05-01
     place: "Mile 2"
