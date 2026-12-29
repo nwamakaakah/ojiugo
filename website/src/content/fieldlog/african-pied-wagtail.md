@@ -22,5 +22,7 @@ sightings:
     place: "Lekki"
     state: "Lagos"
     note: "It was pecking at its reflection on my window"
-photos: []
+photos:
+  - { src: /images/fieldlog/african-pied-wagtail-2.jpg, alt: "an African pied wagtail in profile at a window, its black and white plumage showing", focus: "50% 50%" }
+  - { src: /images/fieldlog/african-pied-wagtail-3.jpg, alt: "an African pied wagtail facing the window, with its white throat and eyebrows showing", focus: "50% 50%" }
 ---

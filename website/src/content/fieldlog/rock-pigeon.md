@@ -9,5 +9,6 @@ sightings:
   - date: 2026-05-20
     place: "Lekki"
     state: "Lagos"
-photos: []
+photos:
+  - { src: /images/fieldlog/rock-pigeon-1.jpg, alt: "a black and white pigeon with bright red feet standing on bare ground beside paving stones", focus: "50% 50%" }
 ---

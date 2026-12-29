@@ -3,6 +3,11 @@ name: "Ethiopian Swallow"
 scientific: "Hirundo aethiopica"
 localNames: []
 sightings:
+  - date: 2026-05-27
+    time: "08:17"
+    place: "Lekki"
+    state: "Lagos"
+    note: "Observed the pair perched on a fence"
   - date: 2026-06-15
     time: "10:00"
     place: "Lekki"
@@ -29,6 +34,7 @@ sightings:
     state: "Lagos"
     note: "Opposite the village weaver colony, I believe is a barn swallow settlement. They can be seen flying sporadically over the grass. That is the most I have seen at once"
 photos:
-  - { src: /images/fieldlog/ethiopian-swallow-1.jpg, alt: "a swallow with an orange-buff face and pale breast perched on an electric wire against a grey sky", focus: "50% 36%" }
-  - { src: /images/fieldlog/ethiopian-swallow-2.jpg, alt: "a swallow with a pale throat and dark blue back perched on a cable in front of a green wall", focus: "50% 37%" }
+  - { src: /images/fieldlog/ethiopian-swallow-4.jpg, alt: "two swallows perched on an electric wire against a grey sky, one with an orange-buff face and pale breast", focus: "50% 50%" }
+  - { src: /images/fieldlog/ethiopian-swallow-5.jpg, alt: "a swallow with a pale throat and dark blue back perched on a cable in front of a green wall", focus: "50% 50%" }
+  - { src: /images/fieldlog/ethiopian-swallow-3.jpg, alt: "two swallows with long tail streamers perched on a wire fence against a cloudy sky", focus: "50% 50%" }
 ---
