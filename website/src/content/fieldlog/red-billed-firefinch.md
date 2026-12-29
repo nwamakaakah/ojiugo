@@ -12,10 +12,6 @@ sightings:
     time: "12:17"
     place: "Lugbe"
     state: "Abuja"
-  - date: 2026-07-15
-    time: "18:15"
-    place: "Lugbe"
-    state: "Abuja"
   - date: 2026-07-19
     time: "15:29"
     place: "Lugbe"
