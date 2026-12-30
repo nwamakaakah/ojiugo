@@ -78,9 +78,9 @@ const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
       <p class="sci">{d.scientific}</p>
       {d.localNames.length > 0 && (
         <ul class="local">
-          {d.localNames.map((n) => (
+          {d.localNames.map((n, i) => (
             <li>
-              <span class="lang">in {n.lang}, it’s</span>
+              <span class="lang">{i > 0 && d.localNames[i - 1].lang === n.lang ? 'or' : `in ${n.lang}, it’s`}</span>
               <span class="lname" lang={n.lang === 'igbo' ? 'ig' : n.lang === 'yoruba' ? 'yo' : n.lang === 'hausa' ? 'ha' : undefined}>{n.name}<svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5C20 1 34 7 52 4S84 2 99 5" /></svg></span>
               {(n.meaning || n.where) && <span class="t-body-sm lmeta">{[n.meaning && `“${n.meaning}”`, n.where && `said in ${n.where}`].filter(Boolean).join(' · ')}</span>}
             </li>

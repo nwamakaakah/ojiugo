@@ -1,7 +1,9 @@
 ---
 name: "Western Cattle-Egret"
 scientific: "Ardea ibis"
-localNames: []
+localNames:
+  - { lang: "igbo", name: "Chekeleke" }
+  - { lang: "igbo", name: "Ụgbala" }
 sightings:
   - date: 2026-05-20
     time: "06:27"
