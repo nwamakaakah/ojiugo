@@ -61,8 +61,9 @@ const sightingCount = entries.reduce((n, e) => n + e.data.sightings.length, 0);
                 <h2>{e.data.name}</h2>
                 <p class="t-body-md">{e.data.scientific}</p>
               </div>
-              <div class="meta-row t-ui">
-                <span>{e.data.timesSeen > 1 ? `seen ${e.data.timesSeen}× · last ` : ''}{shortDate(e.data.seen)}</span><img class="dot" src="/icons/dot.svg" alt="" /><span>{e.data.place}</span>
+              <div class="seen t-ui">
+                <span>{e.data.timesSeen > 1 ? `seen ${e.data.timesSeen}× · last ` : ''}{shortDate(e.data.seen)}</span>
+                <span>{e.data.place}</span>
               </div>
               <span class="btn t-button card-btn">read all about it</span>
             </div>
@@ -164,10 +165,11 @@ const sightingCount = entries.reduce((n, e) => n + e.data.sightings.length, 0);
   .card-link:hover .card-btn { background: var(--action-primary-hover); }
   .card :global(.card-img) { height: 192px; }
   .card :global(.card-img:not(:has(.crop-ph))) { height: auto; min-height: 192px; aspect-ratio: 358 / 192; }   /* 192 on phones and computers; taller on wide tablet cards */
-  .card-text { display: flex; flex-direction: column; gap: 24px; padding: 24px; }
+  .card-text { flex: 1; display: flex; flex-direction: column; gap: 24px; padding: 24px; }
   .names { display: flex; flex-direction: column; gap: 4px; }
   h2 { font-weight: 600; font-size: 16px; line-height: 26px; }
-  .card-btn { height: 40px; width: 100%; padding: 16px; }
+  .seen { display: flex; flex-direction: column; gap: 4px; }   /* the place sits on its own line, so long names read cleanly */
+  .card-btn { margin-top: auto; height: 40px; width: 100%; padding: 16px; }
   .empty { text-align: center; }
   /* a small aside under the birds */
   .kind { padding-bottom: 100px; scroll-margin-top: 50vh; }
