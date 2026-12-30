@@ -14,6 +14,8 @@ const entries = (await getCollection('fieldlog')).sort((a, b) => b.data.seen.val
 const placeName = (st: string) => ({ fct: 'abuja', 'federal capital territory': 'abuja' } as Record<string, string>)[st.trim().toLowerCase()] ?? st.trim().toLowerCase();
 const statesOf = (e: (typeof entries)[number]) => [...new Set(e.data.sightings.map((x) => placeName(x.state)))];
 const states = [...new Set(entries.flatMap(statesOf))].sort();
+// the count at the top; worked out from the bird files, so it keeps up by itself
+const sightingCount = entries.reduce((n, e) => n + e.data.sightings.length, 0);
 ---
 <Base title="my fieldlog" seoTitle="My fieldlog — birds I’ve met, with photos, songs & calls · ọjịugo" description="Birds I’ve met in the wild: photos, songs and calls, how to recognise each one, and where I saw it." crumbs={[{ name: 'fieldlog', path: '/fieldlog' }]}>
   <section class="section intro">
@@ -21,6 +23,7 @@ const states = [...new Set(entries.flatMap(statesOf))].sort();
       <p class="t-overline">My nigeria field log</p>
       <h1>birds i've met</h1>
       <p class="t-body-lg lede">a growing diary of the birds i've found around Nigeria — photos, calls, and a few notes from the field</p>
+      <p class="count t-body-md"><span><strong>{entries.length}</strong> species</span><img class="dot" src="/icons/dot.svg" alt="" /><span><strong>{sightingCount}</strong> {sightingCount === 1 ? 'sighting' : 'sightings'}</span></p>
     </div>
   </section>
 
@@ -128,6 +131,8 @@ const states = [...new Set(entries.flatMap(statesOf))].sort();
   .intro-text { display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
   h1 { font-weight: 600; font-size: clamp(40px, 5vw, 64px); line-height: 1.094; max-width: 615px; }
   .lede { max-width: 590px; }
+  .count { display: flex; align-items: center; justify-content: center; gap: 12px; }
+  .count strong { font-weight: 600; color: var(--text-default); }
   .list { padding-top: 100px; padding-bottom: 100px; }
   .list-inner { display: flex; flex-direction: column; gap: 64px; }
   .inputs { display: flex; gap: 16px; }
