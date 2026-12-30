@@ -52,8 +52,8 @@ sightings:
     placeDetail: "Umueze, Amawbia"
     state: "Anambra"
 photos:
-  - { src: /images/fieldlog/variable-sunbird-1.jpg, label: "Adult male", alt: "an adult male variable sunbird, glossy green head and yellow belly, perched on barbed wire in front of a grey roof", focus: "50% 54%" }
   - { src: /images/fieldlog/variable-sunbird-2.jpg, label: "Juvenile male", alt: "a young male variable sunbird perched on a bare branch against a blue sky", focus: "50% 50%" }
+  - { src: /images/fieldlog/variable-sunbird-1.jpg, label: "Adult male", alt: "an adult male variable sunbird, glossy green head and yellow belly, perched on barbed wire in front of a grey roof", focus: "50% 54%" }
   - { src: /images/fieldlog/variable-sunbird-3.jpg, label: "Female", alt: "a female variable sunbird, dull olive, among red hibiscus flowers", focus: "50% 62%" }
 sounds:
   - { label: "call", place: "Lekki", src: /audio/variable-sunbird-call.mp3, duration: "0:11" }

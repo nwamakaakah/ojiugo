@@ -10,6 +10,7 @@ sightings:
     state: "Anambra"
 photos:
   - { src: /images/fieldlog/eurasian-kestrel-full-1.jpg, alt: "a Eurasian kestrel with spotted brown wings, standing on the ridge of a metal roof against a grey sky", focus: "50% 61%" }
+  - { src: /images/fieldlog/eurasian-kestrel-full-2.jpg, alt: "the kestrel seen from behind on the same roof, its back rusty brown with dark spots", focus: "50% 100%" }
 summary: "A small falcon that hovers while it hunts — how to recognise the Eurasian Kestrel, and where it was seen in Nigeria."
 identify: "If a small falcon is hanging in one spot in the sky, wings beating, head perfectly still, you have found it. It can hold itself there, 10 to 20 metres up, while it searches the ground for anything that moves. Its wings are brown and spotted, and its tail ends in black, as if dipped in ink. The male has a blue-grey head and tail, while the female's tail is brown with black bars. It likes open country, but it does not mind living close to people."
 voice: "Mostly quiet, the way a hunter should be. When something alarms it, it gives a fast, high \"kee-kee-kee\"."

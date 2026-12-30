@@ -78,9 +78,9 @@ sightings:
     placeDetail: "Kwata, Awka"
     state: "Anambra"
 photos:
+  - { src: /images/fieldlog/woodland-kingfisher-3.jpg, alt: "two woodland kingfishers on a cable and a wall beside a house", focus: "50% 75%" }
   - { src: /images/fieldlog/woodland-kingfisher-1.jpg, label: "A pair", alt: "two woodland kingfishers perched on an electric wire against a grey sky", focus: "50% 79%" }
   - { src: /images/fieldlog/woodland-kingfisher-2.jpg, label: "Lone", alt: "a woodland kingfisher, bright blue with a red-and-black bill, perched on a cable in front of a metal roof", focus: "50% 57%" }
-  - { src: /images/fieldlog/woodland-kingfisher-3.jpg, alt: "two woodland kingfishers on a cable and a wall beside a house", focus: "50% 75%" }
 sounds: []
 summary: "A bright blue kingfisher that lives away from water — the woodland kingfisher (nkenu in Igbo), and where to see it in Nigeria."
 identify: "Their colour will give them away very easily: a brilliant blue back, wings and tail, with intentional dark patches on the shoulders. The feathers lighten into the colour of spent ash the further to the front it runs. Their bill is long and pronounced, bright orange-red on top and black below. The female and the male look alike, and I have not yet been able to tell them apart."

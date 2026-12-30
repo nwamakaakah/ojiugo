@@ -34,8 +34,8 @@ sightings:
     state: "Lagos"
     note: "Opposite the village weaver colony, I believe is a barn swallow settlement. They can be seen flying sporadically over the grass. That is the most I have seen at once"
 photos:
-  - { src: /images/fieldlog/ethiopian-swallow-full-1.jpg, alt: "three swallows perched on an electric wire against a grey sky, the middle one with an orange-buff face and pale breast", focus: "50% 100%" }
   - { src: /images/fieldlog/ethiopian-swallow-full-2.jpg, alt: "a swallow with a pale throat and dark blue back perched on a cable in front of a green wall", focus: "50% 50%" }
+  - { src: /images/fieldlog/ethiopian-swallow-full-1.jpg, alt: "three swallows perched on an electric wire against a grey sky, the middle one with an orange-buff face and pale breast", focus: "50% 100%" }
   - { src: /images/fieldlog/ethiopian-swallow-full-3.jpg, alt: "two swallows with long tail streamers perched on a wire fence against a cloudy sky", focus: "50% 86%" }
 summary: "A blue-black swallow with a red-brown forehead and a broken breast band — how to recognise the Ethiopian Swallow, and where it was seen in Nigeria."
 identify: "A small, glossy bird that seems to be made of blue-black silk. It is pale underneath, with a touch of red-brown on the forehead, like a thumbprint. Across its breast there is a dark band that never quite meets in the middle, and that gap is the thing to look for. The barn swallow looks very much like it, but its throat is red and its band is complete. In flight they are quick and restless, cutting across the sky one way and then changing their minds. On a wire, they finally sit still long enough for you to look."

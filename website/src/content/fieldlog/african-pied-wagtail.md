@@ -23,8 +23,8 @@ sightings:
     state: "Lagos"
     note: "It was pecking at its reflection on my window"
 photos:
-  - { src: /images/fieldlog/african-pied-wagtail-full-1.jpg, alt: "an African pied wagtail in profile at a window, its black and white plumage showing", focus: "50% 100%", focusCard: "50% 96%" }
   - { src: /images/fieldlog/african-pied-wagtail-full-2.jpg, alt: "an African pied wagtail facing the window, with its white throat and eyebrows showing", focus: "50% 100%" }
+  - { src: /images/fieldlog/african-pied-wagtail-full-1.jpg, alt: "an African pied wagtail in profile at a window, its black and white plumage showing", focus: "50% 100%", focusCard: "50% 96%" }
   - { src: /images/fieldlog/african-pied-wagtail-full-3.jpg, alt: "an African pied wagtail standing on a ledge outside the window, its tail raised", focus: "50% 90%" }
 summary: "A neat black and white bird of riversides, towns and villages — how to recognise the African Pied Wagtail, and where it was seen in Nigeria."
 identify: "A neat little bird in black and white, as if it dressed up before leaving the house. It is black above and white below, with a white eyebrow and a white patch on the wing, and a long tail that bobs up and down as it walks. The young ones are greyer, like the same outfit after many washes. It loves the edges of rivers and wet grass, but in some places it has made itself at home in towns and villages, walking around as though it pays rent."

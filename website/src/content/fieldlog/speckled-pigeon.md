@@ -32,8 +32,8 @@ sightings:
     placeDetail: "Umueze, Amawbia"
     state: "Anambra"
 photos:
+  - { src: /images/fieldlog/speckled-pigeon-full-2.jpg, alt: "a speckled pigeon walking on sandy ground, its red eye patch showing", focus: "50% 82%", focusCard: "50% 83%" }
   - { src: /images/fieldlog/speckled-pigeon-full-1.jpg, alt: "a speckled pigeon with red skin around its eye and white-spotted brown wings, walking up a paved slope", focus: "50% 61%" }
-  - { src: /images/fieldlog/speckled-pigeon-full-2.jpg, alt: "a speckled pigeon walking on sandy ground, its red eye patch showing", focus: "50% 82%" }
   - { src: /images/fieldlog/speckled-pigeon-full-3.jpg, alt: "a row of speckled pigeons lined up along the edge of a dark tiled roof", focus: "50% 100%" }
 summary: "A pigeon with white-spotted wings and a red patch around the eye — how to recognise the speckled pigeon, and where it was seen in Nigeria."
 identify: "A pigeon that took its time getting dressed. Its body is a soft blue-grey, and its wings are a reddish brown, scattered with white spots like grains of rice spilled on a clay floor. Around each eye there is a patch of bare red skin, almost like a mask. The rock pigeon has neither the spots nor the mask, so once you have seen them both, you will not mix them up again. The young ones are browner, and still waiting for their red. It lives in open country, often near people and their farms."

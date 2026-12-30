@@ -15,8 +15,8 @@ sightings:
     place: "Lekki"
     state: "Lagos"
 photos:
+  - { src: /images/fieldlog/rock-pigeon-full-3.jpg, alt: "an all-white pigeon with a pink bill and red feet, walking on mossy paving stones", focus: "50% 48%", focusCard: "50% 43%" }
   - { src: /images/fieldlog/rock-pigeon-full-1.jpg, alt: "a black and white pigeon with bright red feet standing on bare ground beside paving stones", focus: "50% 73%", focusCard: "50% 70%" }
-  - { src: /images/fieldlog/rock-pigeon-full-3.jpg, alt: "an all-white pigeon with a pink bill and red feet, walking on mossy paving stones", focus: "50% 48%" }
 summary: "The familiar town pigeon — how to recognise the rock pigeon, and where it was seen in Nigeria."
 identify: "You already know this one. It is the pigeon of rooftops, markets and town squares, so familiar that we forget to look at it. So look again. The classic one is grey, with two black bars on each wing and a neck that shines green and purple when it turns in the light. In towns they come in many colours and patterns, some white, some dark, some spotted, as if no two of them could agree on what a pigeon should be."
 voice: "A soft coo that shakes a little, like someone humming to themselves. When something alarms it, it grunts."
