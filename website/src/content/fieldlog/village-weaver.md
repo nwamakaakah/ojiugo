@@ -46,10 +46,10 @@ photos:
 sounds:
   - { label: "call", place: "Lekki", src: /audio/village-weaver-call.mp3, duration: "0:07" }
 summary: "A yellow and black bird that weaves hanging nests — how to recognise the village weaver, and where it was seen in Nigeria."
-identify: "The breeding male is yellow and black, with a black head edged in chestnut and dark red eyes. The female is olive above and pale yellow below. The black-headed weaver has a yellow collar and a plain greenish back. It lives in many open places, including around homes, and hangs its woven nests from branches, often many in one tree."
-voice: "Harsh buzzes and chattering."
-help: "If a tree is full of weaver nests, leave it standing and don't pull the nests down. One tree can hold up to a hundred or more."
-threats: "Nothing serious is known to threaten it right now, though some are caught and sold as cage birds. It also eats grain, so some farmers see it as a pest."
-trend: "It is common and listed as Least Concern, and its numbers are thought to be steady."
+identify: "Before you notice the bird, you will notice the tree. It hangs with woven nests, sometimes a whole neighbourhood of them, swinging from the ends of the branches like fruit. The builder is the male, bright yellow and black in the breeding season, with a black head edged in chestnut and dark red eyes. The female is softer, olive above and pale yellow below. The black-headed weaver looks similar, but it has a yellow collar and a plain greenish back. They live in many open places, including right beside our homes, and they are never quiet about it."
+voice: "Harsh buzzes and chattering, all of them at once, like a market on its busiest day."
+help: "If a tree is full of weaver nests, leave it standing, and don't pull the nests down. One tree can hold a hundred or more, and every one was woven by hand, or rather by beak, one strip of green at a time."
+threats: "Nothing serious is known to threaten it right now. It does love grain, so some farmers see it as a pest, and some are caught and sold as cage birds."
+trend: "Still building. It is common and listed as Least Concern, and its numbers are thought to be steady."
 trendLink: "https://datazone.birdlife.org/species/factsheet/village-weaver-ploceus-cucullatus"
 ---

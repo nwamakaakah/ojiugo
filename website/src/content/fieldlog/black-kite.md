@@ -13,10 +13,10 @@ sightings:
     state: "Anambra"
 photos: []
 summary: "A large brown bird of prey with a forked tail — how to recognise the black kite, and where it was seen in Nigeria."
-identify: "A large, dark brown bird of prey that glides and circles with little effort. Look for the shallow fork in its tail. The African form has a yellow bill, while visitors from Europe have a black one."
-voice: "A shrill whistle followed by a fast, whinnying call."
-help: "Be careful with poison, and never leave out poisoned meat. It eats dead animals and scraps, so it can be poisoned by what it finds."
-threats: "Poisoned food, pesticides and polluted water. It can also be electrocuted on power lines, because it likes to perch on them."
-trend: "It is listed as Least Concern and may be the most common bird of prey in the world. Its numbers are thought to be steady overall, though falling in some places."
+identify: "Look up. If a large, dark brown bird is turning slow circles in the sky and hardly moving its wings, it is probably this one. It rides the warm air as if it has nowhere else to be. The tail is what to look for, because it has a shallow fork in it, and the kite twists it from side to side to steer. The ones that belong to Africa have a yellow bill, while visitors from Europe carry a black one."
+voice: "A shrill whistle that breaks into a fast, shaky whinny, almost like a tiny horse calling from the sky."
+help: "Be careful with poison, and never leave poisoned meat outside. The kite helps to clean up after us, eating scraps and animals that have already died, so whatever killed them can kill it too."
+threats: "Poisoned food, pesticides and dirty water all reach it in the end. Power lines are a danger as well. It loves a high perch, and it cannot know that this one can electrocute it."
+trend: "It is listed as Least Concern, and it may be the most common bird of prey in the world. Its numbers are thought to be steady overall, though they are falling in some places."
 trendLink: "https://datazone.birdlife.org/species/factsheet/black-kite-milvus-migrans"
 ---

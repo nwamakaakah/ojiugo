@@ -12,10 +12,10 @@ photos:
   - { src: /images/fieldlog/yellow-billed-shrike-full-2.jpg, alt: "the shrike in flight over the roof, wings open and showing orange-brown patches", focus: "50% 71%" }
   - { src: /images/fieldlog/yellow-billed-shrike-full-3.jpg, alt: "the shrike perched on the same spike, its long tail hanging down", focus: "50% 56%" }
 summary: "A streaky brown, long-tailed bird that lives in groups — how to recognise the yellow-billed shrike, and where it was seen in Nigeria."
-identify: "A streaky brown bird with a long tail and a bright yellow bill. It lives in groups that often line up along wires. It lives in places with trees."
-voice: "Noisy, with harsh \"swee-swee\" and \"dreee-too\" calls."
-help: "Keep trees and bushes to nest in, and go easy on insect spray. It watches from a high perch and drops down on insects."
-threats: "Nothing serious is known to threaten it right now, though some are caught and sold as cage birds."
-trend: "It is listed as Least Concern. Its numbers are rising in some places and falling in others, so the overall picture isn't clear."
+identify: "They are rarely alone. Look along a wire or a branch, and you may find a whole family of them sitting in a line, long tails hanging down, as if they are waiting for something to begin. Each one is brown and streaked, the colour of bark and dry grass, and the bill is a bright, clean yellow, easy to pick out even from below. They live wherever there are trees, and they stay close to one another."
+voice: "Noisy, with harsh \"swee-swee\" and \"dreee-too\" calls. When one of them has something to say, the others agree loudly."
+help: "Keep trees and bushes for it to nest in, and go easy on insect spray, because insects are what it hunts. It does it by waiting. It watches from a high perch, sees something move, and drops down on it."
+threats: "Nothing serious is known to threaten it right now, though some are caught and sold as cage birds. A bird that lives this closely with its family should not be taken from it."
+trend: "The line on the wire is getting longer in some places and shorter in others, so nobody can say clearly how it is doing as a whole. It is listed as Least Concern."
 trendLink: "https://datazone.birdlife.org/species/factsheet/yellow-billed-shrike-lanius-corvinus"
 ---

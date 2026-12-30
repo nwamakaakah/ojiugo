@@ -38,9 +38,9 @@ photos:
   - { src: /images/fieldlog/ethiopian-swallow-full-2.jpg, alt: "a swallow with a pale throat and dark blue back perched on a cable in front of a green wall", focus: "50% 50%" }
   - { src: /images/fieldlog/ethiopian-swallow-full-3.jpg, alt: "two swallows with long tail streamers perched on a wire fence against a cloudy sky", focus: "50% 86%" }
 summary: "A blue-black swallow with a red-brown forehead and a broken breast band — how to recognise the Ethiopian Swallow, and where it was seen in Nigeria."
-identify: "A glossy blue-black swallow, pale below, with red-brown only on the forehead. The dark band on its breast is broken in the middle. The barn swallow has a red throat and a full band."
-help: "Go easy on insect spray outdoors, because it lives on insects it catches in the air. It also nests on buildings, so if you find a nest, leave it be."
-threats: "Nothing serious is known to threaten it right now."
-trend: "It is doing well. It is common and listed as Least Concern, and its numbers are thought to be growing, probably because buildings give it more places to nest."
+identify: "A small, glossy bird that seems to be made of blue-black silk. It is pale underneath, with a touch of red-brown on the forehead, like a thumbprint. Across its breast there is a dark band that never quite meets in the middle, and that gap is the thing to look for. The barn swallow looks very much like it, but its throat is red and its band is complete. In flight they are quick and restless, cutting across the sky one way and then changing their minds. On a wire, they finally sit still long enough for you to look."
+help: "Go easy on insect spray outdoors, because it lives on the insects it catches in the air. It also builds its nest on our buildings, so if you find one under your roof, let it be. It chose your house out of all the others."
+threats: "Nothing serious is known to threaten it right now. It has learnt to live beside us, and our walls and bridges have become its cliffs."
+trend: "It is doing well. It is common and listed as Least Concern, and its numbers are thought to be growing, probably because every new building is one more place to nest."
 trendLink: "https://datazone.birdlife.org/species/factsheet/ethiopian-swallow-hirundo-aethiopica"
 ---

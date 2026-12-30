@@ -15,10 +15,10 @@ sightings:
 photos:
   - { src: /images/fieldlog/western-cattle-egret-full-1.jpg, alt: "three cattle egrets perched on a double street light under a cloudy sky", focus: "50% 77%" }
 summary: "A small white heron that follows cattle — how to recognise the western cattle-egret, and where it was seen in Nigeria."
-identify: "A small, stocky white heron with a short neck and a yellow bill. Breeding birds have orange-buff feathers on the head, breast and back. Unlike other egrets, it is usually in dry, grassy fields, often beside cattle."
-voice: "Mostly silent. At its nesting colony it gives a quiet, throaty \"rick-rack\"."
-help: "Go easy on pesticides on farms and in grass, because it eats the insects there and can be poisoned. If egrets nest in a tree near you, let the colony be."
-threats: "Pesticides and the loss of wetlands. People sometimes drive away colonies that nest in towns, and it has been hunted and sold in traditional medicine markets in Nigeria."
-trend: "It is listed as Least Concern, and its numbers are thought to be steady overall."
+identify: "Where there are cows, look for a small patch of white beside them. This is a stocky little heron with a short neck and a yellow bill, clean and bright against all that brown and green. In the breeding season it takes on a warm orange-buff on its head, breast and back, as if it stood too close to the sunset. Other egrets keep to the water, but this one prefers dry, grassy fields, walking beside the cattle and catching the insects that their feet disturb."
+voice: "Mostly silent. It saves its voice for the place where they nest together, and even there it is only a quiet, throaty \"rick-rack\"."
+help: "Go easy on pesticides on farms and in grass, because it eats the insects there and can be poisoned by them. If egrets nest together in a tree near you, let the whole colony be. A tree full of white birds is a lovely thing to live beside."
+threats: "Pesticides and the loss of wetlands both hurt it. People sometimes drive away the ones that nest in towns, and it has been hunted and sold in traditional medicine markets in Nigeria."
+trend: "Wherever the cattle go, it still follows. It is listed as Least Concern, and its numbers are thought to be steady overall."
 trendLink: "https://datazone.birdlife.org/species/factsheet/cattle-egret-bubulcus-ibis"
 ---

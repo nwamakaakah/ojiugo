@@ -21,10 +21,10 @@ sightings:
     state: "Abuja"
 photos: []
 summary: "A plain sparrow with a grey head and chestnut wings — how to recognise the northern gray-headed sparrow, and where it was seen in Nigeria."
-identify: "A plain sparrow with a pale grey head, a white moustache stripe and chestnut wings with a small white patch. Males and females look alike. It lives in open woodland and around people."
-voice: "Cheeps and chirps, with a churring alarm call."
-help: "Leave some grass to seed. It eats mostly seeds and grain, but it feeds insects to its young, so go easy on insect spray too."
-threats: "Nothing serious is known to threaten it right now, though some are caught and sold as cage birds."
-trend: "It is common and listed as Least Concern, and its numbers are thought to be steady."
+identify: "The kind of bird you have probably seen a hundred times without ever being introduced. Its head is a soft, pale grey, with a white line below it like a thin moustache, and its wings are a warm chestnut with a small patch of white. There are no loud colours here, only quiet ones that sit well together. The male and the female look alike. It lives in open woodland and around people, close enough to become part of the compound."
+voice: "Cheeps and chirps, the everyday sound of a morning. When something worries it, the chirps turn into a churr."
+help: "Leave some grass to go to seed. It eats mostly seeds and grain, but it feeds insects to its young, so go easy on insect spray too. A little of what we sweep away is enough for a sparrow."
+threats: "Nothing serious is known to threaten it right now. It has settled well into life beside people, though some are caught and sold as cage birds."
+trend: "Quietly well. It is common and listed as Least Concern, and its numbers are thought to be steady."
 trendLink: "https://datazone.birdlife.org/species/factsheet/northern-grey-headed-sparrow-passer-griseus"
 ---

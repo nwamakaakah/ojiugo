@@ -19,10 +19,10 @@ sightings:
     note: "I have seen them almost everyday I go out"
 photos: []
 summary: "A small black swift with a white rump and a square tail — how to recognise the little swift, and where it was seen in Nigeria."
-identify: "A small black bird with a white throat, a short, square tail and a white rump that wraps onto its sides. The white-rumped swift is slimmer, with a forked tail. Swallows rest on wires, but swifts don't. It spends most of its life in the air, and is often seen over towns."
-voice: "A high twittering."
-help: "Go easy on insect spray outdoors. It lives on insects that it catches in the air."
-threats: "No big threat is known across its range. In Turkey, it lost ground where dams were built."
-trend: "It is listed as Least Concern. Nobody is sure if its numbers are rising or falling worldwide."
+identify: "A small black bird that seems to belong more to the sky than to the ground. It has a white throat, a short, square tail and a band of white above the tail that wraps around onto its sides, and that flash of white is what you will catch as it turns. The white-rumped swift is slimmer, with a forked tail. You may take it for a swallow, but a swallow will come down and rest on a wire, and a swift won't. It spends most of its life in the air, often above our towns, busy over our heads while we are busy below."
+voice: "A high twittering that falls from the sky, often from many of them at once."
+help: "Go easy on insect spray outdoors. Every meal it has is an insect caught in the air, so what we spray below decides how much there is to eat above."
+threats: "No big threat is known across its range. In Turkey, it lost ground where dams were built, a reminder that even a bird of the sky needs the land to stay as it is."
+trend: "It is listed as Least Concern. Nobody is sure if its numbers are rising or falling worldwide. They are hard to count when they never keep still."
 trendLink: "https://datazone.birdlife.org/species/factsheet/little-swift-apus-affinis"
 ---

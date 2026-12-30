@@ -27,10 +27,10 @@ sightings:
     note: "There were many of them foraging through the grass for food"
 photos: []
 summary: "An olive-grey garden bird with a yellow-orange bill — how to recognise the African Thrush, and where it was seen in Nigeria."
-identify: "A plain olive-grey bird with a yellow-orange bill. Up close, look for brown streaks on the throat, a pale orange wash along the sides and a white belly. It lives in wooded places, farmland, parks and gardens, and feeds mostly on the ground."
-voice: "Its song is a long, clear warble made of different phrases in no fixed order. It also gives a high squeal in flight."
-help: "Keep a fruit tree, like a pawpaw or a fig, and leave some fallen leaves under it. It eats mostly fruit, and flicks through leaves on the ground to find insects and snails."
-threats: "Nothing serious is known to threaten it right now, though some are caught and sold as cage birds."
-trend: "It is listed as Least Concern. Nobody is sure if its numbers are rising or falling."
+identify: "At first glance it is a plain bird, olive-grey and easy to pass by. Its bill gives it away, a warm yellow-orange, like a small flame in all that quiet colour. If it lets you come closer, you will find more: brown streaks running down its throat, a soft wash of orange along its sides, and a white belly. It spends much of its time on the ground, in wooded places, farmland, parks and gardens, turning over leaves as if it dropped something there."
+voice: "The song is where it stops being plain. It is a long, clear warble that wanders from one phrase to another in no fixed order, as if it is making the song up as it goes. In flight it lets out a high squeal."
+help: "Keep a fruit tree, like a pawpaw or a fig, and don't be in a hurry to sweep up every fallen leaf under it. It eats mostly fruit, and the leaves hide the insects and snails it loves to dig for. A slightly untidy corner is a good table for a thrush."
+threats: "Nothing serious is known to threaten it right now. Some are caught and sold as cage birds, but that song sounds better coming from a tree."
+trend: "It is listed as Least Concern. Nobody is sure if its numbers are rising or falling, so every one that is noticed and written down helps."
 trendLink: "https://datazone.birdlife.org/species/factsheet/african-thrush-turdus-pelios"
 ---

@@ -36,9 +36,9 @@ photos:
   - { src: /images/fieldlog/northern-red-bishop-full-1.jpg, alt: "an adult male northern red bishop, bright orange-red and black, at the top of a feathery-leaved tree", focus: "50% 39%" }
   - { src: /images/fieldlog/northern-red-bishop-full-2.jpg, alt: "the red bishop on the same treetop against a cloudy sky", focus: "50% 56%" }
 summary: "An orange-red and black bird of tall grass — how to recognise the northern red bishop, and where it was seen in Nigeria."
-identify: "In breeding season the male is bright orange-red with a black forehead, crown and belly, and brown wings. The rest of the year he is streaky brown like the female. The black-winged bishop has a red crown and black wings. It lives in tall grass and farmland near water."
-help: "Leave some tall grass standing, especially near water. It feeds on grass seeds and builds its nest in tall plants."
-threats: "Nothing serious is known to threaten it right now, though some are caught and sold as cage birds."
-trend: "It is common and listed as Least Concern, and its numbers are thought to be steady."
+identify: "In the breeding season, the male looks like a small ember that landed in the grass and refused to go out. He is a bright orange-red, with a black forehead, crown and belly, as if the fire had burnt him in places, and his wings are brown. When the season ends, the fire goes out, and he turns as streaky and brown as the female until the next one. The black-winged bishop is close to him, but its crown is red and its wings are black. Look for them in tall grass and on farmland near water."
+help: "Leave some tall grass standing, especially near water. It feeds on the seeds and builds its nest among tall stems, so a field that looks forgotten may be the busiest place around."
+threats: "Nothing serious is known to threaten it right now. Some are caught and sold as cage birds, so please leave the fire in the field."
+trend: "The fire is still burning. It is common and listed as Least Concern, and its numbers are thought to be steady."
 trendLink: "https://datazone.birdlife.org/species/factsheet/northern-red-bishop-euplectes-franciscanus"
 ---
