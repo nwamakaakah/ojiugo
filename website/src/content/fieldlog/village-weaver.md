@@ -43,6 +43,7 @@ sightings:
 photos:
   - { src: /images/fieldlog/village-weaver-full-2.jpg, alt: "a black-headed yellow village weaver perched among woven nests hanging in a leafy tree", focus: "50% 31%" }
   - { src: /images/fieldlog/village-weaver-full-1.jpg, alt: "two village weavers on stony ground, a yellow-green one facing a black-headed male with yellow and black wings", focus: "50% 73%", focusCard: "50% 64%" }
+  - { src: /images/fieldlog/village-weaver-full-3.jpg, alt: "a male village weaver leaning head-down out of a woven nest, with more nests around it", focus: "50% 40%" }
 sounds:
   - { label: "call", place: "Lekki", src: /audio/village-weaver-call.mp3, duration: "0:07" }
 summary: "A yellow and black bird that weaves hanging nests — how to recognise the village weaver, and where it was seen in Nigeria."
