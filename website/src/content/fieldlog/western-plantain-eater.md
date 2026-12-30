@@ -33,8 +33,9 @@ sightings:
     state: "Anambra"
     note: "I heard them"
 photos:
+  - { src: /images/fieldlog/western-plantain-eater-full-2.jpg, alt: "a western plantain-eater looking down from the branches of a fig tree, its streaked belly showing", focus: "50% 20%", focusCard: "50% 25%" }
   - { src: /images/fieldlog/western-plantain-eater-full-1.jpg, alt: "three western plantain-eaters with shaggy crests and yellow bills, spread along a roof ridge", focus: "50% 90%" }
-  - { src: /images/fieldlog/western-plantain-eater-full-2.jpg, alt: "a western plantain-eater looking down from the branches of a fig tree, its streaked belly showing", focus: "50% 20%" }
+  - { src: /images/fieldlog/western-plantain-eater-full-3.jpg, alt: "a pair of western plantain-eaters side by side on the peak of a roof, against a grey sky", focus: "50% 100%" }
 summary: "A big grey bird with a shaggy crest and a loud \"cow-cow-cow\" call — how to recognise the western plantain-eater, and where it was seen in Nigeria."
 identify: "A big grey bird with untidy hair. Its crest is shaggy and always looks as if it has just woken up, and its bill is thick and yellow, like something ripe. It has a long tail and a pale belly marked with dark streaks. When it flies, look for the bar of white that opens on its wings and closes again when it lands. It lives in open woodland, moving about the treetops where the fruit is. Listen for it first, then look up."
 voice: "A loud \"cow-cow-cow\" that carries a long way, and sounds very much like somebody laughing at you from the top of a tree."
