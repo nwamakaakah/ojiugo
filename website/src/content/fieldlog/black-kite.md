@@ -16,6 +16,12 @@ sightings:
     time: "12:10"
     place: "Awka"
     state: "Anambra"
+  - date: 2026-12-30
+    time: "10:02"
+    place: "Amawbia"
+    placeDetail: "Umueze, Amawbia"
+    state: "Anambra"
+    note: "The kites were two"
 photos:
   - { src: /images/fieldlog/black-kite-full-1.jpg, alt: "a black kite with a yellow bill, perched on the very top of a leafy tree against a blue sky", focus: "50% 65%" }
   - { src: /images/fieldlog/black-kite-full-2.jpg, alt: "a black kite in flight against a cloudy sky, its forked tail showing", focus: "50% 78%" }
