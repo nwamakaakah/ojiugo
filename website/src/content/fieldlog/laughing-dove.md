@@ -8,6 +8,10 @@ sightings:
     time: "07:34"
     place: "Mile 2"
     state: "Lagos"
+  - date: 2026-05-09
+    time: "14:11"
+    place: "Lekki"
+    state: "Lagos"
   - date: 2026-07-10
     time: "06:59"
     place: "Lekki"
@@ -17,6 +21,7 @@ sightings:
     place: "Lugbe"
     state: "Abuja"
 photos:
+  - { src: /images/fieldlog/laughing-dove-full-2.jpg, alt: "a laughing dove on a black metal fence in full sun, with a speckled neck, rusty back and blue-grey wing", focus: "50% 43%" }
   - { src: /images/fieldlog/laughing-dove-full-1.jpg, alt: "a laughing dove walking on sand in low sunlight, with a speckled patch on its neck and bright pink legs", focus: "50% 78%" }
 summary: "A slim, pinkish-brown dove with a chuckling call — how to recognise the laughing dove, and where it was seen in Nigeria."
 identify: "A slim, gentle-looking dove, the soft pinkish brown of dry earth in the evening, with a long tail. On its neck there is a small patch of rusty and grey checks, like a scrap of fabric it decided to wear. That patch is how you will know it, because the red-eyed dove has a solid black bar there instead. They are often in pairs, walking about on the ground and picking up seeds, in dry scrub, on farmland and around people's homes."
