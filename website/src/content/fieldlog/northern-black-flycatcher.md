@@ -8,6 +8,7 @@ sightings:
     place: "Millenium & Lobito Creek Parks"
     state: "Abuja"
 photos:
+  - { src: /images/fieldlog/northern-black-flycatcher-full-3.jpg, alt: "a northern black-flycatcher seen from behind on a thick branch, its long tail fanned slightly over the bark, with green trees beyond", focus: "50% 87%", focusCard: "50% 80%" }
   - { src: /images/fieldlog/northern-black-flycatcher-full-1.jpg, alt: "a slate-black northern black-flycatcher with a thin bill and long tail, perched among feathery green leaves", focus: "50% 100%" }
   - { src: /images/fieldlog/northern-black-flycatcher-full-2.jpg, alt: "a northern black-flycatcher seen from behind on a thick branch, its long, straight tail hanging down", focus: "50% 29%" }
 summary: "A slate-black bird with a long tail and no fork in it — how to recognise the Northern Black-Flycatcher, and where it was seen in Nigeria."
