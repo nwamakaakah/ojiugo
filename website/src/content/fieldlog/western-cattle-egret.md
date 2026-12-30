@@ -4,6 +4,10 @@ scientific: "Ardea ibis"
 localNames:
   - { lang: "igbo", name: "Chekeleke" }
   - { lang: "igbo", name: "Ụgbala" }
+lore:
+  intro: "We used to sing to a flock when they're flying together:"
+  words: "Chekeleke nyem mbọ ọcha ka ị welu oji"
+  english: "Chekeleke, give me white fingernails, and you take the black ones"
 sightings:
   - date: 2026-05-20
     time: "06:27"

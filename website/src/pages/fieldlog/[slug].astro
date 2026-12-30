@@ -87,6 +87,15 @@ const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
           ))}
         </ul>
       )}
+      {d.lore && (
+        <div class="lore">
+          {d.lore.intro && <p>{d.lore.intro}</p>}
+          <blockquote>
+            <p class="words" lang={d.lore.lang}>{d.lore.words}</p>
+            {d.lore.english && <p class="english">“{d.lore.english}”</p>}
+          </blockquote>
+        </div>
+      )}
     </div>
   </section>
 
@@ -287,6 +296,11 @@ const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
   .lname svg { position: absolute; left: -2px; bottom: 0; width: calc(100% + 4px); height: 6px; overflow: visible; }
   .lname path { fill: none; stroke: #8a5f3c; stroke-width: 2; stroke-linecap: round; vector-effect: non-scaling-stroke; }
   .lmeta { color: var(--text-light); }
+  .lore { margin-top: 16px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 25px; }
+  .lore p { margin: 0; }
+  .lore blockquote { margin: 0; padding-left: 14px; border-left: 2px solid #8a5f3c; }
+  .lore .words { font-style: italic; font-weight: 500; font-size: 17px; line-height: 26px; color: var(--text-subtle); }
+  .lore .english { color: var(--text-light); }
   .seen { display: flex; flex-direction: column; gap: 16px; }
   .count { color: var(--text-light); margin-top: -8px; }
   .year { position: relative; display: flex; flex-direction: column; gap: 6px; }

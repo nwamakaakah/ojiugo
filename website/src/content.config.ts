@@ -35,6 +35,8 @@ const fieldlog = defineCollection({
       meaning: z.string().optional(),   // what the name means, if it says something
       where: z.string().optional(),     // where it's said, e.g. "Awka", "Nsukka" — names change town to town
     })).default([]),
+    // something people sing or say about it, with the words in their own language and in English
+    lore: z.object({ intro: z.string().optional(), lang: z.string().default('ig'), words: z.string(), english: z.string().optional() }).optional(),
     // every time I've seen it — newest or oldest first, the page sorts them
     sightings: z.array(z.object({
       date: z.coerce.date(),
