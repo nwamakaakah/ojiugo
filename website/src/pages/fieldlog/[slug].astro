@@ -34,7 +34,7 @@ const ld = {
   headline: `${d.name} (${d.scientific})`,
   description: d.summary,
   author: { '@type': 'Person', name: 'Nwamaka Akah' },
-  datePublished: d.seen.toISOString().slice(0, 10),
+  datePublished: d.seen.toISOString().slice(0, d.seenMonthOnly ? 7 : 10),
   about: { '@type': 'Taxon', name: d.scientific, alternateName: [d.name, ...d.localNames.map((n) => n.name)], taxonRank: 'species', ...(d.family ? { parentTaxon: { '@type': 'Taxon', name: d.family } } : {}) },
   ...(real[0] ? { image: new URL(real[0].src, Astro.site ?? 'https://ojiugo.club').href } : {}),
 };
@@ -147,7 +147,7 @@ const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
 
       <div class="seen">
         <h2>times I’ve seen it</h2>
-        <p class="t-body-sm count">{d.timesSeen === 1 ? 'seen once so far' : `seen ${d.timesSeen} times`} · first seen {longDate(d.firstSeen)}</p>
+        <p class="t-body-sm count">{d.timesSeen === 1 ? 'seen once so far' : `seen ${d.timesSeen} times`} · first seen {longDate(d.firstSeen, d.firstMonthOnly)}</p>
         {years.map((y) => (
           <div class="year">
             {years.length > 1 && <p class="t-label">{y}</p>}
@@ -157,9 +157,9 @@ const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
                   {seen.filter((s) => s.date.getUTCFullYear() === y && s.date.getUTCMonth() === k).map((s) => (
                     <>
                       <button type="button" class:list={['mark', { noted: s.note }]} data-mark aria-expanded="false" aria-controls={`sighting-${s.i}`}
-                        aria-label={[longDate(s.date), s.time, s.placeDetail || s.place, s.note && 'with a note'].filter(Boolean).join(', ')}><span></span></button>
+                        aria-label={[longDate(s.date, s.monthOnly), s.time, s.placeDetail || s.place, s.note && 'with a note'].filter(Boolean).join(', ')}><span></span></button>
                       <div class="bubble" id={`sighting-${s.i}`} hidden>
-                        <p><span class="t-label">{longDate(s.date)}</span><span class="t-body-sm"> · {[s.placeDetail || s.place, s.state].filter(Boolean).join(', ')}{s.time && ` · ${s.time}`}</span></p>
+                        <p><span class="t-label">{longDate(s.date, s.monthOnly)}</span><span class="t-body-sm"> · {[s.placeDetail || s.place, s.state].filter(Boolean).join(', ')}{s.time && ` · ${s.time}`}</span></p>
                         {s.note && <p class="t-body-md">{s.note}</p>}
                       </div>
                     </>

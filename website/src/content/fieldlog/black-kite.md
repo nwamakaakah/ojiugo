@@ -19,6 +19,7 @@ sightings:
 photos:
   - { src: /images/fieldlog/black-kite-full-1.jpg, alt: "a black kite with a yellow bill, perched on the very top of a leafy tree against a blue sky", focus: "50% 65%" }
   - { src: /images/fieldlog/black-kite-full-2.jpg, alt: "a black kite in flight against a cloudy sky, its forked tail showing", focus: "50% 78%" }
+  - { src: /images/fieldlog/black-kite-full-3.jpg, alt: "two black kites gliding across a pale grey sky, one showing its forked tail and spread wingtips", focus: "0% 100%" }
 summary: "A large brown bird of prey with a forked tail — how to recognise the black kite, and where it was seen in Nigeria."
 identify: "Look up. If a large, dark brown bird is turning slow circles in the sky and hardly moving its wings, it is probably this one. It rides the warm air as if it has nowhere else to be. The tail is what to look for, because it has a shallow fork in it, and the kite twists it from side to side to steer. The ones that belong to Africa have a yellow bill, while visitors from Europe carry a black one."
 voice: "A shrill whistle that breaks into a fast, shaky whinny, almost like a tiny horse calling from the sky."

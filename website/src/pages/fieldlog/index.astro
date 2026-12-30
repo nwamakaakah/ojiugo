@@ -62,7 +62,7 @@ const sightingCount = entries.reduce((n, e) => n + e.data.sightings.length, 0);
                 <p class="t-body-md">{e.data.scientific}</p>
               </div>
               <div class="seen t-ui">
-                <span>{e.data.timesSeen > 1 ? `seen ${e.data.timesSeen}× · last ` : ''}{shortDate(e.data.seen)}</span>
+                <span>{e.data.timesSeen > 1 ? `seen ${e.data.timesSeen}× · last ` : ''}{shortDate(e.data.seen, e.data.seenMonthOnly)}</span>
                 <span>{e.data.place}</span>
               </div>
               <span class="btn t-button card-btn">read all about it</span>

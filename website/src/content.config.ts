@@ -39,14 +39,15 @@ const fieldlog = defineCollection({
     lore: z.object({ intro: z.string().optional(), lang: z.string().default('ig'), words: z.string(), english: z.string().optional() }).optional(),
     // every time I've seen it — newest or oldest first, the page sorts them
     sightings: z.array(z.object({
-      date: z.coerce.date(),
+      // a full date, or just the month ("2026-08") when the day isn't remembered
+      date: z.union([z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/), z.coerce.date()]),
       time: z.string().optional(),
       place: z.string(),                // short name, shown on the fieldlog card
       placeDetail: z.string().optional(),
       state: z.string(),
       coordinates: z.string().optional(), // kept private — never shown on the site
       note: z.string().optional(),
-    })).min(1),
+    }).transform((s) => ({ ...s, date: new Date(s.date), monthOnly: typeof s.date === 'string' }))).min(1),
     photos: z.array(z.object({ src: z.string(), label: z.string().optional(), alt: z.string().optional(), focus: z.string().optional() /* which part shows when the frame trims the photo, e.g. "50% 80%" */, focusPhone: z.string().optional() /* same, on phones, where the frame is taller */, focusCard: z.string().optional() /* same, for the list card, if it needs its own */ })).default([]),
     sounds: z.array(z.object({ label: z.string(), place: z.string().optional() /* where it was recorded */, src: z.string().optional(), duration: z.string().optional() })).default([]),
     // a short guide to the bird — what people search for (shown under "about the bird", and read by Google)
@@ -62,8 +63,8 @@ const fieldlog = defineCollection({
     trendLink: z.string().url().optional(), // its BirdLife page, which holds the Red List assessment
   }).transform((d) => {
     const sightings = [...d.sightings].sort((x, y) => y.date.valueOf() - x.date.valueOf() || (y.time ?? '').localeCompare(x.time ?? ''));   // newest first, later in the day first
-    const last = sightings[0];
-    return { ...d, sightings, seen: last.date, place: last.place, state: last.state, firstSeen: sightings.at(-1)!.date, timesSeen: sightings.length };
+    const last = sightings[0], first = sightings.at(-1)!;
+    return { ...d, sightings, seen: last.date, seenMonthOnly: last.monthOnly, place: last.place, state: last.state, firstSeen: first.date, firstMonthOnly: first.monthOnly, timesSeen: sightings.length };
   }),
 });
 
