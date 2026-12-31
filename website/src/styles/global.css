@@ -6,6 +6,12 @@
   --surface-page: #fdfaf1;
   --surface-card-alt: #f9f4e8;
   --nav-glass-fill: rgba(253, 250, 241, 0.7);
+  /* the header's clearer glass: see-through fill, lit rim, soft lift */
+  --glass-fill: linear-gradient(180deg, rgba(253, 250, 241, .58), rgba(253, 250, 241, .46));
+  --glass-blur: blur(14px) saturate(140%);
+  --glass-rim: inset 0 0 0 1px rgba(255, 255, 255, .45), inset 0 1.5px 1px rgba(255, 255, 255, .85), inset 0 -6px 12px -8px rgba(255, 255, 255, .7);
+  --glass-lift: 0 0 0 .5px rgba(68, 73, 54, .10), 0 4px 16px rgba(68, 73, 54, .10);
+  --glass-lift-scrolled: 0 0 0 .5px rgba(68, 73, 54, .12), 0 8px 26px rgba(68, 73, 54, .18);
   --nav-glass-tint: rgba(125, 139, 106, 0.06);
   --soft-wonder-fill: #e0dce1;
   --icon-wonder: #605668;

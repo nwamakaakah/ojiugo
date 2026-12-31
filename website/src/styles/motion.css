@@ -6,8 +6,14 @@
 /* the old page leaves quickly first, so the two headlines never sit on top of each other */
 ::view-transition-old(root) { animation: 130ms ease-in both oj-fade-out; }
 ::view-transition-new(root) { animation: 200ms ease-out 90ms both oj-fade-in; }
-.site-header { view-transition-name: oj-header; }          /* header stays put while the page changes */
-::view-transition-group(oj-header) { animation-duration: 0s; }
+/* header stays put while the page changes. the names sit on the pills, not on .site-header:
+   a name on the parent cuts the pills off from the page behind them, and their glass blur stops working */
+.site-header .brand, .site-header .back { view-transition-name: oj-head-start; }
+.site-header .links { view-transition-name: oj-head-links; }
+.site-header .cta-pill { view-transition-name: oj-head-cta; }
+.site-header .menu-btn { view-transition-name: oj-head-menu; }
+::view-transition-group(oj-head-start), ::view-transition-group(oj-head-links),
+::view-transition-group(oj-head-cta), ::view-transition-group(oj-head-menu) { animation-duration: 0s; }
 @keyframes oj-fade-out { to { opacity: 0; } }
 @keyframes oj-fade-in { from { opacity: 0; } }
 @keyframes oj-page-in { from { opacity: 0; transform: translateY(8px); } }
@@ -38,9 +44,8 @@ main { animation: oj-fade-in 240ms ease-out both; }
 .links a:not([aria-current='page'])::after { content: ''; position: absolute; left: 50%; bottom: -8px; width: 5px; height: 5px; border-radius: 50%; background: var(--action-primary); transform: translate(-50%, 4px); opacity: 0; }
 .links a:hover::after { transform: translate(-50%, 0); opacity: .5; }
 
-/* header softens into a shadow once you've scrolled */
+/* header glass lifts a little more once you've scrolled */
 .site-header .pill { transition: box-shadow .3s ease, background-color .3s ease; }
-.is-scrolled .site-header .pill { box-shadow: 0 4px 18px rgba(68, 73, 54, .12); }
 
 
 

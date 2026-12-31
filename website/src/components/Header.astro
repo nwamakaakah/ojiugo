@@ -79,11 +79,20 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
   .bar { max-width: var(--content); margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
   .bar > *, .right > * { pointer-events: auto; }
   .right { display: flex; align-items: center; gap: 12px; }
+  .site-header .pill {
+    background: var(--glass-fill); box-shadow: var(--glass-rim), var(--glass-lift);
+    -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  }
+  :global(.is-scrolled) .site-header .pill { box-shadow: var(--glass-rim), var(--glass-lift-scrolled); }
+  /* people who ask their device for less transparency get a solid header */
+  @media (prefers-reduced-transparency: reduce) {
+    .site-header .pill { background: var(--surface-page); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  }
   .brand { gap: 4.86px; }
   .brand .logo { width: 46.1px; height: 38.9px; }
   .word { font-weight: 600; font-size: 17.02px; line-height: 19.45px; letter-spacing: 0.24px; color: var(--text-default); }
   .links { gap: 24px; }
-  .links a { position: relative; color: var(--text-light); transition: color .2s ease; }
+  .links a { position: relative; color: var(--text-default); transition: color .2s ease; }
   .links a:hover { color: var(--text-interactive); }
   .links a[aria-current='page'] { color: var(--text-default); font-weight: 600; }
   .links a[aria-current='page']::after {
