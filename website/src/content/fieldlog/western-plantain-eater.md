@@ -38,6 +38,10 @@ sightings:
     placeDetail: "Umueze, Amawbia"
     state: "Anambra"
     note: "They were three"
+  - date: 2026-12-31
+    place: "Amawbia"
+    placeDetail: "Umueze, Amawbia"
+    state: "Anambra"
 photos:
   - { src: /images/fieldlog/western-plantain-eater-full-2.jpg, alt: "a western plantain-eater looking down from the branches of a fig tree, its streaked belly showing", focus: "50% 20%", focusCard: "50% 25%" }
   - { src: /images/fieldlog/western-plantain-eater-full-1.jpg, alt: "three western plantain-eaters with shaggy crests and yellow bills, spread along a roof ridge", focus: "50% 90%" }
