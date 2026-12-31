@@ -3,6 +3,7 @@ name: "Laughing Dove"
 scientific: "Spilopelia senegalensis"
 localNames:
   - { lang: "igbo", name: "Nduru" }
+  - { lang: "igbo", name: "Kpalakwukwu" }
 sightings:
   - date: 2026-05-01
     time: "07:34"

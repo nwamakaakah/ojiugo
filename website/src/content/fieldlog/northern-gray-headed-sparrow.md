@@ -1,7 +1,8 @@
 ---
 name: "Northern Gray-headed Sparrow"
 scientific: "Passer griseus"
-localNames: []
+localNames:
+  - { lang: "igbo", name: "Nwa nza" }
 sightings:
   - date: 2026-07-02
     time: "11:50"
