@@ -6,6 +6,7 @@ import '@fontsource/mali/400-italic.css'; // the scientific name
 import Base from '../../layouts/Base.astro';
 import CropImage from '../../components/CropImage.astro';
 import { longDate } from '../../utils';
+import { sharePhoto, shareImagePath } from '../../shareImage';
 
 export async function getStaticPaths() {
   const entries = await getCollection('fieldlog');
@@ -16,6 +17,8 @@ const { Content } = await render(entry);
 const d = entry.data;
 const inPublic = (p?: string) => !!p && fs.existsSync(path.join(process.cwd(), 'public', p));
 const real = d.photos.filter((p) => inPublic(p.src));
+// birds without a photo share the ọjịugo card instead
+const share = sharePhoto(d.photos);
 const slides = real.length ? real : [{ src: '', label: d.photos[0]?.label, alt: d.name }];
 const dots = Math.max(slides.length, 1);
 const guide = [
@@ -49,7 +52,7 @@ const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
 ---
 <Base title={d.name} seoTitle={guide.length || d.sounds.length ? `${d.name} — call, ID & where to see it in Nigeria · ọjịugo` : `${d.name} — where I’ve seen it${abroad ? '' : ' in Nigeria'} · ọjịugo`}
   description={d.summary ?? `${d.name} (${d.scientific}) — seen at ${d.place}, ${d.state}. a page from my ọjịugo field log.`}
-  image={d.photos[0]?.src} imageAlt={d.photos[0]?.alt ?? d.name}
+  image={share && shareImagePath(entry.id, share)} imageAlt={share && (share.alt ?? d.name)}
   crumbs={[{ name: 'fieldlog', path: '/fieldlog' }, { name: d.name, path: `/fieldlog/${entry.id}` }]}
   extraLd={ld}
   header="back" backHref="/fieldlog" backLabel="back to fieldlog">
