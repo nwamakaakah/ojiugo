@@ -21,8 +21,8 @@ sightings:
     state: "Anambra"
 photos:
   - { src: /images/fieldlog/eurasian-kestrel-full-3.jpg, alt: "a kestrel in shadow on the edge of a metal roof under an orange morning sky", focus: "50% 52%" }
-  - { src: /images/fieldlog/eurasian-kestrel-full-1.jpg, alt: "a Eurasian kestrel with spotted brown wings, standing on the ridge of a metal roof against a grey sky", focus: "50% 61%" }
-  - { src: /images/fieldlog/eurasian-kestrel-full-2.jpg, alt: "the kestrel seen from behind on the same roof, its back rusty brown with dark spots", focus: "50% 100%" }
+  - { src: /images/fieldlog/eurasian-kestrel-full-4.jpg, alt: "a kestrel taking off behind a palm frond, its barred tail fanned open and one spotted wing spread against a blue sky", focus: "50% 55%" }
+  - { src: /images/fieldlog/eurasian-kestrel-full-5.jpg, alt: "a kestrel perched among green leaves, looking back over its shoulder, with palm fronds behind it", focus: "50% 32%" }
 sounds:
   - { label: "call", place: "Amawbia", src: /audio/eurasian-kestrel-call.mp3, duration: "0:51" }
 summary: "A small falcon that hovers while it hunts — how to recognise the Eurasian Kestrel, and where it was seen in Nigeria."
