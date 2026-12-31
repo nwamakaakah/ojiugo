@@ -30,10 +30,11 @@ sightings:
     placeDetail: "Umueze, Amawbia"
     state: "Anambra"
   - date: 2026-12-31
+    time: "11:00"
     place: "Amawbia"
     placeDetail: "Umueze, Amawbia"
     state: "Anambra"
-    note: "Heard by the Merlin app, not seen"
+    note: "One bird. The Merlin app heard it earlier in the morning"
 photos:
   - { src: /images/fieldlog/shikra-full-1.jpg, alt: "a shikra with a grey head, red eye and finely barred reddish-brown chest, perched on a palm frond", focus: "50% 59%" }
   - { src: /images/fieldlog/shikra-full-2.jpg, alt: "a shikra half hidden behind a palm frond, its grey head, red eye and finely barred chest showing", focus: "50% 65%" }
