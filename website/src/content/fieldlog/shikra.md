@@ -29,6 +29,11 @@ sightings:
     place: "Amawbia"
     placeDetail: "Umueze, Amawbia"
     state: "Anambra"
+  - date: 2026-12-31
+    place: "Amawbia"
+    placeDetail: "Umueze, Amawbia"
+    state: "Anambra"
+    note: "Heard by the Merlin app, not seen"
 photos:
   - { src: /images/fieldlog/shikra-full-1.jpg, alt: "a shikra with a grey head, red eye and finely barred reddish-brown chest, perched on a palm frond", focus: "50% 59%" }
 summary: "A small grey hawk with fine bars on its breast — how to recognise the shikra, and where it was seen in Nigeria."

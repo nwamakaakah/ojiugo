@@ -25,6 +25,10 @@ sightings:
     place: "Millenium & Lobito Creek Parks"
     state: "Abuja"
     note: "There were many of them foraging through the grass for food"
+  - date: 2026-12-31
+    place: "Amawbia"
+    placeDetail: "Umueze, Amawbia"
+    state: "Anambra"
 photos:
   - { src: /images/fieldlog/african-thrush-full-1.jpg, alt: "an African thrush standing on short grass, with an orange-yellow bill and a wash of orange along its side", focus: "30% 70%" }
   - { src: /images/fieldlog/african-thrush-full-2.jpg, alt: "an African thrush perched on an electric wire against a grey sky", focus: "50% 100%" }

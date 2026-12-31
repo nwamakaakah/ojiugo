@@ -20,6 +20,10 @@ sightings:
     place: "Amawbia"
     placeDetail: "Umueze, Amawbia"
     state: "Anambra"
+  - date: 2026-12-31
+    place: "Amawbia"
+    placeDetail: "Umueze, Amawbia"
+    state: "Anambra"
 photos:
   - { src: /images/fieldlog/african-gray-hornbill-full-2.jpg, alt: "the hornbill on the same branch, looking right, its long tail hanging below", focus: "50% 71%" }
   - { src: /images/fieldlog/african-gray-hornbill-full-1.jpg, alt: "an African gray hornbill perched on a bare branch among green leaves, its curved bill pointing left", focus: "50% 63%" }
