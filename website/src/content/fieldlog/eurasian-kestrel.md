@@ -14,6 +14,11 @@ sightings:
     placeDetail: "Umueze, Amawbia"
     state: "Anambra"
     note: "I did hear two, but only saw one"
+  - date: 2026-12-31
+    time: "12:18"
+    place: "Amawbia"
+    placeDetail: "Umueze, Amawbia"
+    state: "Anambra"
 photos:
   - { src: /images/fieldlog/eurasian-kestrel-full-3.jpg, alt: "a kestrel in shadow on the edge of a metal roof under an orange morning sky", focus: "50% 52%" }
   - { src: /images/fieldlog/eurasian-kestrel-full-1.jpg, alt: "a Eurasian kestrel with spotted brown wings, standing on the ridge of a metal roof against a grey sky", focus: "50% 61%" }
