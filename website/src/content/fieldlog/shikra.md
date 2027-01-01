@@ -42,6 +42,8 @@ sightings:
 photos:
   - { src: /images/fieldlog/shikra-full-1.jpg, alt: "a shikra with a grey head, red eye and finely barred reddish-brown chest, perched on a palm frond", focus: "50% 59%" }
   - { src: /images/fieldlog/shikra-full-2.jpg, alt: "a shikra half hidden behind a palm frond, its grey head, red eye and finely barred chest showing", focus: "50% 65%" }
+sounds:
+  - { label: "call", place: "Amawbia", src: /audio/shikra-call.mp3, duration: "0:08" }
 summary: "A small grey hawk with fine bars on its breast — how to recognise the shikra, and where it was seen in Nigeria."
 identify: "A small hawk with a serious face. It is a smooth grey above, and below it is covered in fine reddish-brown bars, like ripples in sand. A thin dark line runs down the middle of its throat. Look at the eyes if you can, because the male's are red and the female's are a yellowish orange. The young ones have dark streaks and spots on the breast instead of neat bars, as if the pattern is still being worked out. It lives in forest, on farmland and in towns, and when it sits still in a tree, the smaller birds know it before you do."
 voice: "A two-note \"pee-wee\", the first note high, the second lower and longer. In flight it gives a sharp \"kik-ki, kik-ki\"."

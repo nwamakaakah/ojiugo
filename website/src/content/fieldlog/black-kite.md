@@ -27,6 +27,10 @@ sightings:
     place: "Amawbia"
     placeDetail: "Umueze, Amawbia"
     state: "Anambra"
+  - date: 2027-01-01
+    place: "Amawbia"
+    placeDetail: "Umueze, Amawbia"
+    state: "Anambra"
 photos:
   - { src: /images/fieldlog/black-kite-full-1.jpg, alt: "a black kite with a yellow bill, perched on the very top of a leafy tree against a blue sky", focus: "50% 65%" }
   - { src: /images/fieldlog/black-kite-full-2.jpg, alt: "a black kite in flight against a cloudy sky, its forked tail showing", focus: "50% 78%" }
