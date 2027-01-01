@@ -29,7 +29,7 @@ photos:
   - { src: /images/fieldlog/african-gray-hornbill-full-1.jpg, alt: "an African gray hornbill perched on a bare branch among green leaves, its curved bill pointing left", focus: "50% 63%" }
   - { src: /images/fieldlog/african-gray-hornbill-full-3.jpg, alt: "the hornbill seen from further away, in the middle of a leafy tree", focus: "50% 69%" }
 sounds:
-  - { label: "call", place: "Amawbia", src: /audio/african-gray-hornbill-call.mp3, duration: "1:25" }
+  - { label: "song", place: "Amawbia", src: /audio/african-gray-hornbill-song.mp3, duration: "1:25" }
 summary: "A grey hornbill with a piping call — hear it, and find out where it was seen in Nigeria."
 identify: "It is an interesting looking bird, especially its bill which has a long, downward curve, like a sickle, and colours that tell you who you are looking at. On the female it is pale cream on top and dips into a dark red at the tip, as if she has just been into the palm oil. The male's is dark, with one creamy streak along it. The rest of the bird is quieter, dressed in soft greys and browns like the bark it sits on, with a white line running down each side of its head and a long tail hanging below the branch. When it flies, it rises and dips, rises and dips, as if the air had small hills in it. It likes open woodland and savannah."
 voice: "A piping \"pee-o, pee-o, pee-o\", thin and a little sad, like someone blowing the same few notes on a small whistle and waiting for an answer."
