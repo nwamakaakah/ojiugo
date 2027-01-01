@@ -11,6 +11,10 @@ sightings:
     place: "Amawbia"
     placeDetail: "Umueze, Amawbia"
     state: "Anambra"
+  - date: 2027-01-01
+    place: "Amawbia"
+    placeDetail: "Umueze, Amawbia"
+    state: "Anambra"
 photos: []
 summary: "A large dove with a black half-collar — how to recognise the red-eyed dove, and where it was seen in Nigeria."
 identify: "A large, calm dove with the pink of watered-down wine on its breast. At the back of its neck it wears a black half-collar, neat, as if someone drew it on with one stroke. Come a little closer and you will see the dark red skin around its eye, which is where the name comes from. The vinaceous dove has a collar too, but it is a paler bird and usually smaller. It lives in most places with trees, including the forest beside rivers."

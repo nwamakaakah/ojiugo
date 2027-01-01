@@ -25,6 +25,10 @@ sightings:
     place: "Amawbia"
     placeDetail: "Umueze, Amawbia"
     state: "Anambra"
+  - date: 2027-01-01
+    place: "Amawbia"
+    placeDetail: "Umueze, Amawbia"
+    state: "Anambra"
 photos:
   - { src: /images/fieldlog/laughing-dove-full-1.jpg, alt: "a laughing dove walking on sand in low sunlight, with a speckled patch on its neck and bright pink legs", focus: "50% 78%" }
   - { src: /images/fieldlog/laughing-dove-full-2.jpg, alt: "a laughing dove on a black metal fence in full sun, with a speckled neck, rusty back and blue-grey wing", focus: "50% 43%" }

@@ -31,6 +31,10 @@ sightings:
   - date: 2026-12-29
     place: "Amawbia"
     state: "Anambra"
+  - date: 2027-01-01
+    place: "Amawbia"
+    placeDetail: "Umueze, Amawbia"
+    state: "Anambra"
 photos:
   - { src: /images/fieldlog/common-bulbul-1.jpg, alt: "a common bulbul with a dark head and pale belly, perched on a wire fence against a pale blue sky", focus: "50% 100%" }
   - { src: /images/fieldlog/common-bulbul-2.jpg, alt: "a common bulbul perched on a wire fence with a grey cloud behind it", focus: "50% 90%" }
