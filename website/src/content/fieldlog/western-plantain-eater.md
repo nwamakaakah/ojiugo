@@ -46,6 +46,7 @@ sightings:
     place: "Amawbia"
     placeDetail: "Umueze, Amawbia"
     state: "Anambra"
+    note: "They were up to 4 at a time"
 photos:
   - { src: /images/fieldlog/western-plantain-eater-full-2.jpg, alt: "a western plantain-eater looking down from the branches of a fig tree, its streaked belly showing", focus: "50% 20%", focusCard: "50% 25%" }
   - { src: /images/fieldlog/western-plantain-eater-full-4.jpg, alt: "two western plantain-eaters in a coconut palm, both with their yellow bills open", focus: "50% 90%" }
