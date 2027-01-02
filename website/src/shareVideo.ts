@@ -32,7 +32,7 @@ const EDGE = 60;   // space left and right of everything
 const PHOTO = { x: EDGE, y: 80, w: 960, h: 1260, r: 60 };   // lined up with the words, with space all round
 const WAVE = { x: 60, y: 1570, w: 960, h: 150, tall: 110, bars: 64 };   // tall: the loudest bar at rest; h leaves room for it to swell
 const C = { page: '#f7f2e6', text: '#221d17', light: '#6b655b', green: '#575f47', dim: '#cac4b5', lilac: '#e0dce1' };
-const LAYOUT = 5;   // raise this when the design changes, so phones fetch the new videos
+const LAYOUT = 6;   // raise this when the design changes, so phones fetch the new videos
 
 export const videoCard = (d: Bird, s: Sound): VideoCard => {
   const p = sharePhoto(d.photos);
@@ -104,7 +104,7 @@ const PAGE = rgb(C.page), GREEN = rgb(C.green), PALE = rgb(C.dim);
 const STEP = WAVE.w / WAVE.bars;
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 const ease = (v: number) => { const c = clamp(v); return c * c * (3 - 2 * c); };
-interface Bar { x: number; h: number; green: number; show: number }
+interface Bar { x: number; h: number; green: number }
 
 /** one picture of the wave: round-ended bars with soft edges, so they can move by less than a pixel */
 function paint(frame: Buffer, bars: Bar[]) {
@@ -115,7 +115,7 @@ function paint(frame: Buffer, bars: Bar[]) {
     for (let px = Math.max(0, Math.floor(b.x - 5)); px < Math.min(WAVE.w, b.x + 5); px++) {
       for (let py = Math.floor(mid - half - 1); py <= mid + half; py++) {
         const dx = px + 0.5 - b.x, dy = Math.max(0, Math.abs(py + 0.5 - mid) - (half - 4));
-        const a = clamp(4.5 - Math.hypot(dx, dy)) * b.show;
+        const a = clamp(4.5 - Math.hypot(dx, dy));
         if (a <= 0) continue;
         const at = (py * WAVE.w + px) * 3;
         for (let c = 0; c < 3; c++) frame[at + c] = Math.round(PAGE[c] + (ink[c] - PAGE[c]) * a);
@@ -168,37 +168,23 @@ function swell(s: Sounding) {
     const at = (f / FPS / s.seconds) * WAVE.bars, loud = live[f] ?? 0;
     return s.levels.map((l, i) => {
       const near = Math.exp(-(((i + 0.5 - at) / 2.6) ** 2));
-      return { x: (i + 0.5) * STEP, h: Math.max(8, l * WAVE.tall) * (1 + 0.3 * near * loud) + 34 * near * loud, green: ease((at - i + 0.5) / 1.6), show: 1 };
+      return { x: (i + 0.5) * STEP, h: Math.max(8, l * WAVE.tall) * (1 + 0.3 * near * loud) + 34 * near * loud, green: ease((at - i + 0.5) / 1.6) };
     });
   };
 }
-/** the wave rolls by from right to left; what you hear now is in the middle */
-function roll(s: Sounding) {
-  const each = 0.11, all = s.slices(Math.max(1, Math.ceil(s.seconds / each)));
-  return (f: number): Bar[] => {
-    const at = f / FPS / each, reach = WAVE.bars / 2;
-    return all.flatMap((l, i) => {
-      const from = i + 0.5 - at;
-      if (Math.abs(from) > reach) return [];
-      const near = Math.exp(-((from / 1.8) ** 2));
-      return [{ x: WAVE.w / 2 + from * STEP, h: Math.max(8, l * WAVE.tall) * (1 + 0.25 * near), green: ease(0.5 - from / 1.6), show: ease((reach - Math.abs(from)) / 7) }];
-    });
-  };
-}
-
 export async function makeShareVideo(card: VideoCard) {
   const audio = inPublic(card.audio);
   const sound = await loudness(audio);
-  const bars = (process.env.WAVE === 'roll' ? roll : swell)(sound);
+  const bars = swell(sound);
   const frames = Math.ceil(sound.seconds * FPS) + 3;   // a breath past the end: the whole recording, never cut
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ojiugo-video-'));
   try {
     const still = path.join(dir, 'card.png'), out = path.join(dir, 'out.mp4');
     fs.writeFileSync(still, await drawCard(card));
     const ff = spawn(ffmpeg.path, ['-v', 'error', '-y',
-      '-loop', '1', '-framerate', `${FPS}`, '-i', still,
+      '-framerate', `${FPS}`, '-i', still,
       '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', `${WAVE.w}x${WAVE.h}`, '-framerate', `${FPS}`, '-i', 'pipe:0', '-i', audio,
-      '-filter_complex', `[0]format=yuv444p[a];[1]format=yuv444p[b];[a][b]overlay=x=${WAVE.x}:y=${WAVE.y}:format=yuv444,scale=out_color_matrix=bt709,format=yuv420p[v]`,
+      '-filter_complex', `[0]scale=out_color_matrix=bt709,format=yuv420p,loop=loop=-1:size=1[a];[1]scale=out_color_matrix=bt709,format=yuv420p[b];[a][b]overlay=x=${WAVE.x}:y=${WAVE.y}[v]`,
       '-map', '[v]', '-map', '2:a', '-t', `${frames / FPS}`,
       '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23', '-g', `${FPS * 30}`,
       '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
