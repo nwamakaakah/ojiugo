@@ -34,6 +34,7 @@ Photos show the soft feather placeholder until the file exists. Drop files in wi
 - Blog: `public/images/blog/breeding-codes.jpg`, `hyperlocal-guide.jpg`, `underreported-species.jpg`, `birding-habit.jpg`
 - Field log: `public/images/fieldlog/<slug>-1.jpg`, `-2.jpg`, `-3.jpg` (carousel; labels set in frontmatter)
 - Recordings: `public/audio/<slug>-song.mp3`, `<slug>-call.mp3` (play buttons activate once present)
+- Share videos: each build turns every recording into a video (cover photo, name, times seen, sound) for the share button. Nothing to add by hand; see `src/shareVideo.ts`
 
 The logo (`src/components/Logo.astro`), branch/grass art (`src/components/CtaBand.astro`) and nest (`src/pages/waitlist/success.astro`) are hand-redrawn SVGs — swap in exports from Figma for exact matches.
 
