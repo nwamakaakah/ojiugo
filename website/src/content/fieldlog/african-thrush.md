@@ -33,6 +33,8 @@ photos:
   - { src: /images/fieldlog/african-thrush-full-1.jpg, alt: "an African thrush standing on short grass, with an orange-yellow bill and a wash of orange along its side", focus: "30% 70%" }
   - { src: /images/fieldlog/african-thrush-full-2.jpg, alt: "an African thrush perched on an electric wire against a grey sky", focus: "50% 100%" }
   - { src: /images/fieldlog/african-thrush-full-3.jpg, alt: "two African thrushes standing close together on a lawn, both with orange-yellow bills", focus: "50% 52%" }
+sounds:
+  - { label: "song", place: "Lekki", src: /audio/african-thrush-song.mp3, duration: "2:24" }
 summary: "An olive-grey garden bird with a yellow-orange bill — how to recognise the African Thrush, and where it was seen in Nigeria."
 identify: "At first glance it is a plain bird, olive-grey and easy to pass by. Its bill gives it away, a warm yellow-orange, like a small flame in all that quiet colour. If it lets you come closer, you will find more: brown streaks running down its throat, a soft wash of orange along its sides, and a white belly. It spends much of its time on the ground, in wooded places, farmland, parks and gardens, turning over leaves as if it dropped something there."
 voice: "The song is where it stops being plain. It is a long, clear warble that wanders from one phrase to another in no fixed order, as if it is making the song up as it goes. In flight it lets out a high squeal."
