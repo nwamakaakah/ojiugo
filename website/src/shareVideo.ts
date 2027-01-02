@@ -11,6 +11,7 @@ import sharp from 'sharp';
 import ffmpeg from '@ffmpeg-installer/ffmpeg';
 import opentype from 'opentype.js';
 import { sharePhoto } from './shareImage';
+import { seenLine } from './utils';
 
 type Font = ReturnType<typeof opentype.parse>;
 const run = promisify(execFile);
@@ -18,7 +19,7 @@ const root = process.cwd();
 const inPublic = (p: string) => path.join(root, 'public', p);
 
 interface Bird {
-  name: string; timesSeen: number;
+  name: string; timesSeen: number; firstSeen: Date; firstMonthOnly: boolean;
   photos: { src: string; focus?: string; focusPhone?: string }[];
   sounds: { label: string; place?: string; src?: string }[];
 }
@@ -26,16 +27,17 @@ type Sound = Bird['sounds'][number];
 export interface VideoCard { name: string; times: string; about: string; audio: string; photo?: { src: string; focus: string } }
 
 const W = 1080, H = 1920, FPS = 10;
-const PHOTO = { x: 60, y: 120, w: 960, h: 1250, r: 60 };
+const EDGE = 60;   // space left and right of the words
+const PHOTO = { w: 1080, h: 1380, r: 60 };   // edge to edge, rounded at the bottom
 const WAVE = { x: 60, y: 1590, w: 960, h: 110, bars: 64 };
 const C = { page: '#f7f2e6', text: '#221d17', light: '#6b655b', green: '#575f47', dim: '#cac4b5', lilac: '#e0dce1' };
-const LAYOUT = 1;   // raise this when the design changes, so phones fetch the new videos
+const LAYOUT = 2;   // raise this when the design changes, so phones fetch the new videos
 
 export const videoCard = (d: Bird, s: Sound): VideoCard => {
   const p = sharePhoto(d.photos);
   return {
     name: d.name,
-    times: d.timesSeen === 1 ? 'I’ve seen it once' : `I’ve seen it ${d.timesSeen} times`,
+    times: seenLine(d),
     about: s.place ? `${s.label}, recorded in ${s.place}` : s.label,
     audio: s.src!,
     photo: p && { src: p.src, focus: p.focusPhone ?? p.focus ?? '50% 50%' },   // a tall frame, like the phone page
@@ -58,8 +60,8 @@ const face = (file: string) => {
   return opentype.parse(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength));
 };
 const mali = (weight: number) => ['latin', 'latin-ext', 'vietnamese'].map((set) => face(`mali/files/mali-${set}-${weight}-normal.woff`));
-let loaded: { bold: Font[]; plain: Font[]; hand: Font[] } | undefined;
-const fonts = () => (loaded ??= { bold: mali(600), plain: mali(400), hand: [face('caveat/files/caveat-latin-700-normal.woff'), ...mali(600)] });
+let loaded: { bold: Font[]; plain: Font[] } | undefined;
+const fonts = () => (loaded ??= { bold: mali(600), plain: mali(400) });
 
 /** one line of text; it gets smaller if it would run past `max`. Letters like ọ and ị come from the font file that has them. */
 function line(text: string, set: Font[], size: number, x: number, y: number, fill: string, max = Infinity, right = false) {
@@ -101,8 +103,8 @@ const svg = (w: number, h: number, inner: string) => Buffer.from(`<svg xmlns="ht
 
 /** the still picture, with the sound wave fully filled in */
 async function drawCard(card: VideoCard, levels: number[]) {
-  const { bold, plain, hand } = fonts();
-  const { x, y, w, h, r } = PHOTO;
+  const { bold, plain } = fonts();
+  const { w, h, r } = PHOTO;
   let picture: Buffer;
   if (card.photo) {
     const [fx, fy] = card.photo.focus.split(/\s+/).map((v) => parseFloat(v) / 100);
@@ -112,20 +114,20 @@ async function drawCard(card: VideoCard, levels: number[]) {
     const feather = await sharp(inPublic('/icons/pen.svg'), { density: 360 }).resize({ height: 240 }).toBuffer();
     picture = await sharp({ create: { width: w, height: h, channels: 3, background: C.lilac } }).composite([{ input: feather }]).png().toBuffer();
   }
-  picture = await sharp(picture).ensureAlpha().composite([{ input: svg(w, h, `<rect width="${w}" height="${h}" rx="${r}"/>`), blend: 'dest-in' }]).png().toBuffer();
+  picture = await sharp(picture).ensureAlpha().composite([{ input: svg(w, h, `<rect y="${-r}" width="${w}" height="${h + r}" rx="${r}"/>`), blend: 'dest-in' }]).png().toBuffer();
   const logo = await sharp(inPublic('/illustrations/logo-nav.svg'), { density: 300 }).resize({ height: 56 }).png().toBuffer({ resolveWithObject: true });
   const site = 'ojiugo.club', siteW = plain[0].getAdvanceWidth(site, 32);
   const words = [
-    line(card.name, bold, 70, x, 1470, C.text, w),
-    line(card.times, hand, 62, x, 1546, C.green, w),
+    line(card.name, bold, 68, EDGE, 1478, C.text, W - EDGE * 2),
+    line(card.times, plain, 34, EDGE, 1536, C.light, W - EDGE * 2),
     wave(levels, C.green, WAVE.x, WAVE.y),
-    line(card.about, plain, 32, x, 1776, C.light, w - siteW - logo.info.width - 60),
-    line(site, plain, 32, x + w, 1776, C.text, Infinity, true),
+    line(card.about, plain, 32, EDGE, 1776, C.light, W - EDGE * 2 - siteW - logo.info.width - 60),
+    line(site, plain, 32, W - EDGE, 1776, C.text, Infinity, true),
   ].join('');
   return sharp({ create: { width: W, height: H, channels: 3, background: C.page } }).composite([
-    { input: picture, left: x, top: y },
+    { input: picture, left: 0, top: 0 },
     { input: svg(W, H, words), left: 0, top: 0 },
-    { input: logo.data, left: Math.round(x + w - siteW - logo.info.width - 14), top: 1736 },
+    { input: logo.data, left: Math.round(W - EDGE - siteW - logo.info.width - 14), top: 1736 },
   ]).png().toBuffer();
 }
 

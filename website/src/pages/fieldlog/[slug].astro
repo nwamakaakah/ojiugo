@@ -5,7 +5,7 @@ import { getCollection, render } from 'astro:content';
 import '@fontsource/mali/400-italic.css'; // the scientific name
 import Base from '../../layouts/Base.astro';
 import CropImage from '../../components/CropImage.astro';
-import { longDate } from '../../utils';
+import { longDate, seenLine } from '../../utils';
 import { sharePhoto, shareImagePath } from '../../shareImage';
 import { videoName, videoPath } from '../../shareVideo';
 
@@ -141,9 +141,8 @@ const sounds = d.sounds.map((s) => { const playable = inPublic(s.src); return { 
               </button>
               <span class="sound-text"><span class="t-label sound-label">{s.label}</span>{s.place && <span class="t-body-sm sound-place">recorded in {s.place}</span>}</span>
               <span class="t-caption time" data-time>{s.duration}</span>
-              {s.video && <button class="share t-button" type="button" data-share={s.video} data-file={`${videoName(s)}.mp4`} aria-label={`share the ${s.label} as a video`}>
+              {s.video && <button class="share" type="button" data-share={s.video} data-file={`${videoName(s)}.mp4`} aria-label={`share the ${s.label} as a video`}>
                 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 10V2M5 4.6 8 1.8l3 2.8M3 8v5.2a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V8" /></svg>
-                <span data-share-text>share</span>
               </button>}
               {s.playable && <audio preload="none" src={s.src}></audio>}
               {s.playable && <span class="track" aria-hidden="true"><span class="fill" data-fill></span></span>}
@@ -156,7 +155,7 @@ const sounds = d.sounds.map((s) => { const playable = inPublic(s.src); return { 
 
       <div class="seen">
         <h2>times I’ve seen it</h2>
-        <p class="t-body-sm count">{d.timesSeen === 1 ? 'seen once so far' : `seen ${d.timesSeen} times`} · first seen {longDate(d.firstSeen, d.firstMonthOnly)}</p>
+        <p class="t-body-sm count">{seenLine(d)}</p>
         {years.map((y) => (
           <div class="year">
             {years.length > 1 && <p class="t-label">{y}</p>}
@@ -247,8 +246,7 @@ const sounds = d.sounds.map((s) => { const playable = inPublic(s.src); return { 
     const draw = () => {
       const t = audio.currentTime; const started = t > 0 && !audio.ended;
       fill.style.width = started && audio.duration ? `${Math.min(100, (t / audio.duration) * 100)}%` : '0';
-      // small phones show only the time so far, so the row stays one size; the line below shows how much is left
-      const text = started || !audio.paused ? (innerWidth <= 480 ? clock(t) : `${clock(t)} / ${length}`) : length;
+      const text = started || !audio.paused ? `${clock(t)} / ${length}` : length;
       if (time.textContent !== text) time.textContent = text;
       row.classList.toggle('active', started || !audio.paused);
     };
@@ -268,37 +266,38 @@ const sounds = d.sounds.map((s) => { const playable = inPublic(s.src); return { 
   // share a recording as a video: phones open their share menu (WhatsApp, Instagram…), computers save the video
   const status = document.querySelector<HTMLElement>('[data-share-status]');
   document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((btn) => {
-    const text = btn.querySelector<HTMLElement>('[data-share-text]')!;
+    // the little messages take the place of "recorded in …" for a moment, so nothing on the page moves
+    const line = btn.closest('.sound')?.querySelector<HTMLElement>('.sound-place'); const place = line?.textContent ?? '';
     let file: File | undefined; let back = 0;
-    const say = (word: string, aloud: string, reset = false) => {
-      clearTimeout(back); text.textContent = word; if (status) status.textContent = aloud;
-      if (reset) back = window.setTimeout(() => { text.textContent = 'share'; }, 3000);
+    const say = (words: string, brief = false) => {
+      clearTimeout(back); if (line) line.textContent = words || place; if (status) status.textContent = words;
+      if (brief) back = window.setTimeout(() => say(''), 4000);
     };
     btn.addEventListener('click', async () => {
       if (btn.getAttribute('aria-busy') === 'true') return;
       btn.setAttribute('aria-busy', 'true');
       try {
         if (!file) {
-          say('wait…', 'getting the video ready');
+          say('getting the video…');
           const res = await fetch(btn.dataset.share!);
           if (!res.ok) throw new Error(`video: ${res.status}`);
           file = new File([await res.blob()], btn.dataset.file!, { type: 'video/mp4' });
         }
         if (matchMedia('(any-pointer: coarse)').matches && navigator.canShare?.({ files: [file] })) {
           await navigator.share({ files: [file] });
-          say('share', '');
+          say('');
         } else {
           const a = document.createElement('a'); const url = URL.createObjectURL(file);
           a.href = url; a.download = file.name; a.click();
           setTimeout(() => URL.revokeObjectURL(url), 60000);
-          say('saved', 'video saved to your downloads', true);
+          say('video saved', true);
         }
       } catch (e) {
         const why = (e as Error).name;
-        if (why === 'AbortError') say('share', '');   // closed the share menu
+        if (why === 'AbortError') say('');   // closed the share menu
         // on a slow connection the phone forgets the tap by the time the video arrives; it opens at once on the next tap
-        else if (why === 'NotAllowedError') say('tap again', 'the video is ready, tap again to share it');
-        else say('try again', 'the video didn’t load, try again');
+        else if (why === 'NotAllowedError') say('ready, tap share again');
+        else say('didn’t load, try again', true);
       } finally { btn.removeAttribute('aria-busy'); }
     });
   });
@@ -354,10 +353,11 @@ const sounds = d.sounds.map((s) => { const playable = inPublic(s.src); return { 
   .sound-place { color: var(--text-light); }
   .time { font-variant-numeric: tabular-nums; }
   .active .time { color: var(--text-default); }
-  .share { flex: none; display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; border: 0; border-radius: var(--radius-pill); background: var(--bg-app); color: var(--text-interactive); cursor: pointer; white-space: nowrap; }
-  .share:hover { background: var(--bg-desk); }
-  .share[aria-busy='true'] { opacity: .6; cursor: default; }
-  .share svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  /* quiet on purpose: a small light icon with a finger-sized tap area that takes no extra room in the row */
+  .share { flex: none; width: 44px; height: 44px; margin: -6px -12px -6px -14px; padding: 0; display: grid; place-items: center; border: 0; background: none; color: var(--text-light); cursor: pointer; }
+  .share:hover { color: var(--text-interactive); }
+  .share[aria-busy='true'] { opacity: .5; cursor: default; }
+  .share svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
   .track { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--bg-desk); opacity: 0; transition: opacity .2s ease; }
   .active .track { opacity: 1; }
   .fill { display: block; width: 0; height: 100%; border-radius: 2px; background: var(--action-primary); }
