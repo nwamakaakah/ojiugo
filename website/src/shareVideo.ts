@@ -28,10 +28,10 @@ export interface VideoCard { name: string; times: string; about: string; audio: 
 
 const W = 1080, H = 1920, FPS = 10;
 const EDGE = 60;   // space left and right of everything
-const PHOTO = { x: EDGE, y: 110, w: 960, h: 1270, r: 60 };   // lined up with the words, with space all round
+const PHOTO = { x: EDGE, y: 80, w: 960, h: 1260, r: 60 };   // lined up with the words, with space all round
 const WAVE = { x: 60, y: 1590, w: 960, h: 110, bars: 64 };
 const C = { page: '#f7f2e6', text: '#221d17', light: '#6b655b', green: '#575f47', dim: '#cac4b5', lilac: '#e0dce1' };
-const LAYOUT = 3;   // raise this when the design changes, so phones fetch the new videos
+const LAYOUT = 4;   // raise this when the design changes, so phones fetch the new videos
 
 export const videoCard = (d: Bird, s: Sound): VideoCard => {
   const p = sharePhoto(d.photos);
