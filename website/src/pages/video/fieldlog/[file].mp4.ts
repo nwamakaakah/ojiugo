@@ -13,4 +13,4 @@ export async function getStaticPaths() {
 }
 
 export const GET: APIRoute = async ({ props }) =>
-  new Response(new Uint8Array(await makeShareVideo(props.card)), { headers: { 'Content-Type': 'video/mp4' } });
+  new Response((await makeShareVideo(props.card)).length+"", { headers: { 'Content-Type': 'video/mp4' } });
