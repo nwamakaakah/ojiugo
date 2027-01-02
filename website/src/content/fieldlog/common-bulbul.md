@@ -39,7 +39,7 @@ photos:
   - { src: /images/fieldlog/common-bulbul-1.jpg, alt: "a common bulbul with a dark head and pale belly, perched on a wire fence against a pale blue sky", focus: "50% 100%" }
   - { src: /images/fieldlog/common-bulbul-2.jpg, alt: "a common bulbul perched on a wire fence with a grey cloud behind it", focus: "50% 90%" }
 sounds:
-  - { label: "song", place: "Awka", src: /audio/common-bulbul-song.mp3, duration: "0:18" }
+  - { label: "song", place: "Amawbia", src: /audio/common-bulbul-song.mp3, duration: "0:18" }
   - { label: "call", place: "Awka", src: /audio/common-bulbul-call.mp3, duration: "0:35" }
 summary: "A loud, early-rising bird of rooftops and gardens — hear the common bulbul's song and call, and how to recognise it."
 identify: "The common bulbul sports different shades of brown, with its head being the darkest and its belly a dull grey. It looks like many other small brown birds but can be easily identified through its \"cap\", a slightly longer and upwards tilting of feathers on its head. The male and female look alike, and I cannot yet tell a juvenile apart from an adult."
