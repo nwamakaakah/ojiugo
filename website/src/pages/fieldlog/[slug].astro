@@ -5,9 +5,8 @@ import { getCollection, render } from 'astro:content';
 import '@fontsource/mali/400-italic.css'; // the scientific name
 import Base from '../../layouts/Base.astro';
 import CropImage from '../../components/CropImage.astro';
-import { longDate, seenLine } from '../../utils';
+import { longDate } from '../../utils';
 import { sharePhoto, shareImagePath } from '../../shareImage';
-import { videoName, videoPath } from '../../shareVideo';
 
 export async function getStaticPaths() {
   const entries = await getCollection('fieldlog');
@@ -49,7 +48,7 @@ const years = [...new Set(seen.map((s) => s.date.getUTCFullYear()))];
 const mixed = seen.some((s) => s.note) && seen.some((s) => !s.note);
 // a sighting outside Nigeria has the country where the state would be
 const abroad = d.sightings.some((s) => /republic/i.test(s.state));
-const sounds = d.sounds.map((s) => { const playable = inPublic(s.src); return { ...s, playable, video: playable ? videoPath(d, s) : undefined }; });
+const sounds = d.sounds.map((s) => ({ ...s, playable: inPublic(s.src) }));
 ---
 <Base title={d.name} seoTitle={guide.length || d.sounds.length ? `${d.name} — call, ID & where to see it in Nigeria · ọjịugo` : `${d.name} — where I’ve seen it${abroad ? '' : ' in Nigeria'} · ọjịugo`}
   description={d.summary ?? `${d.name} (${d.scientific}) — seen at ${d.place}, ${d.state}. a page from my ọjịugo field log.`}
@@ -141,21 +140,17 @@ const sounds = d.sounds.map((s) => { const playable = inPublic(s.src); return { 
               </button>
               <span class="sound-text"><span class="t-label sound-label">{s.label}</span>{s.place && <span class="t-body-sm sound-place">recorded in {s.place}</span>}</span>
               <span class="t-caption time" data-time>{s.duration}</span>
-              {s.video && <button class="share" type="button" data-share={s.video} data-file={`${videoName(s)}.mp4`} aria-label={`share the ${s.label} as a video`}>
-                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 10V2M5 4.6 8 1.8l3 2.8M3 8v5.2a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V8" /></svg>
-              </button>}
               {s.playable && <audio preload="none" src={s.src}></audio>}
               {s.playable && <span class="track" aria-hidden="true"><span class="fill" data-fill></span></span>}
             </div>
           ))}
-          <p class="sr-only" data-share-status aria-live="polite"></p>
           <div class="meta-row t-caption"><span>recordings by me</span><img class="dot" src="/icons/dot.svg" alt="" /><span>songs &amp; calls vary by region</span></div>
         </div>
       )}
 
       <div class="seen">
         <h2>times I’ve seen it</h2>
-        <p class="t-body-sm count">{seenLine(d)}</p>
+        <p class="t-body-sm count">{d.timesSeen === 1 ? 'seen once so far' : `seen ${d.timesSeen} times`} · first seen {longDate(d.firstSeen, d.firstMonthOnly)}</p>
         {years.map((y) => (
           <div class="year">
             {years.length > 1 && <p class="t-label">{y}</p>}
@@ -263,44 +258,6 @@ const sounds = d.sounds.map((s) => { const playable = inPublic(s.src); return { 
       audio.play().catch(sync);
     });
   });
-  // share a recording as a video: phones open their share menu (WhatsApp, Instagram…), computers save the video
-  const status = document.querySelector<HTMLElement>('[data-share-status]');
-  document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((btn) => {
-    // the little messages take the place of "recorded in …" for a moment, so nothing on the page moves
-    const line = btn.closest('.sound')?.querySelector<HTMLElement>('.sound-place'); const place = line?.textContent ?? '';
-    let file: File | undefined; let back = 0;
-    const say = (words: string, brief = false) => {
-      clearTimeout(back); if (line) line.textContent = words || place; if (status) status.textContent = words;
-      if (brief) back = window.setTimeout(() => say(''), 4000);
-    };
-    btn.addEventListener('click', async () => {
-      if (btn.getAttribute('aria-busy') === 'true') return;
-      btn.setAttribute('aria-busy', 'true');
-      try {
-        if (!file) {
-          say('getting the video…');
-          const res = await fetch(btn.dataset.share!);
-          if (!res.ok) throw new Error(`video: ${res.status}`);
-          file = new File([await res.blob()], btn.dataset.file!, { type: 'video/mp4' });
-        }
-        if (matchMedia('(any-pointer: coarse)').matches && navigator.canShare?.({ files: [file] })) {
-          await navigator.share({ files: [file] });
-          say('');
-        } else {
-          const a = document.createElement('a'); const url = URL.createObjectURL(file);
-          a.href = url; a.download = file.name; a.click();
-          setTimeout(() => URL.revokeObjectURL(url), 60000);
-          say('video saved', true);
-        }
-      } catch (e) {
-        const why = (e as Error).name;
-        if (why === 'AbortError') say('');   // closed the share menu
-        // on a slow connection the phone forgets the tap by the time the video arrives; it opens at once on the next tap
-        else if (why === 'NotAllowedError') say('ready, tap share again');
-        else say('didn’t load, try again', true);
-      } finally { btn.removeAttribute('aria-busy'); }
-    });
-  });
 </script>
 
 <style>
@@ -353,11 +310,6 @@ const sounds = d.sounds.map((s) => { const playable = inPublic(s.src); return { 
   .sound-place { color: var(--text-light); }
   .time { font-variant-numeric: tabular-nums; }
   .active .time { color: var(--text-default); }
-  /* quiet on purpose: a small light icon with a finger-sized tap area that takes no extra room in the row */
-  .share { flex: none; width: 44px; height: 44px; margin: -6px -12px -6px -14px; padding: 0; display: grid; place-items: center; border: 0; background: none; color: var(--text-light); cursor: pointer; }
-  .share:hover { color: var(--text-interactive); }
-  .share[aria-busy='true'] { opacity: .5; cursor: default; }
-  .share svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
   .track { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--bg-desk); opacity: 0; transition: opacity .2s ease; }
   .active .track { opacity: 1; }
   .fill { display: block; width: 0; height: 100%; border-radius: 2px; background: var(--action-primary); }
