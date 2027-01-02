@@ -20,7 +20,7 @@ sightings:
     placeDetail: "Umueze, Amawbia"
     state: "Anambra"
 photos:
-  - { src: /images/fieldlog/eurasian-kestrel-full-4.jpg, alt: "a kestrel taking off behind a palm frond, its barred tail fanned open and one spotted wing spread against a blue sky", focus: "50% 55%" }
+  - { src: /images/fieldlog/eurasian-kestrel-full-4.jpg, alt: "a kestrel taking off behind a palm frond, its barred tail fanned open and one spotted wing spread against a blue sky", focus: "50% 55%", bird: "66% 54%" }
   - { src: /images/fieldlog/eurasian-kestrel-full-5.jpg, alt: "a kestrel perched among green leaves, looking back over its shoulder, with palm fronds behind it", focus: "50% 32%" }
   - { src: /images/fieldlog/eurasian-kestrel-full-3.jpg, alt: "a kestrel in shadow on the edge of a metal roof under an orange morning sky", focus: "50% 52%" }
 sounds:

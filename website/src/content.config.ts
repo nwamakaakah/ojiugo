@@ -48,8 +48,8 @@ const fieldlog = defineCollection({
       coordinates: z.string().optional(), // kept private — never shown on the site
       note: z.string().optional(),
     }).transform((s) => ({ ...s, date: new Date(s.date), monthOnly: typeof s.date === 'string' }))).min(1),
-    photos: z.array(z.object({ src: z.string(), label: z.string().optional(), alt: z.string().optional(), focus: z.string().optional() /* which part shows when the frame trims the photo, e.g. "50% 80%" */, focusPhone: z.string().optional() /* same, on phones, where the frame is taller */, focusCard: z.string().optional() /* same, for the list card, if it needs its own */ })).default([]),
-    sounds: z.array(z.object({ label: z.string(), place: z.string().optional() /* where it was recorded */, src: z.string().optional(), duration: z.string().optional() })).default([]),
+    photos: z.array(z.object({ src: z.string(), label: z.string().optional(), alt: z.string().optional(), focus: z.string().optional() /* which part shows when the frame trims the photo, e.g. "50% 80%" */, focusPhone: z.string().optional() /* same, on phones, where the frame is taller */, bird: z.string().optional() /* where the bird is in the whole photo, e.g. "26% 80%": the eye in the sound videos looks there */, focusCard: z.string().optional() /* same, for the list card, if it needs its own */ })).default([]),
+    sounds: z.array(z.object({ label: z.string(), place: z.string().optional() /* where it was recorded */, src: z.string().optional(), pitch: z.string().optional() /* how high the bird sings, in Hz, e.g. "900-6000": helps the eye in the sound videos hear a low or faint bird */, duration: z.string().optional() })).default([]),
     // a short guide to the bird — what people search for (shown under "about the bird", and read by Google)
     summary: z.string().optional(),     // one line for search results and link previews
     family: z.string().optional(),

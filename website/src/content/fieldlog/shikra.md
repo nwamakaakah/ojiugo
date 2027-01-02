@@ -41,7 +41,7 @@ sightings:
     state: "Anambra"
     note: "I think I saw 2"
 photos:
-  - { src: /images/fieldlog/shikra-full-1.jpg, alt: "a shikra with a grey head, red eye and finely barred reddish-brown chest, perched on a palm frond", focus: "50% 59%" }
+  - { src: /images/fieldlog/shikra-full-1.jpg, alt: "a shikra with a grey head, red eye and finely barred reddish-brown chest, perched on a palm frond", focus: "50% 59%", bird: "38% 50%" }
   - { src: /images/fieldlog/shikra-full-2.jpg, alt: "a shikra half hidden behind a palm frond, its grey head, red eye and finely barred chest showing", focus: "50% 65%" }
 sounds:
   - { label: "call", place: "Amawbia", src: /audio/shikra-call.mp3, duration: "0:08" }

@@ -30,7 +30,7 @@ sightings:
     placeDetail: "Umueze, Amawbia"
     state: "Anambra"
 photos:
-  - { src: /images/fieldlog/african-thrush-full-1.jpg, alt: "an African thrush standing on short grass, with an orange-yellow bill and a wash of orange along its side", focus: "30% 70%" }
+  - { src: /images/fieldlog/african-thrush-full-1.jpg, alt: "an African thrush standing on short grass, with an orange-yellow bill and a wash of orange along its side", focus: "30% 70%", bird: "37% 45%" }
   - { src: /images/fieldlog/african-thrush-full-2.jpg, alt: "an African thrush perched on an electric wire against a grey sky", focus: "50% 100%" }
   - { src: /images/fieldlog/african-thrush-full-3.jpg, alt: "two African thrushes standing close together on a lawn, both with orange-yellow bills", focus: "50% 52%" }
 sounds:

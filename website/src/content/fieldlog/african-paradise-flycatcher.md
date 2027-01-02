@@ -8,7 +8,7 @@ sightings:
     place: "Millenium & Lobito Creek Parks"
     state: "Abuja"
 photos:
-  - { src: /images/fieldlog/african-paradise-flycatcher-full-2.jpg, alt: "an African paradise-flycatcher on a thin branch among leaves, showing its black head and rufous back", focus: "50% 52%" }
+  - { src: /images/fieldlog/african-paradise-flycatcher-full-2.jpg, alt: "an African paradise-flycatcher on a thin branch among leaves, showing its black head and rufous back", focus: "50% 52%", bird: "57% 49%" }
   - { src: /images/fieldlog/african-paradise-flycatcher-full-3.jpg, alt: "the flycatcher on the branch, facing left, with its grey belly and rufous tail showing", focus: "50% 51%" }
   - { src: /images/fieldlog/african-paradise-flycatcher-full-4.jpg, alt: "the flycatcher leaning forward on the branch, its long tail hanging behind it", focus: "50% 71%" }
 sounds:
