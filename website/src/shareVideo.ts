@@ -5,7 +5,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { execFile } from 'node:child_process';
+import { execFile, spawn } from 'node:child_process';
+import { once } from 'node:events';
 import { promisify } from 'node:util';
 import sharp from 'sharp';
 import ffmpeg from '@ffmpeg-installer/ffmpeg';
@@ -26,12 +27,12 @@ interface Bird {
 type Sound = Bird['sounds'][number];
 export interface VideoCard { name: string; times: string; about: string; audio: string; photo?: { src: string; focus: string } }
 
-const W = 1080, H = 1920, FPS = 10;
+const W = 1080, H = 1920, FPS = 30;
 const EDGE = 60;   // space left and right of everything
 const PHOTO = { x: EDGE, y: 80, w: 960, h: 1260, r: 60 };   // lined up with the words, with space all round
-const WAVE = { x: 60, y: 1590, w: 960, h: 110, bars: 64 };
+const WAVE = { x: 60, y: 1570, w: 960, h: 150, tall: 110, bars: 64 };   // tall: the loudest bar at rest; h leaves room for it to swell
 const C = { page: '#f7f2e6', text: '#221d17', light: '#6b655b', green: '#575f47', dim: '#cac4b5', lilac: '#e0dce1' };
-const LAYOUT = 4;   // raise this when the design changes, so phones fetch the new videos
+const LAYOUT = 5;   // raise this when the design changes, so phones fetch the new videos
 
 export const videoCard = (d: Bird, s: Sound): VideoCard => {
   const p = sharePhoto(d.photos);
@@ -81,28 +82,52 @@ function line(text: string, set: Font[], size: number, x: number, y: number, fil
 }
 
 const RATE = 8000;
-/** how loud each slice of the recording is (0 to 1), and how long the recording lasts */
+/** the recording's loudness (0 to 1): once per bar, and smoothly for any moment in it */
 async function loudness(audio: string) {
   const { stdout } = await run(ffmpeg.path, ['-v', 'error', '-i', audio, '-ac', '1', '-ar', `${RATE}`, '-f', 's16le', '-'], { encoding: 'buffer', maxBuffer: 1 << 28 });
-  const n = Math.floor(stdout.length / 2), slice = n / WAVE.bars;
-  const levels = Array.from({ length: WAVE.bars }, (_, b) => {
-    const from = Math.floor(b * slice), to = Math.floor((b + 1) * slice);
-    let sum = 0;
-    for (let i = from; i < to; i++) sum += stdout.readInt16LE(i * 2) ** 2;
-    return Math.sqrt(sum / Math.max(1, to - from));
-  });
-  const top = Math.max(...levels, 1);
-  return { seconds: n / RATE, levels: levels.map((l) => Math.sqrt(l / top)) };
+  const n = Math.floor(stdout.length / 2);
+  const slices = (count: number) => {
+    const raw = Array.from({ length: count }, (_, b) => {
+      const from = Math.floor(b * n / count), to = Math.floor((b + 1) * n / count);
+      let sum = 0;
+      for (let i = from; i < to; i++) sum += stdout.readInt16LE(i * 2) ** 2;
+      return Math.sqrt(sum / Math.max(1, to - from));
+    });
+    const top = Math.max(...raw, 1);
+    return raw.map((l) => Math.sqrt(l / top));
+  };
+  return { seconds: n / RATE, levels: slices(WAVE.bars), slices };
 }
 
-const wave = (levels: number[], fill: string, x: number, y: number) => levels.map((l, i) => {
-  const step = WAVE.w / WAVE.bars, h = Math.max(8, l * WAVE.h);
-  return `<rect x="${x + i * step + step / 2 - 4}" y="${y + (WAVE.h - h) / 2}" width="8" height="${h}" rx="4" fill="${fill}"/>`;
-}).join('');
+const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+const PAGE = rgb(C.page), GREEN = rgb(C.green), PALE = rgb(C.dim);
+const STEP = WAVE.w / WAVE.bars;
+const clamp = (v: number) => Math.min(1, Math.max(0, v));
+const ease = (v: number) => { const c = clamp(v); return c * c * (3 - 2 * c); };
+interface Bar { x: number; h: number; green: number; show: number }
+
+/** one picture of the wave: round-ended bars with soft edges, so they can move by less than a pixel */
+function paint(frame: Buffer, bars: Bar[]) {
+  for (let i = 0; i < frame.length; i += 3) { frame[i] = PAGE[0]; frame[i + 1] = PAGE[1]; frame[i + 2] = PAGE[2]; }
+  for (const b of bars) {
+    const half = Math.min(WAVE.h / 2 - 1, Math.max(4, b.h / 2)), mid = WAVE.h / 2;
+    const ink = GREEN.map((g, c) => PALE[c] + (g - PALE[c]) * b.green);
+    for (let px = Math.max(0, Math.floor(b.x - 5)); px < Math.min(WAVE.w, b.x + 5); px++) {
+      for (let py = Math.floor(mid - half - 1); py <= mid + half; py++) {
+        const dx = px + 0.5 - b.x, dy = Math.max(0, Math.abs(py + 0.5 - mid) - (half - 4));
+        const a = clamp(4.5 - Math.hypot(dx, dy)) * b.show;
+        if (a <= 0) continue;
+        const at = (py * WAVE.w + px) * 3;
+        for (let c = 0; c < 3; c++) frame[at + c] = Math.round(PAGE[c] + (ink[c] - PAGE[c]) * a);
+      }
+    }
+  }
+}
+
 const svg = (w: number, h: number, inner: string) => Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">${inner}</svg>`);
 
-/** the still picture, with the sound wave fully filled in */
-async function drawCard(card: VideoCard, levels: number[]) {
+/** everything that stays still; the sound wave is drawn over it */
+async function drawCard(card: VideoCard) {
   const { bold, plain } = fonts();
   const { x, y, w, h, r } = PHOTO;
   let picture: Buffer;
@@ -120,7 +145,6 @@ async function drawCard(card: VideoCard, levels: number[]) {
   const words = [
     line(card.name, bold, 68, EDGE, 1478, C.text, W - EDGE * 2),
     line(card.times, plain, 34, EDGE, 1536, C.light, W - EDGE * 2),
-    wave(levels, C.green, WAVE.x, WAVE.y),
     line(card.about, plain, 32, EDGE, 1776, C.light, W - EDGE * 2 - siteW - logo.info.width - 60),
     line(site, plain, 32, W - EDGE, 1776, C.text, Infinity, true),
   ].join('');
@@ -131,23 +155,66 @@ async function drawCard(card: VideoCard, levels: number[]) {
   ]).png().toBuffer();
 }
 
+type Sounding = Awaited<ReturnType<typeof loudness>>;
+/** how loud it is right now: jumps up with the sound and settles gently */
+function liveLevels({ seconds, slices }: Sounding) {
+  let now = 0;
+  return slices(Math.max(1, Math.round(seconds * FPS))).map((l) => (now += (l - now) * (l > now ? 0.55 : 0.14)));
+}
+/** the whole recording in one wave; the bars turn green one by one and swell with the sound where it's playing */
+function swell(s: Sounding) {
+  const live = liveLevels(s);
+  return (f: number): Bar[] => {
+    const at = (f / FPS / s.seconds) * WAVE.bars, loud = live[f] ?? 0;
+    return s.levels.map((l, i) => {
+      const near = Math.exp(-(((i + 0.5 - at) / 2.6) ** 2));
+      return { x: (i + 0.5) * STEP, h: Math.max(8, l * WAVE.tall) * (1 + 0.3 * near * loud) + 34 * near * loud, green: ease((at - i + 0.5) / 1.6), show: 1 };
+    });
+  };
+}
+/** the wave rolls by from right to left; what you hear now is in the middle */
+function roll(s: Sounding) {
+  const each = 0.11, all = s.slices(Math.max(1, Math.ceil(s.seconds / each)));
+  return (f: number): Bar[] => {
+    const at = f / FPS / each, reach = WAVE.bars / 2;
+    return all.flatMap((l, i) => {
+      const from = i + 0.5 - at;
+      if (Math.abs(from) > reach) return [];
+      const near = Math.exp(-((from / 1.8) ** 2));
+      return [{ x: WAVE.w / 2 + from * STEP, h: Math.max(8, l * WAVE.tall) * (1 + 0.25 * near), green: ease(0.5 - from / 1.6), show: ease((reach - Math.abs(from)) / 7) }];
+    });
+  };
+}
+
 export async function makeShareVideo(card: VideoCard) {
   const audio = inPublic(card.audio);
-  const { seconds, levels } = await loudness(audio);
+  const sound = await loudness(audio);
+  const bars = (process.env.WAVE === 'roll' ? roll : swell)(sound);
+  const frames = Math.ceil(sound.seconds * FPS) + 3;   // a breath past the end: the whole recording, never cut
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ojiugo-video-'));
   try {
-    const still = path.join(dir, 'card.png'), cover = path.join(dir, 'cover.png'), out = path.join(dir, 'out.mp4');
-    fs.writeFileSync(still, await drawCard(card, levels));
-    // a pale wave lies over the green one and slides open from the left as the recording plays
-    fs.writeFileSync(cover, await sharp(svg(WAVE.w * 2, WAVE.h, `<rect width="100%" height="100%" fill="${C.page}"/>${wave(levels, C.dim, 0, 0)}`)).png().toBuffer());
-    const gone = `trunc(min(1,t/${seconds})*${WAVE.w})`;
-    await run(ffmpeg.path, ['-v', 'error', '-y',
-      '-loop', '1', '-framerate', `${FPS}`, '-i', still, '-loop', '1', '-framerate', `${FPS}`, '-i', cover, '-i', audio,
-      '-filter_complex', `[0]format=yuv444p[a];[1]format=yuv444p,crop=${WAVE.w}:${WAVE.h}:'${gone}':0[b];[a][b]overlay=x='${WAVE.x}+${gone}':y=${WAVE.y}:format=yuv444,scale=out_color_matrix=bt709,format=yuv420p[v]`,
-      '-map', '[v]', '-map', '2:a', '-t', `${seconds + 2 / FPS}`,   // the whole recording, never cut
+    const still = path.join(dir, 'card.png'), out = path.join(dir, 'out.mp4');
+    fs.writeFileSync(still, await drawCard(card));
+    const ff = spawn(ffmpeg.path, ['-v', 'error', '-y',
+      '-loop', '1', '-framerate', `${FPS}`, '-i', still,
+      '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', `${WAVE.w}x${WAVE.h}`, '-framerate', `${FPS}`, '-i', 'pipe:0', '-i', audio,
+      '-filter_complex', `[0]format=yuv444p[a];[1]format=yuv444p[b];[a][b]overlay=x=${WAVE.x}:y=${WAVE.y}:format=yuv444,scale=out_color_matrix=bt709,format=yuv420p[v]`,
+      '-map', '[v]', '-map', '2:a', '-t', `${frames / FPS}`,
       '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23', '-g', `${FPS * 30}`,
       '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
-      '-c:a', 'aac', '-b:a', '128k', '-ar', '44100', '-map_metadata', '-1', '-movflags', '+faststart', out]);
+      '-c:a', 'aac', '-b:a', '128k', '-ar', '44100', '-map_metadata', '-1', '-movflags', '+faststart', out], { stdio: ['pipe', 'ignore', 'pipe'] });
+    let trouble = '';
+    ff.stderr.on('data', (d) => { trouble += d; });
+    ff.stdin.on('error', () => {});   // ffmpeg stopped early; its exit code below says why
+    const done = once(ff, 'close');
+    for (let f = 0; f < frames && ff.exitCode === null; f++) {
+      const frame = Buffer.allocUnsafe(WAVE.w * WAVE.h * 3);
+      paint(frame, bars(f));
+      if (!ff.stdin.write(frame)) await Promise.race([once(ff.stdin, 'drain'), done]);
+    }
+    ff.stdin.end();
+    const [code] = await done;
+    if (code !== 0) throw new Error(`sound video for ${card.name}: ${trouble}`);
     return fs.readFileSync(out);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 }
