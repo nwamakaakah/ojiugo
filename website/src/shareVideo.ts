@@ -27,11 +27,11 @@ type Sound = Bird['sounds'][number];
 export interface VideoCard { name: string; times: string; about: string; audio: string; photo?: { src: string; focus: string } }
 
 const W = 1080, H = 1920, FPS = 10;
-const EDGE = 60;   // space left and right of the words
-const PHOTO = { w: 1080, h: 1380, r: 60 };   // edge to edge, rounded at the bottom
+const EDGE = 60;   // space left and right of everything
+const PHOTO = { x: EDGE, y: 110, w: 960, h: 1270, r: 60 };   // lined up with the words, with space all round
 const WAVE = { x: 60, y: 1590, w: 960, h: 110, bars: 64 };
 const C = { page: '#f7f2e6', text: '#221d17', light: '#6b655b', green: '#575f47', dim: '#cac4b5', lilac: '#e0dce1' };
-const LAYOUT = 2;   // raise this when the design changes, so phones fetch the new videos
+const LAYOUT = 3;   // raise this when the design changes, so phones fetch the new videos
 
 export const videoCard = (d: Bird, s: Sound): VideoCard => {
   const p = sharePhoto(d.photos);
@@ -104,7 +104,7 @@ const svg = (w: number, h: number, inner: string) => Buffer.from(`<svg xmlns="ht
 /** the still picture, with the sound wave fully filled in */
 async function drawCard(card: VideoCard, levels: number[]) {
   const { bold, plain } = fonts();
-  const { w, h, r } = PHOTO;
+  const { x, y, w, h, r } = PHOTO;
   let picture: Buffer;
   if (card.photo) {
     const [fx, fy] = card.photo.focus.split(/\s+/).map((v) => parseFloat(v) / 100);
@@ -114,7 +114,7 @@ async function drawCard(card: VideoCard, levels: number[]) {
     const feather = await sharp(inPublic('/icons/pen.svg'), { density: 360 }).resize({ height: 240 }).toBuffer();
     picture = await sharp({ create: { width: w, height: h, channels: 3, background: C.lilac } }).composite([{ input: feather }]).png().toBuffer();
   }
-  picture = await sharp(picture).ensureAlpha().composite([{ input: svg(w, h, `<rect y="${-r}" width="${w}" height="${h + r}" rx="${r}"/>`), blend: 'dest-in' }]).png().toBuffer();
+  picture = await sharp(picture).ensureAlpha().composite([{ input: svg(w, h, `<rect width="${w}" height="${h}" rx="${r}"/>`), blend: 'dest-in' }]).png().toBuffer();
   const logo = await sharp(inPublic('/illustrations/logo-nav.svg'), { density: 300 }).resize({ height: 56 }).png().toBuffer({ resolveWithObject: true });
   const site = 'ojiugo.club', siteW = plain[0].getAdvanceWidth(site, 32);
   const words = [
@@ -125,7 +125,7 @@ async function drawCard(card: VideoCard, levels: number[]) {
     line(site, plain, 32, W - EDGE, 1776, C.text, Infinity, true),
   ].join('');
   return sharp({ create: { width: W, height: H, channels: 3, background: C.page } }).composite([
-    { input: picture, left: 0, top: 0 },
+    { input: picture, left: x, top: y },
     { input: svg(W, H, words), left: 0, top: 0 },
     { input: logo.data, left: Math.round(W - EDGE - siteW - logo.info.width - 14), top: 1736 },
   ]).png().toBuffer();
